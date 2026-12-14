@@ -95,9 +95,12 @@ jobs:
           uv run python -c "from api.routes import create_routes; print('✓ API OK')"
           uv run python -c "from memory.simple import SessionMemory; print('✓ Memory OK')"
 
-      - name: Verify main.py runs
-        run: uv run python main.py
-        continue-on-error: true
+      - name: Offline regression suite
+        run: |
+          uv sync --locked --extra handbook
+          uv run --no-sync python -B -m unittest discover -s tests -v
+          uv run --no-sync python -B scripts/build_handbook.py
+          git diff --exit-code -- static/handbook/index.html
 
   docker-build:
     name: Build Docker Image

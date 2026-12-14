@@ -9,7 +9,6 @@ The frontend UI will be available at: http://localhost:8000
 def main() -> None:
     """Start the FastAPI server."""
     import uvicorn
-    from api.main import app
 
     print("\n" + "=" * 60)
     print("🚀 Starting CodeBase Intelligence Hub")
@@ -20,8 +19,8 @@ def main() -> None:
     print("\nPress Ctrl+C to stop the server\n")
 
     uvicorn.run(
-        app,
-        host="0.0.0.0",
+        "api.main:app",
+        host="127.0.0.1",
         port=8000,
         reload=True,
         log_level="info",

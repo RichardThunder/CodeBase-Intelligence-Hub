@@ -1,0 +1,276 @@
+{
+  "timestamp": "2026-03-20T11:01:04.682764Z",
+  "iterations": 2,
+  "total_queries": 5,
+  "results": [
+    {
+      "name": "Original",
+      "total_queries": 10,
+      "iterations": 2,
+      "queries": [
+        {
+          "iteration": 1,
+          "query": "Where is the BM25 retriever built?",
+          "latency_ms": 7688.789333013119,
+          "docs_retrieved": 73
+        },
+        {
+          "iteration": 1,
+          "query": "What function handles intent classification?",
+          "latency_ms": 6797.591332986485,
+          "docs_retrieved": 77
+        },
+        {
+          "iteration": 1,
+          "query": "What is the AgentState definition?",
+          "latency_ms": 7274.9711660144385,
+          "docs_retrieved": 65
+        },
+        {
+          "iteration": 1,
+          "query": "How does the synthesizer work?",
+          "latency_ms": 8398.708916007308,
+          "docs_retrieved": 74
+        },
+        {
+          "iteration": 1,
+          "query": "What is the retrieval pipeline?",
+          "latency_ms": 7905.781167006353,
+          "docs_retrieved": 78
+        },
+        {
+          "iteration": 2,
+          "query": "Where is the BM25 retriever built?",
+          "latency_ms": 7170.502958004363,
+          "docs_retrieved": 69
+        },
+        {
+          "iteration": 2,
+          "query": "What function handles intent classification?",
+          "latency_ms": 7981.016832985915,
+          "docs_retrieved": 81
+        },
+        {
+          "iteration": 2,
+          "query": "What is the AgentState definition?",
+          "latency_ms": 7003.849000000628,
+          "docs_retrieved": 68
+        },
+        {
+          "iteration": 2,
+          "query": "How does the synthesizer work?",
+          "latency_ms": 7585.121917014476,
+          "docs_retrieved": 90
+        },
+        {
+          "iteration": 2,
+          "query": "What is the retrieval pipeline?",
+          "latency_ms": 7444.114667014219,
+          "docs_retrieved": 86
+        }
+      ],
+      "latencies_ms": [
+        7688.789333013119,
+        6797.591332986485,
+        7274.9711660144385,
+        8398.708916007308,
+        7905.781167006353,
+        7170.502958004363,
+        7981.016832985915,
+        7003.849000000628,
+        7585.121917014476,
+        7444.114667014219
+      ],
+      "errors": 0,
+      "stats": {
+        "min_ms": 6797.591332986485,
+        "max_ms": 8398.708916007308,
+        "avg_ms": 7525.0447290047305,
+        "median_ms": 7585.121917014476,
+        "p95_ms": 8398.708916007308,
+        "p99_ms": 8398.708916007308
+      }
+    },
+    {
+      "name": "Parallel",
+      "total_queries": 10,
+      "iterations": 2,
+      "queries": [
+        {
+          "iteration": 1,
+          "query": "Where is the BM25 retriever built?",
+          "latency_ms": 7280.062416015426,
+          "docs_retrieved": 43
+        },
+        {
+          "iteration": 1,
+          "query": "What function handles intent classification?",
+          "latency_ms": 7792.381750012282,
+          "docs_retrieved": 46
+        },
+        {
+          "iteration": 1,
+          "query": "What is the AgentState definition?",
+          "latency_ms": 8283.166874985909,
+          "docs_retrieved": 40
+        },
+        {
+          "iteration": 1,
+          "query": "How does the synthesizer work?",
+          "latency_ms": 11871.969833999174,
+          "docs_retrieved": 42
+        },
+        {
+          "iteration": 1,
+          "query": "What is the retrieval pipeline?",
+          "latency_ms": 9197.981375007657,
+          "docs_retrieved": 51
+        },
+        {
+          "iteration": 2,
+          "query": "Where is the BM25 retriever built?",
+          "latency_ms": 12039.057416986907,
+          "docs_retrieved": 41
+        },
+        {
+          "iteration": 2,
+          "query": "What function handles intent classification?",
+          "latency_ms": 7901.673874992412,
+          "docs_retrieved": 45
+        },
+        {
+          "iteration": 2,
+          "query": "What is the AgentState definition?",
+          "latency_ms": 7102.352666988736,
+          "docs_retrieved": 42
+        },
+        {
+          "iteration": 2,
+          "query": "How does the synthesizer work?",
+          "latency_ms": 7746.466042008251,
+          "docs_retrieved": 48
+        },
+        {
+          "iteration": 2,
+          "query": "What is the retrieval pipeline?",
+          "latency_ms": 9231.155334011419,
+          "docs_retrieved": 52
+        }
+      ],
+      "latencies_ms": [
+        7280.062416015426,
+        7792.381750012282,
+        8283.166874985909,
+        11871.969833999174,
+        9197.981375007657,
+        12039.057416986907,
+        7901.673874992412,
+        7102.352666988736,
+        7746.466042008251,
+        9231.155334011419
+      ],
+      "errors": 0,
+      "stats": {
+        "min_ms": 7102.352666988736,
+        "max_ms": 12039.057416986907,
+        "avg_ms": 8844.626758500817,
+        "median_ms": 8283.166874985909,
+        "p95_ms": 12039.057416986907,
+        "p99_ms": 12039.057416986907
+      }
+    },
+    {
+      "name": "Cached",
+      "total_queries": 10,
+      "iterations": 2,
+      "queries": [
+        {
+          "iteration": 1,
+          "query": "Where is the BM25 retriever built?",
+          "latency_ms": 173.45125001156703,
+          "docs_retrieved": 18
+        },
+        {
+          "iteration": 1,
+          "query": "What function handles intent classification?",
+          "latency_ms": 227.76258300291374,
+          "docs_retrieved": 16
+        },
+        {
+          "iteration": 1,
+          "query": "What is the AgentState definition?",
+          "latency_ms": 193.07087501510978,
+          "docs_retrieved": 18
+        },
+        {
+          "iteration": 1,
+          "query": "How does the synthesizer work?",
+          "latency_ms": 137.92412501061335,
+          "docs_retrieved": 20
+        },
+        {
+          "iteration": 1,
+          "query": "What is the retrieval pipeline?",
+          "latency_ms": 252.01095797820017,
+          "docs_retrieved": 20
+        },
+        {
+          "iteration": 2,
+          "query": "Where is the BM25 retriever built?",
+          "latency_ms": 0.5926250014454126,
+          "docs_retrieved": 18
+        },
+        {
+          "iteration": 2,
+          "query": "What function handles intent classification?",
+          "latency_ms": 0.2980000281240791,
+          "docs_retrieved": 16
+        },
+        {
+          "iteration": 2,
+          "query": "What is the AgentState definition?",
+          "latency_ms": 0.30899999546818435,
+          "docs_retrieved": 18
+        },
+        {
+          "iteration": 2,
+          "query": "How does the synthesizer work?",
+          "latency_ms": 0.28641600511036813,
+          "docs_retrieved": 20
+        },
+        {
+          "iteration": 2,
+          "query": "What is the retrieval pipeline?",
+          "latency_ms": 0.23812497965991497,
+          "docs_retrieved": 20
+        }
+      ],
+      "latencies_ms": [
+        173.45125001156703,
+        227.76258300291374,
+        193.07087501510978,
+        137.92412501061335,
+        252.01095797820017,
+        0.5926250014454126,
+        0.2980000281240791,
+        0.30899999546818435,
+        0.28641600511036813,
+        0.23812497965991497
+      ],
+      "errors": 0,
+      "stats": {
+        "min_ms": 0.23812497965991497,
+        "max_ms": 252.01095797820017,
+        "avg_ms": 98.5943957028212,
+        "median_ms": 137.92412501061335,
+        "p95_ms": 252.01095797820017,
+        "p99_ms": 252.01095797820017
+      },
+      "cache_stats": {
+        "size": 5,
+        "max_size": 1000,
+        "ttl_seconds": 600
+      }
+    }
+  ]
+}

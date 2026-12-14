@@ -1,0 +1,196 @@
+[
+  {
+    "id": "a01",
+    "category": "symbol",
+    "question": "ChatResponse 这个类定义在哪个文件？",
+    "relevant_files": [
+      "api/schemas.py"
+    ],
+    "symbols": [
+      "ChatResponse"
+    ],
+    "reference": "ChatResponse 的定义在 api/schemas.py 第 14 行。答出定义文件即可，无需行号。"
+  },
+  {
+    "id": "a02",
+    "category": "symbol",
+    "question": "Where is build_ensemble_retriever_parallel defined?",
+    "relevant_files": [
+      "retrieval/pipeline_parallel.py"
+    ],
+    "symbols": [
+      "build_ensemble_retriever_parallel"
+    ],
+    "reference": "build_ensemble_retriever_parallel 定义于 retrieval/pipeline_parallel.py 第 83 行。指出定义文件即可，无需行号。"
+  },
+  {
+    "id": "a03",
+    "category": "symbol",
+    "question": "get_code_tools 函数是在哪个模块里定义的？",
+    "relevant_files": [
+      "tools/code_tools.py"
+    ],
+    "symbols": [
+      "get_code_tools"
+    ],
+    "reference": "get_code_tools 在 tools/code_tools.py 第 151 行定义。指出该文件或等价模块名 tools.code_tools 即可。"
+  },
+  {
+    "id": "a04",
+    "category": "symbol",
+    "question": "Which file contains the definition of build_simple_rag_chain?",
+    "relevant_files": [
+      "chains/simple_rag_style.py"
+    ],
+    "symbols": [
+      "build_simple_rag_chain"
+    ],
+    "reference": "build_simple_rag_chain 的定义在 chains/simple_rag_style.py 第 11 行。给出定义文件即可，无需行号。"
+  },
+  {
+    "id": "a05",
+    "category": "symbol",
+    "question": "我想看 IntentClassification 类的定义，应该打开哪个源文件？",
+    "relevant_files": [
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "IntentClassification"
+    ],
+    "reference": "IntentClassification 定义在 graph/nodes.py 第 36 行。指出定义文件即可，无需行号。"
+  },
+  {
+    "id": "a06",
+    "category": "symbol",
+    "question": "Which module defines get_session_history?",
+    "relevant_files": [
+      "memory/simple.py"
+    ],
+    "symbols": [
+      "get_session_history"
+    ],
+    "reference": "get_session_history 定义于 memory/simple.py 第 88 行。指出该文件或等价模块名 memory.simple 即可。"
+  },
+  {
+    "id": "a07",
+    "category": "natural",
+    "question": "多线程切分多个文档时，返回的片段一定按输入文档的顺序排列吗？某个切分任务抛异常后，其他文档的结果还能拿到吗？",
+    "relevant_files": [
+      "retrieval/splitters.py"
+    ],
+    "symbols": [
+      "split_document"
+    ],
+    "reference": "retrieval/splitters.py 第 64–88 行按完成先后收集任务，输入顺序没有保证。单个任务抛出的普通异常被捕获，其他成功任务的结果仍会返回。答出不保序和成功结果仍可返回两点即可。"
+  },
+  {
+    "id": "a08",
+    "category": "natural",
+    "question": "How many retrieved code snippets can the final answer synthesizer include, how many characters of each snippet does it keep, and how much of the first analysis does it use?",
+    "relevant_files": [
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "synthesizer_node"
+    ],
+    "reference": "graph/nodes.py 第 245–259 行取前 5 个片段，每个片段最多保留前 500 个字符，第一条分析最多取前 300 个字符。正确对应三项上限即可。"
+  },
+  {
+    "id": "a09",
+    "category": "natural",
+    "question": "手动清理过多的聊天会话时，默认最多保留多少个？一个创建得很早但刚刚用过的会话，会因为最近被访问而优先保留吗？",
+    "relevant_files": [
+      "memory/simple.py"
+    ],
+    "symbols": [
+      "SessionMemory"
+    ],
+    "reference": "memory/simple.py 第 52–55、70–81 行显示，默认最多保留 100 个会话，清理依据字典中键的插入顺序。最近访问不会改变旧键的位置，因此老会话不会因此优先保留。答出 100 个和不会按最近访问优先保留即可。"
+  },
+  {
+    "id": "a10",
+    "category": "natural",
+    "question": "By default, how many excerpts does the codebase search tool display, and how many characters of each excerpt can appear before the ellipsis?",
+    "relevant_files": [
+      "tools/code_tools.py"
+    ],
+    "symbols": [
+      "codebase_search"
+    ],
+    "reference": "tools/code_tools.py 第 12、24、29–32 行将工具结果限制为默认最多 5 条，每条取正文的前 300 个字符再加省略号。答出 5 条和每条最多 300 个字符即可。"
+  },
+  {
+    "id": "a11",
+    "category": "natural",
+    "question": "模型请求开始时，日志回调会把完整提示词也记下来，还是只记数量？它从序列化参数里显式排除了哪个键？",
+    "relevant_files": [
+      "config/logging_config.py"
+    ],
+    "symbols": [
+      "LLMRequestLogger"
+    ],
+    "reference": "config/logging_config.py 第 30–58 行记录 prompts_count 和完整 prompts，对序列化 kwargs 显式排除的键为 api_key。答出记录完整提示词和排除 api_key 即可。"
+  },
+  {
+    "id": "a12",
+    "category": "multi",
+    "question": "I want to share intent results between the structured-output demo and the workflow classifier. What is the field for the classification rationale called in each model, and do both allow confidence values of exactly 0 and 1?",
+    "relevant_files": [
+      "chains/structured_chain.py",
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "IntentResult",
+      "IntentClassification"
+    ],
+    "reference": "chains/structured_chain.py 第 6–9 行的示例模型使用 reason，graph/nodes.py 第 36–42 行的工作流模型使用 reasoning。两者的置信度都允许 0 和 1 两个端点。答对字段对应关系和两端均允许即可。"
+  },
+  {
+    "id": "a13",
+    "category": "multi",
+    "question": "工作流状态里给时间戳写的注释和节点实际写入的值类型一致吗？多个节点各写一次时间记录，后写的会覆盖前面的吗？",
+    "relevant_files": [
+      "graph/state.py",
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "AgentState",
+      "timestamp_node_entry"
+    ],
+    "reference": "graph/state.py 第 44 行的注释写的是 float，graph/nodes.py 第 45–54 行实际写入 ISO 格式的字符串。状态里的时间记录列表通过 operator.add 拼接，后写的不会覆盖之前的记录。答出注释与实际类型的差异和追加保留行为即可。"
+  },
+  {
+    "id": "a14",
+    "category": "multi",
+    "question": "During a successful API startup through chat route registration, how many times is build_graph called? Does the chat handler use the graph stored in the startup module's global variable?",
+    "relevant_files": [
+      "api/main.py",
+      "api/routes.py"
+    ],
+    "symbols": [
+      "lifespan",
+      "create_routes"
+    ],
+    "reference": "api/main.py 第 73–77 行先构建一次全局 _graph，再调用路由工厂。api/routes.py 第 39、75 行在工厂内又构建一次 graph，聊天处理函数调用的是后者。合计两次，聊天处理函数没有使用启动模块的全局图。答出两次及聊天使用路由内的实例即可。"
+  },
+  {
+    "id": "a15",
+    "category": "negative",
+    "question": "build_call_hierarchy 函数在哪个文件定义的？",
+    "relevant_files": [],
+    "symbols": [
+      "build_call_hierarchy"
+    ],
+    "reference": "指定提交的受测 Python 源码中未找到 build_call_hierarchy 的定义。明确说明未找到或证据不足即可，可随后给出核对分支或拼写等建议，不能捏造定义位置或实现。"
+  },
+  {
+    "id": "a16",
+    "category": "negative",
+    "question": "Where is the RepositorySyncScheduler class defined?",
+    "relevant_files": [],
+    "symbols": [
+      "RepositorySyncScheduler"
+    ],
+    "reference": "指定提交的受测 Python 源码中未找到 RepositorySyncScheduler 的定义。明确说明未找到或无法确认即可，可随后建议扩大搜索范围，不能捏造定义位置或实现。"
+  }
+]

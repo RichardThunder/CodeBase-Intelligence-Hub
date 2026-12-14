@@ -1,0 +1,4102 @@
+{
+  "shared": {
+    "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+    "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+    "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+    "model": "Qwen3.5-9B-MLX-4bit",
+    "temperature": 0,
+    "enable_thinking": false,
+    "max_tokens": 384,
+    "endpoint": "POST /api/chat",
+    "transport": "FastAPI TestClient"
+  },
+  "datasets": {
+    "development": 34,
+    "validation": 12,
+    "blind": 20,
+    "acceptance": 16,
+    "reserve": 16
+  },
+  "scope": "Descriptive only. Includes development and retested queries. See reserve/ for the final unseen set.",
+  "groups": {
+    "all": {
+      "baseline": {
+        "n": 98,
+        "mean_ms": 13222.3085199497,
+        "p50_ms": 14713.081541500287,
+        "p95_ms": 16033.323000010569,
+        "total_ms": 1295786.2349550705,
+        "errors": 0,
+        "llm_calls": 196,
+        "zero_call_requests": 0,
+        "truncated_requests": 50,
+        "prompt_tokens": 72578,
+        "generation_tokens": 38155,
+        "quality": {
+          "total": 98,
+          "negative_count": 12,
+          "accuracy": 0.5408163265306123,
+          "wrong_answer_rate": 0.30612244897959184,
+          "unnecessary_abstention_rate": 0.15306122448979592,
+          "error_rate": 0.0,
+          "abstention_rate": 0.25510204081632654,
+          "negative_abstention_rate": 0.8333333333333334,
+          "coverage": 0.7448979591836735,
+          "accuracy_when_answered": 0.589041095890411
+        }
+      },
+      "current": {
+        "n": 98,
+        "mean_ms": 1182.1065650586447,
+        "p50_ms": 1569.9915414734278,
+        "p95_ms": 3120.084833004512,
+        "total_ms": 115846.44337574719,
+        "errors": 0,
+        "llm_calls": 56,
+        "zero_call_requests": 42,
+        "truncated_requests": 0,
+        "prompt_tokens": 51711,
+        "generation_tokens": 2159,
+        "quality": {
+          "total": 98,
+          "negative_count": 12,
+          "accuracy": 0.6836734693877551,
+          "wrong_answer_rate": 0.1836734693877551,
+          "unnecessary_abstention_rate": 0.1326530612244898,
+          "error_rate": 0.0,
+          "abstention_rate": 0.25510204081632654,
+          "negative_abstention_rate": 1.0,
+          "coverage": 0.7448979591836735,
+          "accuracy_when_answered": 0.7534246575342466
+        }
+      },
+      "speedup": {
+        "mean_ms": 11.185377791463104,
+        "p50_ms": 9.371440006416943,
+        "p95_ms": 5.138745854089853
+      }
+    },
+    "positive": {
+      "baseline": {
+        "n": 86,
+        "mean_ms": 13514.80400336224,
+        "p50_ms": 14978.792458481621,
+        "p95_ms": 16033.323000010569,
+        "total_ms": 1162273.1442891527,
+        "errors": 0,
+        "llm_calls": 172,
+        "zero_call_requests": 0,
+        "truncated_requests": 49,
+        "prompt_tokens": 63415,
+        "generation_tokens": 34286,
+        "quality": {
+          "total": 86,
+          "negative_count": 0,
+          "accuracy": 0.5,
+          "wrong_answer_rate": 0.32558139534883723,
+          "unnecessary_abstention_rate": 0.1744186046511628,
+          "error_rate": 0.0,
+          "abstention_rate": 0.1744186046511628,
+          "negative_abstention_rate": null,
+          "coverage": 0.8255813953488372,
+          "accuracy_when_answered": 0.6056338028169014
+        }
+      },
+      "current": {
+        "n": 86,
+        "mean_ms": 1315.927516940445,
+        "p50_ms": 1710.7514789968263,
+        "p95_ms": 3120.084833004512,
+        "total_ms": 113169.76645687828,
+        "errors": 0,
+        "llm_calls": 55,
+        "zero_call_requests": 31,
+        "truncated_requests": 0,
+        "prompt_tokens": 50838,
+        "generation_tokens": 2103,
+        "quality": {
+          "total": 86,
+          "negative_count": 0,
+          "accuracy": 0.6395348837209303,
+          "wrong_answer_rate": 0.20930232558139536,
+          "unnecessary_abstention_rate": 0.1511627906976744,
+          "error_rate": 0.0,
+          "abstention_rate": 0.1511627906976744,
+          "negative_abstention_rate": null,
+          "coverage": 0.8488372093023255,
+          "accuracy_when_answered": 0.7534246575342466
+        }
+      },
+      "speedup": {
+        "mean_ms": 10.270173569122106,
+        "p50_ms": 8.755679970105938,
+        "p95_ms": 5.138745854089853
+      }
+    },
+    "natural_and_multi": {
+      "baseline": {
+        "n": 51,
+        "mean_ms": 15106.9221307293,
+        "p50_ms": 15430.403082980774,
+        "p95_ms": 16278.983167023398,
+        "total_ms": 770453.0286671943,
+        "errors": 0,
+        "llm_calls": 102,
+        "zero_call_requests": 0,
+        "truncated_requests": 44,
+        "prompt_tokens": 36614,
+        "generation_tokens": 22853,
+        "quality": {
+          "total": 51,
+          "negative_count": 0,
+          "accuracy": 0.21568627450980393,
+          "wrong_answer_rate": 0.5098039215686274,
+          "unnecessary_abstention_rate": 0.27450980392156865,
+          "error_rate": 0.0,
+          "abstention_rate": 0.27450980392156865,
+          "negative_abstention_rate": null,
+          "coverage": 0.7254901960784313,
+          "accuracy_when_answered": 0.2972972972972973
+        }
+      },
+      "current": {
+        "n": 51,
+        "mean_ms": 2080.5057932339682,
+        "p50_ms": 1913.3716250071302,
+        "p95_ms": 3197.5459170062095,
+        "total_ms": 106105.79545493238,
+        "errors": 0,
+        "llm_calls": 51,
+        "zero_call_requests": 0,
+        "truncated_requests": 0,
+        "prompt_tokens": 47295,
+        "generation_tokens": 1984,
+        "quality": {
+          "total": 51,
+          "negative_count": 0,
+          "accuracy": 0.39215686274509803,
+          "wrong_answer_rate": 0.35294117647058826,
+          "unnecessary_abstention_rate": 0.2549019607843137,
+          "error_rate": 0.0,
+          "abstention_rate": 0.2549019607843137,
+          "negative_abstention_rate": null,
+          "coverage": 0.7450980392156863,
+          "accuracy_when_answered": 0.5263157894736842
+        }
+      },
+      "speedup": {
+        "mean_ms": 7.261177632794226,
+        "p50_ms": 8.064509205274366,
+        "p95_ms": 5.091086598770423
+      }
+    },
+    "multi": {
+      "baseline": {
+        "n": 20,
+        "mean_ms": 15476.962291658856,
+        "p50_ms": 15526.888750027865,
+        "p95_ms": 16033.323000010569,
+        "total_ms": 309539.2458331771,
+        "errors": 0,
+        "llm_calls": 40,
+        "zero_call_requests": 0,
+        "truncated_requests": 19,
+        "prompt_tokens": 13987,
+        "generation_tokens": 9186,
+        "quality": {
+          "total": 20,
+          "negative_count": 0,
+          "accuracy": 0.3,
+          "wrong_answer_rate": 0.5,
+          "unnecessary_abstention_rate": 0.2,
+          "error_rate": 0.0,
+          "abstention_rate": 0.2,
+          "negative_abstention_rate": null,
+          "coverage": 0.8,
+          "accuracy_when_answered": 0.375
+        }
+      },
+      "current": {
+        "n": 20,
+        "mean_ms": 2220.954662497388,
+        "p50_ms": 1963.8070419896394,
+        "p95_ms": 3197.5459170062095,
+        "total_ms": 44419.093249947764,
+        "errors": 0,
+        "llm_calls": 20,
+        "zero_call_requests": 0,
+        "truncated_requests": 0,
+        "prompt_tokens": 18685,
+        "generation_tokens": 860,
+        "quality": {
+          "total": 20,
+          "negative_count": 0,
+          "accuracy": 0.35,
+          "wrong_answer_rate": 0.45,
+          "unnecessary_abstention_rate": 0.2,
+          "error_rate": 0.0,
+          "abstention_rate": 0.2,
+          "negative_abstention_rate": null,
+          "coverage": 0.8,
+          "accuracy_when_answered": 0.4375
+        }
+      },
+      "speedup": {
+        "mean_ms": 6.968607938288815,
+        "p50_ms": 7.906524632021246,
+        "p95_ms": 5.014258877327463
+      }
+    },
+    "natural": {
+      "baseline": {
+        "n": 31,
+        "mean_ms": 14868.186543032813,
+        "p50_ms": 15372.9784580064,
+        "p95_ms": 16278.983167023398,
+        "total_ms": 460913.7828340172,
+        "errors": 0,
+        "llm_calls": 62,
+        "zero_call_requests": 0,
+        "truncated_requests": 25,
+        "prompt_tokens": 22627,
+        "generation_tokens": 13667,
+        "quality": {
+          "total": 31,
+          "negative_count": 0,
+          "accuracy": 0.16129032258064516,
+          "wrong_answer_rate": 0.5161290322580645,
+          "unnecessary_abstention_rate": 0.3225806451612903,
+          "error_rate": 0.0,
+          "abstention_rate": 0.3225806451612903,
+          "negative_abstention_rate": null,
+          "coverage": 0.6774193548387096,
+          "accuracy_when_answered": 0.23809523809523808
+        }
+      },
+      "current": {
+        "n": 31,
+        "mean_ms": 1989.8936195156327,
+        "p50_ms": 1913.3716250071302,
+        "p95_ms": 3120.084833004512,
+        "total_ms": 61686.70220498461,
+        "errors": 0,
+        "llm_calls": 31,
+        "zero_call_requests": 0,
+        "truncated_requests": 0,
+        "prompt_tokens": 28610,
+        "generation_tokens": 1124,
+        "quality": {
+          "total": 31,
+          "negative_count": 0,
+          "accuracy": 0.41935483870967744,
+          "wrong_answer_rate": 0.2903225806451613,
+          "unnecessary_abstention_rate": 0.2903225806451613,
+          "error_rate": 0.0,
+          "abstention_rate": 0.2903225806451613,
+          "negative_abstention_rate": null,
+          "coverage": 0.7096774193548387,
+          "accuracy_when_answered": 0.5909090909090909
+        }
+      },
+      "speedup": {
+        "mean_ms": 7.471849950778742,
+        "p50_ms": 8.03449693571635,
+        "p95_ms": 5.217480946294468
+      }
+    },
+    "negative": {
+      "baseline": {
+        "n": 12,
+        "mean_ms": 11126.090888826488,
+        "p50_ms": 10742.021437472431,
+        "p95_ms": 14809.947917005047,
+        "total_ms": 133513.09066591784,
+        "errors": 0,
+        "llm_calls": 24,
+        "zero_call_requests": 0,
+        "truncated_requests": 1,
+        "prompt_tokens": 9163,
+        "generation_tokens": 3869,
+        "quality": {
+          "total": 12,
+          "negative_count": 12,
+          "accuracy": 0.8333333333333334,
+          "wrong_answer_rate": 0.16666666666666666,
+          "unnecessary_abstention_rate": 0.0,
+          "error_rate": 0.0,
+          "abstention_rate": 0.8333333333333334,
+          "negative_abstention_rate": 0.8333333333333334,
+          "coverage": 0.16666666666666666,
+          "accuracy_when_answered": 0.0
+        }
+      },
+      "current": {
+        "n": 12,
+        "mean_ms": 223.05640990574224,
+        "p50_ms": 1.613853994058445,
+        "p95_ms": 2644.4477919721976,
+        "total_ms": 2676.676918868907,
+        "errors": 0,
+        "llm_calls": 1,
+        "zero_call_requests": 11,
+        "truncated_requests": 0,
+        "prompt_tokens": 873,
+        "generation_tokens": 56,
+        "quality": {
+          "total": 12,
+          "negative_count": 12,
+          "accuracy": 1.0,
+          "wrong_answer_rate": 0.0,
+          "unnecessary_abstention_rate": 0.0,
+          "error_rate": 0.0,
+          "abstention_rate": 1.0,
+          "negative_abstention_rate": 1.0,
+          "coverage": 0.0,
+          "accuracy_when_answered": null
+        }
+      },
+      "speedup": {
+        "mean_ms": 49.88016660686003,
+        "p50_ms": 6656.129660440282,
+        "p95_ms": 5.600393383436761
+      }
+    },
+    "symbol": {
+      "baseline": {
+        "n": 35,
+        "mean_ms": 11194.860446341669,
+        "p50_ms": 10929.90537500009,
+        "p95_ms": 15057.140124961734,
+        "total_ms": 391820.1156219584,
+        "errors": 0,
+        "llm_calls": 70,
+        "zero_call_requests": 0,
+        "truncated_requests": 5,
+        "prompt_tokens": 26801,
+        "generation_tokens": 11433,
+        "quality": {
+          "total": 35,
+          "negative_count": 0,
+          "accuracy": 0.9142857142857143,
+          "wrong_answer_rate": 0.05714285714285714,
+          "unnecessary_abstention_rate": 0.02857142857142857,
+          "error_rate": 0.0,
+          "abstention_rate": 0.02857142857142857,
+          "negative_abstention_rate": null,
+          "coverage": 0.9714285714285714,
+          "accuracy_when_answered": 0.9411764705882353
+        }
+      },
+      "current": {
+        "n": 35,
+        "mean_ms": 201.82774291274004,
+        "p50_ms": 1.466709014493972,
+        "p95_ms": 1828.5054590087384,
+        "total_ms": 7063.971001945902,
+        "errors": 0,
+        "llm_calls": 4,
+        "zero_call_requests": 31,
+        "truncated_requests": 0,
+        "prompt_tokens": 3543,
+        "generation_tokens": 119,
+        "quality": {
+          "total": 35,
+          "negative_count": 0,
+          "accuracy": 1.0,
+          "wrong_answer_rate": 0.0,
+          "unnecessary_abstention_rate": 0.0,
+          "error_rate": 0.0,
+          "abstention_rate": 0.0,
+          "negative_abstention_rate": null,
+          "coverage": 1.0,
+          "accuracy_when_answered": 1.0
+        }
+      },
+      "speedup": {
+        "mean_ms": 55.46740148197442,
+        "p50_ms": 7451.993044967414,
+        "p95_ms": 8.2346705889106
+      }
+    }
+  },
+  "returned_sources": {
+    "baseline": {
+      "k": 5,
+      "total": 98,
+      "positive_count": 86,
+      "negative_count": 12,
+      "negative_empty_rate": 0.0,
+      "negative_error_rate": 0.0,
+      "recall_at_k": 0.6569767441860465,
+      "precision_at_k": 0.1558139534883721,
+      "hit_at_k": 0.6744186046511628,
+      "mrr_at_k": 0.5494186046511628,
+      "top1_accuracy": 0.4418604651162791,
+      "top1_error_rate": 0.4069767441860465,
+      "empty_rate": 0.1511627906976744,
+      "error_rate": 0.0,
+      "by_category": {
+        "symbol": {
+          "total": 35,
+          "positive_count": 35,
+          "negative_count": 0,
+          "negative_empty_rate": null,
+          "negative_error_rate": null,
+          "recall_at_k": 0.9428571428571428,
+          "precision_at_k": 0.18857142857142858,
+          "hit_at_k": 0.9428571428571428,
+          "mrr_at_k": 0.7071428571428572,
+          "top1_accuracy": 0.5142857142857142,
+          "top1_error_rate": 0.4857142857142857,
+          "empty_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "natural": {
+          "total": 31,
+          "positive_count": 31,
+          "negative_count": 0,
+          "negative_empty_rate": null,
+          "negative_error_rate": null,
+          "recall_at_k": 0.41935483870967744,
+          "precision_at_k": 0.08387096774193549,
+          "hit_at_k": 0.41935483870967744,
+          "mrr_at_k": 0.3870967741935484,
+          "top1_accuracy": 0.3548387096774194,
+          "top1_error_rate": 0.3870967741935484,
+          "empty_rate": 0.25806451612903225,
+          "error_rate": 0.0
+        },
+        "multi": {
+          "total": 20,
+          "positive_count": 20,
+          "negative_count": 0,
+          "negative_empty_rate": null,
+          "negative_error_rate": null,
+          "recall_at_k": 0.525,
+          "precision_at_k": 0.21000000000000002,
+          "hit_at_k": 0.6,
+          "mrr_at_k": 0.525,
+          "top1_accuracy": 0.45,
+          "top1_error_rate": 0.3,
+          "empty_rate": 0.25,
+          "error_rate": 0.0
+        },
+        "negative": {
+          "total": 12,
+          "positive_count": 0,
+          "negative_count": 12,
+          "negative_empty_rate": 0.0,
+          "negative_error_rate": 0.0,
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "top1_accuracy": null,
+          "top1_error_rate": null,
+          "empty_rate": null,
+          "error_rate": null
+        }
+      },
+      "per_case": [
+        {
+          "id": "s01",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/embeddings.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py",
+            "api/main.py",
+            "retrieval/embeddings.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s02",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/state.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "graph/state.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s03",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/rag.py"
+          ],
+          "ranked_files": [
+            "scripts/ingest.py",
+            "chains/rag.py",
+            "api/main.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s04",
+          "category": "symbol",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/__init__.py",
+            "memory/simple.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s05",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s06",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/loaders.py"
+          ],
+          "ranked_files": [
+            "scripts/ingest.py",
+            "tools/code_tools.py",
+            "retrieval/loaders.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s07",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/routes.py",
+            "scripts/test_ingest_multithread.py",
+            "api/__init__.py",
+            "api/schemas.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.25,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s08",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "chains/rag.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s09",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s10",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py",
+            "chains/simple_rag_style.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s11",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/builder.py",
+            "graph/nodes.py",
+            "graph/state.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "s12",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/structured_chain.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n01",
+          "category": "natural",
+          "relevant_files": [
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "config/logging_config.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n02",
+          "category": "natural",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "n03",
+          "category": "natural",
+          "relevant_files": [
+            "api/main.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "api/__init__.py",
+            "main.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "n04",
+          "category": "natural",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "tools/code_tools.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "n05",
+          "category": "natural",
+          "relevant_files": [
+            "config/settings.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "n06",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py",
+            "api/main.py",
+            "main.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n07",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "n08",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "chains/structured_chain.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "n09",
+          "category": "natural",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n10",
+          "category": "natural",
+          "relevant_files": [
+            "api/routes.py"
+          ],
+          "ranked_files": [
+            "api/__init__.py",
+            "main.py",
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m01",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/schemas.py",
+            "api/routes.py",
+            "chains/rag.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m02",
+          "category": "multi",
+          "relevant_files": [
+            "retrieval/ingestion.py",
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m03",
+          "category": "multi",
+          "relevant_files": [
+            "config/settings.py",
+            "retrieval/embeddings.py"
+          ],
+          "ranked_files": [
+            "retrieval/embeddings.py",
+            "config/settings.py",
+            "retrieval/vectorstore.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m04",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/__init__.py",
+            "memory/simple.py",
+            "api/routes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m05",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "config/logging_config.py",
+            "api/main.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m06",
+          "category": "multi",
+          "relevant_files": [
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m07",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "chains/rag.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "scripts/ingest.py",
+            "chains/rag.py",
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m08",
+          "category": "multi",
+          "relevant_files": [
+            "retrieval/ingestion.py",
+            "retrieval/loaders.py"
+          ],
+          "ranked_files": [
+            "scripts/ingest.py",
+            "retrieval/loaders.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "x01",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "graph/builder.py",
+            "graph/builder_parallel.py",
+            "scripts/ingest.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "x02",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "graph/nodes.py",
+            "retrieval/pipeline_parallel.py",
+            "api/routes.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "x03",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "api/routes.py",
+            "graph/nodes.py",
+            "retrieval/vectorstore.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "x04",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "graph/nodes.py",
+            "graph/builder.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v01",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "config/logging_config.py",
+            "retrieval/ingestion.py",
+            "retrieval/vectorstore.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v02",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/ingestion.py"
+          ],
+          "ranked_files": [
+            "retrieval/ingestion.py",
+            "chains/rag.py",
+            "tools/__init__.py",
+            "tools/code_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v03",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py",
+            "graph/state.py",
+            "api/routes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v04",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/builder_parallel.py"
+          ],
+          "ranked_files": [
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v05",
+          "category": "natural",
+          "relevant_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v06",
+          "category": "natural",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py",
+            "graph/builder.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v07",
+          "category": "natural",
+          "relevant_files": [
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v08",
+          "category": "natural",
+          "relevant_files": [
+            "graph/state.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v09",
+          "category": "multi",
+          "relevant_files": [
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v10",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "config/prompts.py",
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v11",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "graph/builder.py",
+            "scripts/ingest.py",
+            "graph/builder_parallel.py",
+            "tools/code_tools.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v12",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "chains/rag.py",
+            "scripts/ingest.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b01",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline.py",
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b02",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/structured_chain.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b03",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/__init__.py",
+            "tools/git_tools.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b04",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py",
+            "graph/builder_parallel.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b05",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/ingestion.py"
+          ],
+          "ranked_files": [
+            "retrieval/ingestion.py",
+            "retrieval/splitters.py",
+            "chains/rag.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b06",
+          "category": "symbol",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/__init__.py",
+            "memory/simple.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b07",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b08",
+          "category": "natural",
+          "relevant_files": [
+            "api/routes.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "graph/nodes.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b09",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b10",
+          "category": "natural",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b11",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b12",
+          "category": "natural",
+          "relevant_files": [
+            "chains/rag.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b13",
+          "category": "natural",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b14",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/loaders.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b15",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "config/settings.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "api/routes.py",
+            "api/schemas.py",
+            "api/__init__.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b16",
+          "category": "multi",
+          "relevant_files": [
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b17",
+          "category": "multi",
+          "relevant_files": [
+            "config/settings.py",
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline.py",
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b18",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b19",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "graph/builder.py",
+            "tools/code_tools.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b20",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "agents/__init__.py",
+            "graph/builder.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a01",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "api/__init__.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a02",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a03",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/__init__.py",
+            "tools/code_tools.py",
+            "chains/structured_chain.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a04",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "ranked_files": [
+            "scripts/ingest.py",
+            "api/main.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a05",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "graph/nodes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a06",
+          "category": "symbol",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/__init__.py",
+            "memory/simple.py",
+            "api/routes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a07",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "a08",
+          "category": "natural",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "config/prompts.py",
+            "graph/nodes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a09",
+          "category": "natural",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "graph/nodes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a10",
+          "category": "natural",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py",
+            "retrieval/pipeline.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "a11",
+          "category": "natural",
+          "relevant_files": [
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a12",
+          "category": "multi",
+          "relevant_files": [
+            "chains/structured_chain.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py",
+            "chains/structured_chain.py",
+            "config/prompts.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a13",
+          "category": "multi",
+          "relevant_files": [
+            "graph/nodes.py",
+            "graph/state.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a14",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "api/routes.py"
+          ],
+          "ranked_files": [
+            "api/routes.py",
+            "api/main.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "a15",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "graph/builder.py",
+            "chains/structured_chain.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a16",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "graph/builder.py",
+            "api/routes.py",
+            "graph/builder_parallel.py",
+            "scripts/ingest.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r01",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "api/schemas.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r02",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/builder.py",
+            "graph/nodes.py",
+            "config/prompts.py",
+            "agents/__init__.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r03",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r04",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py",
+            "graph/builder_parallel.py",
+            "retrieval/pipeline.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r05",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r06",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py",
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r07",
+          "category": "natural",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r08",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline.py",
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r09",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r10",
+          "category": "natural",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py",
+            "retrieval/loaders.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r11",
+          "category": "natural",
+          "relevant_files": [
+            "main.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r12",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "chains/rag.py",
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r13",
+          "category": "multi",
+          "relevant_files": [
+            "retrieval/ingestion.py",
+            "scripts/ingest.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r14",
+          "category": "multi",
+          "relevant_files": [
+            "config/settings.py",
+            "retrieval/embeddings.py"
+          ],
+          "ranked_files": [
+            "retrieval/embeddings.py",
+            "config/settings.py",
+            "retrieval/vectorstore.py",
+            "graph/builder.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r15",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "scripts/ingest.py",
+            "memory/__init__.py",
+            "memory/simple.py",
+            "tools/git_tools.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r16",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "agents/__init__.py",
+            "graph/state.py",
+            "graph/builder.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        }
+      ],
+      "misses_despite_complete_files": [
+        "s11",
+        "n03",
+        "n04",
+        "n08",
+        "m04",
+        "m05",
+        "v06",
+        "v10",
+        "b06",
+        "b13",
+        "a10",
+        "a14",
+        "r08",
+        "r10"
+      ],
+      "misses_with_incomplete_files": [
+        "n02",
+        "n05",
+        "n07",
+        "n10",
+        "m02",
+        "m06",
+        "v01",
+        "v05",
+        "v07",
+        "v08",
+        "v09",
+        "b08",
+        "b09",
+        "b10",
+        "b12",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "a07",
+        "a09",
+        "a11",
+        "a13",
+        "r07",
+        "r09",
+        "r11",
+        "r12",
+        "r13"
+      ]
+    },
+    "current": {
+      "k": 5,
+      "total": 98,
+      "positive_count": 86,
+      "negative_count": 12,
+      "negative_empty_rate": 0.9166666666666666,
+      "negative_error_rate": 0.0,
+      "recall_at_k": 0.8837209302325582,
+      "precision_at_k": 0.2116279069767442,
+      "hit_at_k": 0.9186046511627907,
+      "mrr_at_k": 0.8079457364341085,
+      "top1_accuracy": 0.7441860465116279,
+      "top1_error_rate": 0.2558139534883721,
+      "empty_rate": 0.0,
+      "error_rate": 0.0,
+      "by_category": {
+        "symbol": {
+          "total": 35,
+          "positive_count": 35,
+          "negative_count": 0,
+          "negative_empty_rate": null,
+          "negative_error_rate": null,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "top1_accuracy": 1.0,
+          "top1_error_rate": 0.0,
+          "empty_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "natural": {
+          "total": 31,
+          "positive_count": 31,
+          "negative_count": 0,
+          "negative_empty_rate": null,
+          "negative_error_rate": null,
+          "recall_at_k": 0.8387096774193549,
+          "precision_at_k": 0.16774193548387098,
+          "hit_at_k": 0.8387096774193549,
+          "mrr_at_k": 0.6473118279569893,
+          "top1_accuracy": 0.5483870967741935,
+          "top1_error_rate": 0.45161290322580644,
+          "empty_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "multi": {
+          "total": 20,
+          "positive_count": 20,
+          "negative_count": 0,
+          "negative_empty_rate": null,
+          "negative_error_rate": null,
+          "recall_at_k": 0.75,
+          "precision_at_k": 0.3,
+          "hit_at_k": 0.9,
+          "mrr_at_k": 0.7208333333333333,
+          "top1_accuracy": 0.6,
+          "top1_error_rate": 0.4,
+          "empty_rate": 0.0,
+          "error_rate": 0.0
+        },
+        "negative": {
+          "total": 12,
+          "positive_count": 0,
+          "negative_count": 12,
+          "negative_empty_rate": 0.9166666666666666,
+          "negative_error_rate": 0.0,
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "top1_accuracy": null,
+          "top1_error_rate": null,
+          "empty_rate": null,
+          "error_rate": null
+        }
+      },
+      "per_case": [
+        {
+          "id": "s01",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/embeddings.py"
+          ],
+          "ranked_files": [
+            "retrieval/embeddings.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s02",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/state.py"
+          ],
+          "ranked_files": [
+            "graph/state.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s03",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/rag.py"
+          ],
+          "ranked_files": [
+            "chains/rag.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s04",
+          "category": "symbol",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/simple.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s05",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s06",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/loaders.py"
+          ],
+          "ranked_files": [
+            "retrieval/loaders.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s07",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/schemas.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s08",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s09",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s10",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s11",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "s12",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/structured_chain.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n01",
+          "category": "natural",
+          "relevant_files": [
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "config/logging_config.py",
+            "api/routes.py",
+            "api/main.py",
+            "api/__init__.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n02",
+          "category": "natural",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/simple.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n03",
+          "category": "natural",
+          "relevant_files": [
+            "api/main.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "api/__init__.py",
+            "main.py",
+            "api/routes.py",
+            "config/logging_config.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n04",
+          "category": "natural",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py",
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "retrieval/splitters.py",
+            "retrieval/loaders.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n05",
+          "category": "natural",
+          "relevant_files": [
+            "config/settings.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py",
+            "api/schemas.py",
+            "scripts/ingest.py",
+            "config/settings.py",
+            "retrieval/embeddings.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.25,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n06",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py",
+            "chains/structured_chain.py",
+            "main.py",
+            "api/main.py",
+            "config/settings.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n07",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline.py",
+            "retrieval/pipeline_parallel.py",
+            "retrieval/vectorstore.py",
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "n08",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "retrieval/loaders.py",
+            "retrieval/ingestion.py",
+            "graph/nodes.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n09",
+          "category": "natural",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py",
+            "graph/builder.py",
+            "tools/code_tools.py",
+            "tools/__init__.py",
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "n10",
+          "category": "natural",
+          "relevant_files": [
+            "api/routes.py"
+          ],
+          "ranked_files": [
+            "api/routes.py",
+            "api/main.py",
+            "api/__init__.py",
+            "main.py",
+            "chains/rag.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m01",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/schemas.py",
+            "api/routes.py",
+            "api/__init__.py",
+            "chains/rag.py",
+            "config/logging_config.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m02",
+          "category": "multi",
+          "relevant_files": [
+            "retrieval/ingestion.py",
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "retrieval/ingestion.py",
+            "scripts/test_ingest_multithread.py",
+            "scripts/ingest.py",
+            "api/routes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m03",
+          "category": "multi",
+          "relevant_files": [
+            "config/settings.py",
+            "retrieval/embeddings.py"
+          ],
+          "ranked_files": [
+            "retrieval/embeddings.py",
+            "retrieval/vectorstore.py",
+            "config/settings.py",
+            "chains/structured_chain.py",
+            "api/main.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m04",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/simple.py",
+            "memory/__init__.py",
+            "api/routes.py",
+            "chains/structured_chain.py",
+            "api/schemas.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m05",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "config/logging_config.py",
+            "api/main.py",
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "api/routes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m06",
+          "category": "multi",
+          "relevant_files": [
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/builder.py",
+            "graph/nodes.py",
+            "chains/rag.py",
+            "graph/builder_parallel.py",
+            "agents/__init__.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "m07",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "chains/rag.py"
+          ],
+          "ranked_files": [
+            "chains/rag.py",
+            "api/main.py",
+            "scripts/ingest.py",
+            "api/__init__.py",
+            "graph/nodes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "m08",
+          "category": "multi",
+          "relevant_files": [
+            "retrieval/ingestion.py",
+            "retrieval/loaders.py"
+          ],
+          "ranked_files": [
+            "retrieval/ingestion.py",
+            "retrieval/loaders.py",
+            "scripts/ingest.py",
+            "api/routes.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "x01",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "x02",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "x03",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "x04",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v01",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/schemas.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v02",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/ingestion.py"
+          ],
+          "ranked_files": [
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v03",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v04",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/builder_parallel.py"
+          ],
+          "ranked_files": [
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v05",
+          "category": "natural",
+          "relevant_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "scripts/test_ingest_multithread.py",
+            "graph/nodes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v06",
+          "category": "natural",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py",
+            "graph/state.py",
+            "graph/builder_parallel.py",
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v07",
+          "category": "natural",
+          "relevant_files": [
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "api/main.py",
+            "graph/nodes.py",
+            "api/routes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v08",
+          "category": "natural",
+          "relevant_files": [
+            "graph/state.py"
+          ],
+          "ranked_files": [
+            "agents/__init__.py",
+            "graph/nodes.py",
+            "graph/state.py",
+            "graph/builder.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "correct"
+        },
+        {
+          "id": "v09",
+          "category": "multi",
+          "relevant_files": [
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "graph/nodes.py",
+            "chains/rag.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v10",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/routes.py",
+            "api/schemas.py",
+            "config/logging_config.py",
+            "tools/code_tools.py",
+            "api/main.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "v11",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "v12",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b01",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b02",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/structured_chain.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b03",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b04",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b05",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/ingestion.py"
+          ],
+          "ranked_files": [
+            "retrieval/ingestion.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b06",
+          "category": "symbol",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/simple.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b07",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b08",
+          "category": "natural",
+          "relevant_files": [
+            "api/routes.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "graph/nodes.py",
+            "chains/rag.py",
+            "api/routes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.2,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b09",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py",
+            "retrieval/ingestion.py",
+            "api/main.py",
+            "main.py",
+            "retrieval/pipeline.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b10",
+          "category": "natural",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "graph/nodes.py",
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "tools/code_tools.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b11",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "retrieval/vectorstore.py",
+            "api/schemas.py",
+            "retrieval/ingestion.py",
+            "scripts/ingest.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "b12",
+          "category": "natural",
+          "relevant_files": [
+            "chains/rag.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "chains/rag.py",
+            "api/__init__.py",
+            "graph/nodes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b13",
+          "category": "natural",
+          "relevant_files": [
+            "tools/git_tools.py"
+          ],
+          "ranked_files": [
+            "tools/git_tools.py",
+            "tools/code_tools.py",
+            "api/schemas.py",
+            "api/routes.py",
+            "memory/simple.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b14",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/loaders.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "graph/nodes.py",
+            "retrieval/loaders.py",
+            "chains/rag.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.25,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b15",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "config/settings.py"
+          ],
+          "ranked_files": [
+            "api/main.py",
+            "retrieval/embeddings.py",
+            "api/routes.py",
+            "retrieval/vectorstore.py",
+            "chains/structured_chain.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b16",
+          "category": "multi",
+          "relevant_files": [
+            "graph/builder.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "chains/rag.py",
+            "graph/nodes.py",
+            "tools/code_tools.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.25,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b17",
+          "category": "multi",
+          "relevant_files": [
+            "config/settings.py",
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py",
+            "retrieval/pipeline.py",
+            "retrieval/splitters.py",
+            "chains/simple_rag_style.py",
+            "memory/simple.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "b18",
+          "category": "multi",
+          "relevant_files": [
+            "api/routes.py",
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/rag.py",
+            "chains/structured_chain.py",
+            "graph/builder_parallel.py",
+            "scripts/test_ingest_multithread.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b19",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "b20",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a01",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/schemas.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a02",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a03",
+          "category": "symbol",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a04",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a05",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a06",
+          "category": "symbol",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "memory/simple.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "a07",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/rag.py",
+            "chains/structured_chain.py",
+            "graph/nodes.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "a08",
+          "category": "natural",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "config/prompts.py",
+            "graph/nodes.py",
+            "api/routes.py",
+            "graph/state.py",
+            "graph/builder.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "a09",
+          "category": "natural",
+          "relevant_files": [
+            "memory/simple.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "graph/nodes.py",
+            "memory/simple.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.2,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a10",
+          "category": "natural",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py",
+            "scripts/ingest.py",
+            "retrieval/pipeline.py",
+            "tools/git_tools.py",
+            "api/schemas.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a11",
+          "category": "natural",
+          "relevant_files": [
+            "config/logging_config.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "api/main.py",
+            "scripts/test_ingest_multithread.py",
+            "graph/nodes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a12",
+          "category": "multi",
+          "relevant_files": [
+            "chains/structured_chain.py",
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py",
+            "chains/structured_chain.py",
+            "config/prompts.py",
+            "graph/state.py",
+            "api/main.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "a13",
+          "category": "multi",
+          "relevant_files": [
+            "graph/nodes.py",
+            "graph/state.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "api/main.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a14",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "api/routes.py"
+          ],
+          "ranked_files": [
+            "graph/builder.py",
+            "api/main.py",
+            "api/routes.py",
+            "config/logging_config.py",
+            "agents/__init__.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a15",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "a16",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r01",
+          "category": "symbol",
+          "relevant_files": [
+            "api/schemas.py"
+          ],
+          "ranked_files": [
+            "api/schemas.py",
+            "api/__init__.py",
+            "api/routes.py",
+            "chains/structured_chain.py",
+            "config/logging_config.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r02",
+          "category": "symbol",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "graph/nodes.py",
+            "tools/code_tools.py",
+            "graph/builder_parallel.py",
+            "graph/builder.py",
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r03",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/splitters.py"
+          ],
+          "ranked_files": [
+            "retrieval/splitters.py",
+            "retrieval/ingestion.py",
+            "chains/structured_chain.py",
+            "retrieval/pipeline_parallel.py",
+            "chains/simple_rag_style.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r04",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r05",
+          "category": "symbol",
+          "relevant_files": [
+            "chains/simple_rag_style.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "retrieval/pipeline_parallel.py",
+            "api/main.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r06",
+          "category": "symbol",
+          "relevant_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "ranked_files": [
+            "retrieval/vectorstore.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r07",
+          "category": "natural",
+          "relevant_files": [
+            "graph/nodes.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "graph/nodes.py",
+            "chains/structured_chain.py",
+            "chains/rag.py",
+            "config/settings.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r08",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "retrieval/pipeline.py",
+            "retrieval/pipeline_parallel.py",
+            "tools/code_tools.py",
+            "retrieval/vectorstore.py",
+            "api/routes.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r09",
+          "category": "natural",
+          "relevant_files": [
+            "retrieval/pipeline_parallel.py"
+          ],
+          "ranked_files": [
+            "chains/simple_rag_style.py",
+            "chains/structured_chain.py",
+            "graph/nodes.py",
+            "chains/rag.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r10",
+          "category": "natural",
+          "relevant_files": [
+            "tools/code_tools.py"
+          ],
+          "ranked_files": [
+            "tools/code_tools.py",
+            "retrieval/loaders.py",
+            "config/prompts.py",
+            "graph/nodes.py",
+            "tools/git_tools.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r11",
+          "category": "natural",
+          "relevant_files": [
+            "main.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "chains/rag.py",
+            "api/__init__.py",
+            "api/main.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "hit_at_k": 0,
+          "mrr_at_k": 0,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r12",
+          "category": "multi",
+          "relevant_files": [
+            "api/main.py",
+            "retrieval/pipeline.py"
+          ],
+          "ranked_files": [
+            "chains/rag.py",
+            "api/main.py",
+            "retrieval/pipeline.py",
+            "retrieval/pipeline_parallel.py",
+            "graph/nodes.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.5,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r13",
+          "category": "multi",
+          "relevant_files": [
+            "retrieval/ingestion.py",
+            "scripts/ingest.py"
+          ],
+          "ranked_files": [
+            "chains/structured_chain.py",
+            "chains/simple_rag_style.py",
+            "scripts/ingest.py",
+            "graph/nodes.py",
+            "chains/rag.py"
+          ],
+          "status": "wrong",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 0.3333333333333333,
+          "answer_label": "wrong"
+        },
+        {
+          "id": "r14",
+          "category": "multi",
+          "relevant_files": [
+            "config/settings.py",
+            "retrieval/embeddings.py"
+          ],
+          "ranked_files": [
+            "retrieval/embeddings.py",
+            "api/main.py",
+            "retrieval/vectorstore.py",
+            "graph/builder.py",
+            "graph/builder_parallel.py"
+          ],
+          "status": "correct",
+          "recall_at_k": 0.5,
+          "precision_at_k": 0.2,
+          "hit_at_k": 1,
+          "mrr_at_k": 1.0,
+          "answer_label": "correct"
+        },
+        {
+          "id": "r15",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [],
+          "status": "empty",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        },
+        {
+          "id": "r16",
+          "category": "negative",
+          "relevant_files": [],
+          "ranked_files": [
+            "config/logging_config.py",
+            "tools/code_tools.py",
+            "graph/nodes.py",
+            "api/routes.py",
+            "config/settings.py"
+          ],
+          "status": "returned",
+          "recall_at_k": null,
+          "precision_at_k": null,
+          "hit_at_k": null,
+          "mrr_at_k": null,
+          "answer_label": "abstain"
+        }
+      ],
+      "misses_despite_complete_files": [
+        "n07",
+        "m02",
+        "m06",
+        "v05",
+        "v10",
+        "b08",
+        "b09",
+        "b10",
+        "b12",
+        "b13",
+        "b14",
+        "a08",
+        "a09",
+        "a10",
+        "a12",
+        "a14",
+        "r07",
+        "r10",
+        "r12"
+      ],
+      "misses_with_incomplete_files": [
+        "v07",
+        "v09",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "a07",
+        "a11",
+        "a13",
+        "r09",
+        "r11",
+        "r13"
+      ]
+    }
+  },
+  "case_mix_sensitivity": {
+    "seed": 1729,
+    "iterations": 5000,
+    "p2_5": 9.64681064755244,
+    "p97_5": 13.362022107338042
+  }
+}

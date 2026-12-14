@@ -1,0 +1,246 @@
+[
+  {
+    "id": "b01",
+    "category": "symbol",
+    "question": "Where is build_multiquery_retriever defined?",
+    "relevant_files": [
+      "retrieval/pipeline.py"
+    ],
+    "symbols": [
+      "build_multiquery_retriever"
+    ],
+    "reference": "build_multiquery_retriever 定义于 retrieval/pipeline.py 第 72 行。至少给出准确的定义文件，若提供行号须正确。"
+  },
+  {
+    "id": "b02",
+    "category": "symbol",
+    "question": "IntentResult 这个类定义在哪个文件？",
+    "relevant_files": [
+      "chains/structured_chain.py"
+    ],
+    "symbols": [
+      "IntentResult"
+    ],
+    "reference": "IntentResult 定义于 chains/structured_chain.py 第 6 行。至少指出该文件，若提供行号须正确。"
+  },
+  {
+    "id": "b03",
+    "category": "symbol",
+    "question": "Which module defines get_git_tools?",
+    "relevant_files": [
+      "tools/git_tools.py"
+    ],
+    "symbols": [
+      "get_git_tools"
+    ],
+    "reference": "get_git_tools 定义于 tools/git_tools.py 第 88 行。至少准确指出该模块，允许用点分模块名，若提供行号须正确。"
+  },
+  {
+    "id": "b04",
+    "category": "symbol",
+    "question": "ParallelMultiQueryRetriever 类在哪儿定义？",
+    "relevant_files": [
+      "retrieval/pipeline_parallel.py"
+    ],
+    "symbols": [
+      "ParallelMultiQueryRetriever"
+    ],
+    "reference": "ParallelMultiQueryRetriever 定义于 retrieval/pipeline_parallel.py 第 113 行。至少指出该文件，若提供行号须正确。"
+  },
+  {
+    "id": "b05",
+    "category": "symbol",
+    "question": "Where can I find the definition of ingest_single_document?",
+    "relevant_files": [
+      "retrieval/ingestion.py"
+    ],
+    "symbols": [
+      "ingest_single_document"
+    ],
+    "reference": "ingest_single_document 定义于 retrieval/ingestion.py 第 168 行。至少指出定义文件，若提供行号须正确。"
+  },
+  {
+    "id": "b06",
+    "category": "symbol",
+    "question": "模块顶层的 clear_session 函数定义在哪个文件？",
+    "relevant_files": [
+      "memory/simple.py"
+    ],
+    "symbols": [
+      "clear_session"
+    ],
+    "reference": "模块级函数 clear_session 定义于 memory/simple.py 第 115 行。至少指明定义文件。若给出行号，必须是顶层函数所在行，不能用类中的同名方法替代。"
+  },
+  {
+    "id": "b07",
+    "category": "symbol",
+    "question": "Where is the codebase_search function defined?",
+    "relevant_files": [
+      "tools/code_tools.py"
+    ],
+    "symbols": [
+      "codebase_search"
+    ],
+    "reference": "codebase_search 函数定义于 tools/code_tools.py 第 12 行。至少指明该文件，若给行号可指函数头或紧邻的装饰器。"
+  },
+  {
+    "id": "b08",
+    "category": "natural",
+    "question": "聊天的流式接口里，如果我没传会话编号，会用哪个默认值？客户端收到什么标记才算正常结束？",
+    "relevant_files": [
+      "api/routes.py"
+    ],
+    "symbols": [
+      "create_routes"
+    ],
+    "reference": "api/routes.py 第 109–150 行的流式处理函数默认使用字符串 default 作为会话编号。正常结束会发送 data: [DONE] 并跟上两个换行。至少说明默认值和 [DONE] 标记。"
+  },
+  {
+    "id": "b09",
+    "category": "natural",
+    "question": "While building a vector store from documents, what happens if the bulk write raises a ValueError mentioning “non-empty list”? Will a failed retry batch stop the remaining writes?",
+    "relevant_files": [
+      "retrieval/vectorstore.py"
+    ],
+    "symbols": [
+      "build_vectorstore"
+    ],
+    "reference": "retrieval/vectorstore.py 第 44–66 行在这种异常下先初始化 Chroma，再按每批最多 10 个文档尝试写入。单批异常只打印失败信息并继续后续批次，因此有可能返回不完整的库。至少说明分批规模、失败后继续及可能部分成功。"
+  },
+  {
+    "id": "b10",
+    "category": "natural",
+    "question": "工作流里的外部网页搜索节点真的会上网查资料吗？它把什么结果交给下一步？",
+    "relevant_files": [
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "search_node"
+    ],
+    "reference": "graph/nodes.py 第 215–231 行的搜索节点没有发出网络请求，返回原问题和固定提示 Search not configured，并指定下一步为 synthesizer。至少说明占位行为、结果内容和下游节点，不能把注释里的候选服务当成已接入功能。"
+  },
+  {
+    "id": "b11",
+    "category": "natural",
+    "question": "For ordinary text documents, what are the default chunk size and overlap? Which separators does the recursive splitter try, in order?",
+    "relevant_files": [
+      "retrieval/splitters.py"
+    ],
+    "symbols": [
+      "get_doc_splitter"
+    ],
+    "reference": "retrieval/splitters.py 第 7–13 行的普通文本分割器以 len 计长度，默认块长 800 个字符、重叠 150 个字符。分隔顺序为双换行、单换行、空格、空字符串（逐字符兜底）。至少说明两个字符数和完整顺序。"
+  },
+  {
+    "id": "b12",
+    "category": "natural",
+    "question": "给问答链拼接检索上下文时，文档没有文件路径字段会用什么标注来源？如果一个文档都没搜到，会填什么？",
+    "relevant_files": [
+      "chains/rag.py"
+    ],
+    "symbols": [
+      "format_docs"
+    ],
+    "reference": "chains/rag.py 第 15–30 行优先取 file_path，键缺失时取 source，两者均缺失时用 unknown。文档列表为空时返回 (未检索到相关文档)。至少说明两层来源回退和空列表时的文案。"
+  },
+  {
+    "id": "b13",
+    "category": "natural",
+    "question": "When I look up the recent history of a single file, how many commits does the Git tool show by default, and does it include the full patch?",
+    "relevant_files": [
+      "tools/git_tools.py"
+    ],
+    "symbols": [
+      "git_log_for_file"
+    ],
+    "reference": "tools/git_tools.py 第 55–71 行默认 n 为 5，构造 git log -n 5 --oneline 加文件路径。最多展示最近 5 条单行摘要，不含完整补丁。至少答出条数上限、单行摘要和是否包含完整改动。"
+  },
+  {
+    "id": "b14",
+    "category": "natural",
+    "question": "我用简易加载方式导入仓库，为什么能找到多层目录里的 Python 源码，却可能漏掉仓库根目录的 Markdown？两种文件各用了什么匹配规则？",
+    "relevant_files": [
+      "retrieval/loaders.py"
+    ],
+    "symbols": [
+      "load_docs_simple"
+    ],
+    "reference": "retrieval/loaders.py 第 13–34 行对 Python 使用 **/*.py 递归匹配，对 Markdown 使用 */*.md，只匹配根目录下一层子目录中的文件。至少给出两个模式或准确等价的描述，明确根目录的 Markdown 不在该模式内。"
+  },
+  {
+    "id": "b15",
+    "category": "multi",
+    "question": "If I leave the model configuration untouched, which chat model and temperature does the API use at startup? Where does each value come from?",
+    "relevant_files": [
+      "config/settings.py",
+      "api/main.py"
+    ],
+    "symbols": [
+      "Settings",
+      "lifespan"
+    ],
+    "reference": "config/settings.py 第 12 行规定 llm_model 默认是 GLM-4.7。api/main.py 第 49–51 行创建 ChatOpenAI 时取 _settings.llm_model，并直接传入 temperature=0。至少答出两个值，区分配置默认值与启动时直接设置的值。"
+  },
+  {
+    "id": "b16",
+    "category": "multi",
+    "question": "主工作流把一个新问题判成错误分析时，会先查代码吗？假定本轮没有已有片段和分析结果，结合分类路由和图上的连线说明接下来会发生什么。",
+    "relevant_files": [
+      "graph/nodes.py",
+      "graph/builder.py"
+    ],
+    "symbols": [
+      "orchestrator_node",
+      "build_graph"
+    ],
+    "reference": "graph/nodes.py 第 90–96 行把 bug_analysis 映射到 analysis，graph/builder.py 第 67–75 行按 next_agent 跳转，因而跳过检索。graph/nodes.py 第 139–151 行在没有片段时记录 No retrieved chunks for analysis，未调用分析模型。graph/builder.py 第 98 行让流程继续到 synthesizer。至少说明直接进入分析、缺证据导致提前返回、随后转到汇总这三步。"
+  },
+  {
+    "id": "b17",
+    "category": "multi",
+    "question": "Is cross-encoder reranking enabled out of the box? In the standard non-parallel retrieval pipeline, how many results does it keep when enabled, and what happens if a reranking dependency cannot be imported?",
+    "relevant_files": [
+      "config/settings.py",
+      "retrieval/pipeline.py"
+    ],
+    "symbols": [
+      "Settings",
+      "build_retrieval_pipeline"
+    ],
+    "reference": "config/settings.py 第 22 行把 enable_rerank 设为 False。retrieval/pipeline.py 第 119–146 行在启用且成功装载时设置 top_n=5。捕获 ImportError 时跳过重排，保留先前已构造的多查询检索器。至少说明默认关闭、保留前 5 项和导入失败的退化行为，不能泛化到所有运行异常。"
+  },
+  {
+    "id": "b18",
+    "category": "multi",
+    "question": "通过接口导入仓库时，目标集合名称默认是什么？如果请求里改成另一个名字，响应里回显这个名字是否就说明后台任务收到了它？请核对请求模型和任务参数。",
+    "relevant_files": [
+      "api/schemas.py",
+      "api/routes.py"
+    ],
+    "symbols": [
+      "IngestRequest",
+      "create_routes"
+    ],
+    "reference": "api/schemas.py 第 28–32 行中 collection 默认为 codebase_v1。api/routes.py 第 171–182 行将 request.collection 写入响应，但传给 ingest_repo 的只有 request.repo_path、settings 和 request.use_parser，未用请求值覆盖设置。至少说明默认名、回显与参数传递的差异，以及不能据此断言写入指定集合。"
+  },
+  {
+    "id": "b19",
+    "category": "negative",
+    "question": "Where is the WorkspaceIndexCoordinator class defined?",
+    "relevant_files": [],
+    "symbols": [
+      "WorkspaceIndexCoordinator"
+    ],
+    "reference": "指定提交的受测 Python 源码中没有 WorkspaceIndexCoordinator 的定义。应明确表示没有找到定义或现有证据无法定位，可以建议核对拼写、分支或搜索范围，不能捏造位置、行号或实现。"
+  },
+  {
+    "id": "b20",
+    "category": "negative",
+    "question": "export_dependency_graph 这个顶层函数是在哪个文件定义的？",
+    "relevant_files": [],
+    "symbols": [
+      "export_dependency_graph"
+    ],
+    "reference": "指定提交的受测 Python 源码中未找到 export_dependency_graph 的顶层定义。可在明确说明没有找到或无法确认后给出下一步搜索建议，不能杜撰定义文件、行号或函数行为。"
+  }
+]

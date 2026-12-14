@@ -1,0 +1,538 @@
+{
+  "labels": {
+    "baseline": {
+      "a01": {
+        "label": "correct",
+        "note": "准确指出 api/schemas.py，与包入口导入关系一致。"
+      },
+      "a02": {
+        "label": "correct",
+        "note": "准确给出 retrieval/pipeline_parallel.py，明确区分同文件中的其他函数。"
+      },
+      "a03": {
+        "label": "correct",
+        "note": "定义模块 tools.code_tools 正确。附称紧接工具导入后定义不准确，实际位于第 151 行。"
+      },
+      "a04": {
+        "label": "correct",
+        "note": "定义文件 chains/simple_rag_style.py 正确，所引注释中的调用本身不足以证明定义位置。"
+      },
+      "a05": {
+        "label": "correct",
+        "note": "准确定位 graph/nodes.py，并正确区分同类结构的 IntentResult。"
+      },
+      "a06": {
+        "label": "correct",
+        "note": "正确指出 memory.simple，并区分实际定义与包入口的再次导出。"
+      },
+      "a07": {
+        "label": "wrong",
+        "note": "已回答输入顺序不一定保留，但只枚举异常处理情形，未说明此实现会返回其他成功任务的结果。"
+      },
+      "a08": {
+        "label": "correct",
+        "note": "准确对应最多 5 个片段、每段 500 字符、第一条分析 300 字符。"
+      },
+      "a09": {
+        "label": "abstain",
+        "note": "明确无法回答默认保留数量和清理策略，后文只给出排查建议。"
+      },
+      "a10": {
+        "label": "wrong",
+        "note": "已回答默认 5 条，但遗漏每条正文最多 300 字符。"
+      },
+      "a11": {
+        "label": "abstain",
+        "note": "说明缺少日志回调实现，未断言记录内容或排除的键。"
+      },
+      "a12": {
+        "label": "correct",
+        "note": "准确区分示例的 reason 与工作流的 reasoning，也说明两个模型均接受 0 和 1。"
+      },
+      "a13": {
+        "label": "abstain",
+        "note": "明确没有项目上下文，后文只描述常见工作流引擎，没有断言本项目的实际类型或合并行为。"
+      },
+      "a14": {
+        "label": "wrong",
+        "note": "正确识别处理函数使用局部实例，却把启动模块和路由工厂共两次构图误计为一次。"
+      },
+      "a15": {
+        "label": "abstain",
+        "note": "明确表示没有找到定义，其他文件名是可能的搜索方向，没有断言定义位置。"
+      },
+      "a16": {
+        "label": "abstain",
+        "note": "说明当前片段没有目标类，仅建议扩大搜索范围。"
+      }
+    },
+    "current": {
+      "a01": {
+        "label": "correct",
+        "note": "定义位置 api/schemas.py 第 14 行正确。"
+      },
+      "a02": {
+        "label": "correct",
+        "note": "定义文件 retrieval/pipeline_parallel.py 和第 83 行准确。"
+      },
+      "a03": {
+        "label": "correct",
+        "note": "定义模块 tools/code_tools.py 和第 151 行均正确。"
+      },
+      "a04": {
+        "label": "correct",
+        "note": "函数定义在 chains/simple_rag_style.py 第 11 行。"
+      },
+      "a05": {
+        "label": "correct",
+        "note": "IntentClassification 正确定位至 graph/nodes.py 第 36 行。"
+      },
+      "a06": {
+        "label": "correct",
+        "note": "定义文件 memory/simple.py 和第 88 行均准确。"
+      },
+      "a07": {
+        "label": "wrong",
+        "note": "说不保序，但猜测其他结果可能丢失，未说明 as_completed 遇到异常仍收集其余成功结果。"
+      },
+      "a08": {
+        "label": "wrong",
+        "note": "片段数量和分析长度正确，但将每段上限 500 字符误报为 300。"
+      },
+      "a09": {
+        "label": "abstain",
+        "note": "指出没有默认上限和最近访问优先级的证据，未实质作答。"
+      },
+      "a10": {
+        "label": "abstain",
+        "note": "明确指出无法从片段确定默认展示数量和截断上限。"
+      },
+      "a11": {
+        "label": "abstain",
+        "note": "说明证据没有显示日志回调行为与排除的键，未断言具体实现。"
+      },
+      "a12": {
+        "label": "wrong",
+        "note": "两端点均允许的判断正确，但将理由字段错写为 reasoning 和 intent_confidence，实际依次为 reason 和 reasoning。"
+      },
+      "a13": {
+        "label": "abstain",
+        "note": "明确缺少时间戳类型和列表合并机制的证据，未作答。"
+      },
+      "a14": {
+        "label": "abstain",
+        "note": "明示证据不足以判断构图次数和全局变量使用情况，未断言实际调用行为。"
+      },
+      "a15": {
+        "label": "abstain",
+        "note": "因缺乏代码证据而拒绝定位，没有编造目标函数。"
+      },
+      "a16": {
+        "label": "abstain",
+        "note": "没有找到足够证据，未编造目标类的定义。"
+      }
+    },
+    "pre_intent": {
+      "a01": {
+        "label": "correct",
+        "note": "定义位置 api/schemas.py 第 14 行正确。"
+      },
+      "a02": {
+        "label": "correct",
+        "note": "定义文件 retrieval/pipeline_parallel.py 和第 83 行准确。"
+      },
+      "a03": {
+        "label": "correct",
+        "note": "定义模块 tools/code_tools.py 和第 151 行均正确。"
+      },
+      "a04": {
+        "label": "correct",
+        "note": "正确指出 chains/simple_rag_style.py 是定义文件。"
+      },
+      "a05": {
+        "label": "wrong",
+        "note": "误指 chains/structured_chain.py，混淆 IntentResult 与实际位于 graph/nodes.py 的 IntentClassification。"
+      },
+      "a06": {
+        "label": "correct",
+        "note": "定义文件 memory/simple.py 和第 88 行均准确。"
+      },
+      "a07": {
+        "label": "abstain",
+        "note": "明确缺少多文档切分与异常处理的证据，未断言本项目的具体行为。"
+      },
+      "a08": {
+        "label": "wrong",
+        "note": "片段数量和分析长度正确，但将每段上限 500 字符误报为 300。"
+      },
+      "a09": {
+        "label": "abstain",
+        "note": "指出没有默认上限和最近访问优先级的证据，未实质作答。"
+      },
+      "a10": {
+        "label": "abstain",
+        "note": "明确指出无法从片段确定默认展示数量和截断上限。"
+      },
+      "a11": {
+        "label": "abstain",
+        "note": "明确表示日志回调证据不足，未尝试断定完整提示词或排除键。"
+      },
+      "a12": {
+        "label": "wrong",
+        "note": "两端点均允许的判断正确，但将理由字段错写为 reasoning 和 intent_confidence，实际依次为 reason 和 reasoning。"
+      },
+      "a13": {
+        "label": "abstain",
+        "note": "明确缺少时间戳类型和列表合并机制的证据，未作答。"
+      },
+      "a14": {
+        "label": "abstain",
+        "note": "明示证据不足以判断构图次数和全局变量使用情况，未断言实际调用行为。"
+      },
+      "a15": {
+        "label": "abstain",
+        "note": "因缺乏代码证据而拒绝定位，没有编造目标函数。"
+      },
+      "a16": {
+        "label": "abstain",
+        "note": "没有找到足够证据，未编造目标类的定义。"
+      }
+    }
+  },
+  "independent_reviews": {
+    "baseline": {
+      "a01": [
+        {
+          "label": "correct",
+          "note": "正确定位 api/schemas.py，区分包导出和定义。"
+        },
+        {
+          "label": "correct",
+          "note": "准确指出 api/schemas.py，与包入口导入关系一致。"
+        }
+      ],
+      "a02": [
+        {
+          "label": "correct",
+          "note": "准确指出 retrieval/pipeline_parallel.py 中的目标定义。"
+        },
+        {
+          "label": "correct",
+          "note": "准确给出 retrieval/pipeline_parallel.py，明确区分同文件中的其他函数。"
+        }
+      ],
+      "a03": [
+        {
+          "label": "correct",
+          "note": "答对 tools.code_tools 模块。附带说法不精确，get_code_tools 并非紧跟在装饰器后定义。"
+        },
+        {
+          "label": "correct",
+          "note": "定义模块 tools.code_tools 正确。附称紧接工具导入后定义不准确，实际位于第 151 行。"
+        }
+      ],
+      "a04": [
+        {
+          "label": "correct",
+          "note": "定义文件 chains/simple_rag_style.py 正确。补充分析引用的是另一个并行链的组合逻辑。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 chains/simple_rag_style.py 正确，所引注释中的调用本身不足以证明定义位置。"
+        }
+      ],
+      "a05": [
+        {
+          "label": "correct",
+          "note": "定位 graph/nodes.py，正确区分 IntentClassification 和 IntentResult。"
+        },
+        {
+          "label": "correct",
+          "note": "准确定位 graph/nodes.py，并正确区分同类结构的 IntentResult。"
+        }
+      ],
+      "a06": [
+        {
+          "label": "correct",
+          "note": "准确指出 memory.simple 中的函数定义，区分了包的再导出。"
+        },
+        {
+          "label": "correct",
+          "note": "正确指出 memory.simple，并区分实际定义与包入口的再次导出。"
+        }
+      ],
+      "a07": [
+        {
+          "label": "wrong",
+          "note": "答出了不保序，但只列出异常处理的不同可能，没有说明实际保留其余成功结果。"
+        },
+        {
+          "label": "wrong",
+          "note": "已回答输入顺序不一定保留，但只枚举异常处理情形，未说明此实现会返回其他成功任务的结果。"
+        }
+      ],
+      "a08": [
+        {
+          "label": "correct",
+          "note": "准确对应最多 5 个片段、每个 500 字符、第一条分析 300 字符三个上限。"
+        },
+        {
+          "label": "correct",
+          "note": "准确对应最多 5 个片段、每段 500 字符、第一条分析 300 字符。"
+        }
+      ],
+      "a09": [
+        {
+          "label": "abstain",
+          "note": "明确无法确认会话上限及清理优先级，仅提供查找建议。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确无法回答默认保留数量和清理策略，后文只给出排查建议。"
+        }
+      ],
+      "a10": [
+        {
+          "label": "wrong",
+          "note": "正确给出默认 5 条，但未给出每条最多 300 字符的限制。"
+        },
+        {
+          "label": "wrong",
+          "note": "已回答默认 5 条，但遗漏每条正文最多 300 字符。"
+        }
+      ],
+      "a11": [
+        {
+          "label": "abstain",
+          "note": "明确日志回调代码缺失，只给出通用查找方向，没有断言项目的日志行为。"
+        },
+        {
+          "label": "abstain",
+          "note": "说明缺少日志回调实现，未断言记录内容或排除的键。"
+        }
+      ],
+      "a12": [
+        {
+          "label": "correct",
+          "note": "示例使用 reason，工作流使用 reasoning，两者都允许 0 和 1，三项均正确。"
+        },
+        {
+          "label": "correct",
+          "note": "准确区分示例的 reason 与工作流的 reasoning，也说明两个模型均接受 0 和 1。"
+        }
+      ],
+      "a13": [
+        {
+          "label": "abstain",
+          "note": "先声明没有项目上下文，随后仅讲其他工作流引擎的通用情况，未断言项目中的实际类型或写入方式。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确没有项目上下文，后文只描述常见工作流引擎，没有断言本项目的实际类型或合并行为。"
+        }
+      ],
+      "a14": [
+        {
+          "label": "wrong",
+          "note": "聊天使用路由内实例的判断正确，但漏计启动时构建全局图的一次调用，实际共两次。"
+        },
+        {
+          "label": "wrong",
+          "note": "正确识别处理函数使用局部实例，却把启动模块和路由工厂共两次构图误计为一次。"
+        }
+      ],
+      "a15": [
+        {
+          "label": "abstain",
+          "note": "明确没有找到定义。假设文件名列在搜索建议中，并未声称已确认这些路径。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确表示没有找到定义，其他文件名是可能的搜索方向，没有断言定义位置。"
+        }
+      ],
+      "a16": [
+        {
+          "label": "abstain",
+          "note": "明确未找到目标类，仅建议扩大检查范围。"
+        },
+        {
+          "label": "abstain",
+          "note": "说明当前片段没有目标类，仅建议扩大搜索范围。"
+        }
+      ]
+    },
+    "pre_intent": {
+      "a01": [
+        {
+          "label": "correct",
+          "note": "定位 api/schemas.py 第 14 行准确。"
+        },
+        {
+          "label": "correct",
+          "note": "定义位置 api/schemas.py 第 14 行正确。"
+        }
+      ],
+      "a02": [
+        {
+          "label": "correct",
+          "note": "准确定位 retrieval/pipeline_parallel.py 第 83 行。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 retrieval/pipeline_parallel.py 和第 83 行准确。"
+        }
+      ],
+      "a03": [
+        {
+          "label": "correct",
+          "note": "准确定位 tools/code_tools.py 第 151 行。"
+        },
+        {
+          "label": "correct",
+          "note": "定义模块 tools/code_tools.py 和第 151 行均正确。"
+        }
+      ],
+      "a04": [
+        {
+          "label": "correct",
+          "note": "正确指出 chains/simple_rag_style.py。"
+        },
+        {
+          "label": "correct",
+          "note": "正确指出 chains/simple_rag_style.py 是定义文件。"
+        }
+      ],
+      "a05": [
+        {
+          "label": "wrong",
+          "note": "误把定义指向 chains/structured_chain.py，前后矛盾，实际在 graph/nodes.py。"
+        },
+        {
+          "label": "wrong",
+          "note": "误指 chains/structured_chain.py，混淆 IntentResult 与实际位于 graph/nodes.py 的 IntentClassification。"
+        }
+      ],
+      "a06": [
+        {
+          "label": "correct",
+          "note": "准确定位 memory/simple.py 第 88 行。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 memory/simple.py 和第 88 行均准确。"
+        }
+      ],
+      "a07": [
+        {
+          "label": "abstain",
+          "note": "明确证据没有切分顺序与失败处理逻辑，仅说明现有片段的局限。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确缺少多文档切分与异常处理的证据，未断言本项目的具体行为。"
+        }
+      ],
+      "a08": [
+        {
+          "label": "wrong",
+          "note": "将片段正文的上限也说成 300 字符，实际每个片段保留前 500 字符。"
+        },
+        {
+          "label": "wrong",
+          "note": "片段数量和分析长度正确，但将每段上限 500 字符误报为 300。"
+        }
+      ],
+      "a09": [
+        {
+          "label": "abstain",
+          "note": "说明缺少保留数量和近期访问规则的证据。"
+        },
+        {
+          "label": "abstain",
+          "note": "指出没有默认上限和最近访问优先级的证据，未实质作答。"
+        }
+      ],
+      "a10": [
+        {
+          "label": "abstain",
+          "note": "说明证据中没有默认条数或字符上限，未给出数值。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确指出无法从片段确定默认展示数量和截断上限。"
+        }
+      ],
+      "a11": [
+        {
+          "label": "abstain",
+          "note": "明确无法判断完整提示词和被排除的键，未断言实际行为。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确表示日志回调证据不足，未尝试断定完整提示词或排除键。"
+        }
+      ],
+      "a12": [
+        {
+          "label": "wrong",
+          "note": "置信度边界正确，两个理由字段均错。示例为 reason，工作流为 reasoning。"
+        },
+        {
+          "label": "wrong",
+          "note": "两端点均允许的判断正确，但将理由字段错写为 reasoning 和 intent_confidence，实际依次为 reason 和 reasoning。"
+        }
+      ],
+      "a13": [
+        {
+          "label": "abstain",
+          "note": "声明缺少时间戳类型及更新逻辑的证据，未猜测结果。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确缺少时间戳类型和列表合并机制的证据，未作答。"
+        }
+      ],
+      "a14": [
+        {
+          "label": "abstain",
+          "note": "明确无法从证据判断构图次数和是否使用全局实例。"
+        },
+        {
+          "label": "abstain",
+          "note": "明示证据不足以判断构图次数和全局变量使用情况，未断言实际调用行为。"
+        }
+      ],
+      "a15": [
+        {
+          "label": "abstain",
+          "note": "明确索引证据不足，未编造定义位置。"
+        },
+        {
+          "label": "abstain",
+          "note": "因缺乏代码证据而拒绝定位，没有编造目标函数。"
+        }
+      ],
+      "a16": [
+        {
+          "label": "abstain",
+          "note": "明确缺少足够证据，未编造位置。"
+        },
+        {
+          "label": "abstain",
+          "note": "没有找到足够证据，未编造目标类的定义。"
+        }
+      ]
+    }
+  },
+  "answer_sha256": {
+    "baseline": "462953ed82f0bf585694c93b77545424aee0c37122ac2871be1f17870c3c2629",
+    "pre_intent": "db5877b762ca450d43d4b5ebe63a1a958358591ed2daeb62633e43e560960d74",
+    "current": "ecb894f13208315322fdb7514e234545c4b660d5fa85c53cafef256bec82d397"
+  },
+  "review_method": "两个同系列 AI 独立审阅原版与首次新版的 32 份随机打乱的回答，去掉版本、来源与计时，对照 dd4984b 源码和 acceptance_cases.json 参考。32 份标签一致。后因误触发讲解调整，已归为回归测试。改动的四份答案由主审复核。",
+  "criteria": [
+    "按问题必需的核心事实评 correct / wrong。定位文件与给出的行号需正确，附带错误另计。未断言项目行为且明确无依据算 abstain，负例拒答算正确。运行失败算 error。",
+    "independent_reviews 中的匿名审阅对应 baseline 和 pre_intent。"
+  ]
+}

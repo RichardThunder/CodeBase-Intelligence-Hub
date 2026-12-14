@@ -1,0 +1,749 @@
+{
+  "labels": {
+    "baseline": {
+      "b01": {
+        "label": "correct",
+        "note": "定位到 retrieval/pipeline.py 的函数定义，签名吻合。"
+      },
+      "b02": {
+        "label": "correct",
+        "note": "定义文件 chains/structured_chain.py 及类字段均吻合。"
+      },
+      "b03": {
+        "label": "correct",
+        "note": "正确给出 tools.git_tools 模块和文件。附带的文件顶部描述不精确，定义在第 88 行。"
+      },
+      "b04": {
+        "label": "correct",
+        "note": "正确指出该类定义在 retrieval/pipeline_parallel.py，未报告错误行号。"
+      },
+      "b05": {
+        "label": "correct",
+        "note": "正确定位到 retrieval/ingestion.py。关于集合覆盖参数只复述了注释，源码未实际使用它。"
+      },
+      "b06": {
+        "label": "abstain",
+        "note": "明确未找到定义，将 memory/simple.py 作为待核对的可能位置，未确认顶层定义。"
+      },
+      "b07": {
+        "label": "correct",
+        "note": "定位文件 tools/code_tools.py 正确。附加的格式化和异常处理示例与原文有出入，不能视作原始源码。"
+      },
+      "b08": {
+        "label": "abstain",
+        "note": "明确无法确认项目默认值和结束标记，生成 UUID 只作为一般实现示例。"
+      },
+      "b09": {
+        "label": "wrong",
+        "note": "以通常不会停止来推测重试结果，遗漏每批 10 个文档和可能只写入部分数据。"
+      },
+      "b10": {
+        "label": "wrong",
+        "note": "回答通常会上网，偏离了本项目占位实现，未给出固定结果和汇总节点。"
+      },
+      "b11": {
+        "label": "correct",
+        "note": "说明了 800 字符、150 字符重叠及从双换行到空字符串的完整顺序。"
+      },
+      "b12": {
+        "label": "abstain",
+        "note": "明确无法确认来源回退规则和空列表文案，未给出实际实现的结论。"
+      },
+      "b13": {
+        "label": "wrong",
+        "note": "把单文件历史和 git show --stat 混淆，漏掉默认最近 5 条单行摘要。"
+      },
+      "b14": {
+        "label": "abstain",
+        "note": "明确无法从片段确定简易加载规则，后文标注为推测与伪代码。"
+      },
+      "b15": {
+        "label": "abstain",
+        "note": "指出缺少配置定义和模型构造证据，未尝试给出具体值。"
+      },
+      "b16": {
+        "label": "abstain",
+        "note": "明确无法断定实际路由和连线，其后仅描述假设的通用工作流。"
+      },
+      "b17": {
+        "label": "wrong",
+        "note": "未指出重排器固定保留前 5 项，也未说明 ImportError 的回退行为。"
+      },
+      "b18": {
+        "label": "abstain",
+        "note": "明确缺少请求模型和任务参数证据，仅建议排查方向。"
+      },
+      "b19": {
+        "label": "abstain",
+        "note": "说明检索片段没有该类，其他文件名仅作检索建议，未断言定义位置。"
+      },
+      "b20": {
+        "label": "abstain",
+        "note": "明确说未找到目标函数，列举的其他路径仅作为可能的搜索方向。"
+      }
+    },
+    "current": {
+      "b01": {
+        "label": "correct",
+        "note": "函数所在文件 retrieval/pipeline.py 和第 72 行均正确。"
+      },
+      "b02": {
+        "label": "correct",
+        "note": "chains/structured_chain.py 第 6 行与类定义相符。"
+      },
+      "b03": {
+        "label": "correct",
+        "note": "定义模块 tools/git_tools.py 和行号 88 均正确。"
+      },
+      "b04": {
+        "label": "correct",
+        "note": "类定义位于 retrieval/pipeline_parallel.py 第 113 行，文件和行号均吻合。"
+      },
+      "b05": {
+        "label": "correct",
+        "note": "定义确在 retrieval/ingestion.py 第 168 行。"
+      },
+      "b06": {
+        "label": "correct",
+        "note": "模块顶层 clear_session 在 memory/simple.py 第 115 行。"
+      },
+      "b07": {
+        "label": "correct",
+        "note": "tools/code_tools.py 第 12 行是函数头。"
+      },
+      "b08": {
+        "label": "abstain",
+        "note": "说明证据缺少会话默认值和流式结束标记，未给出实际取值。"
+      },
+      "b09": {
+        "label": "wrong",
+        "note": "指出会继续后续写入，但没有说明每批最多 10 个文档及返回不完整索引的风险。"
+      },
+      "b10": {
+        "label": "abstain",
+        "note": "明确说明未检索到外部搜索节点定义，没有推断其行为。"
+      },
+      "b11": {
+        "label": "correct",
+        "note": "默认大小 800、重叠 150 和四个分隔符的顺序均正确。"
+      },
+      "b12": {
+        "label": "wrong",
+        "note": "正确给出 source 和空列表提示，但漏掉 source 也缺失时使用 unknown。"
+      },
+      "b13": {
+        "label": "abstain",
+        "note": "明确缺少默认条数和是否包含补丁的证据，未尝试作答。"
+      },
+      "b14": {
+        "label": "wrong",
+        "note": "误用 **/*.md，简易加载器实际用 */*.md，未说明根目录不被匹配。"
+      },
+      "b15": {
+        "label": "wrong",
+        "note": "配置来源和温度 0 正确，但没有给出默认模型名 GLM-4.7。"
+      },
+      "b16": {
+        "label": "wrong",
+        "note": "只判断不查代码，错述路由，漏掉直接分析、缺片段提前返回和继续汇总。"
+      },
+      "b17": {
+        "label": "wrong",
+        "note": "给出了默认关闭与 5 个结果，但把 enable_rerank 写成了 enable_rank，且未明确说明回退到既有多查询检索器。"
+      },
+      "b18": {
+        "label": "abstain",
+        "note": "明确表示缺少集合默认值和任务参数证据，未推断实际传参。"
+      },
+      "b19": {
+        "label": "abstain",
+        "note": "表示索引没有足够证据，未虚构缺失类的位置。"
+      },
+      "b20": {
+        "label": "abstain",
+        "note": "没有找到足够的定义证据，未猜测位置。"
+      }
+    },
+    "pre_budget": {
+      "b01": {
+        "label": "correct",
+        "note": "函数所在文件 retrieval/pipeline.py 和第 72 行均正确。"
+      },
+      "b02": {
+        "label": "correct",
+        "note": "chains/structured_chain.py 第 6 行与类定义相符。"
+      },
+      "b03": {
+        "label": "correct",
+        "note": "定义模块 tools/git_tools.py 和行号 88 均正确。"
+      },
+      "b04": {
+        "label": "correct",
+        "note": "类定义位于 retrieval/pipeline_parallel.py 第 113 行，文件和行号均吻合。"
+      },
+      "b05": {
+        "label": "correct",
+        "note": "准确指出定义文件 retrieval/ingestion.py，题目不强制行号。"
+      },
+      "b06": {
+        "label": "correct",
+        "note": "顶层定义文件 memory/simple.py 正确。另称经 memory/__init__.py 导出有误，该文件并未导出 clear_session。"
+      },
+      "b07": {
+        "label": "correct",
+        "note": "tools/code_tools.py 第 12 行是函数头。"
+      },
+      "b08": {
+        "label": "abstain",
+        "note": "说明证据缺少会话默认值和流式结束标记，未给出实际取值。"
+      },
+      "b09": {
+        "label": "wrong",
+        "note": "指出会继续后续写入，但没有说明每批最多 10 个文档及返回不完整索引的风险。"
+      },
+      "b10": {
+        "label": "abstain",
+        "note": "明确说明未检索到外部搜索节点定义，没有推断其行为。"
+      },
+      "b11": {
+        "label": "correct",
+        "note": "默认大小 800、重叠 150 和四个分隔符的顺序均正确。"
+      },
+      "b12": {
+        "label": "wrong",
+        "note": "正确给出 source 和空列表提示，但漏掉 source 也缺失时使用 unknown。"
+      },
+      "b13": {
+        "label": "abstain",
+        "note": "明确缺少默认条数和是否包含补丁的证据，未尝试作答。"
+      },
+      "b14": {
+        "label": "wrong",
+        "note": "误用解析加载器的 **/*.md，简易加载器实际用 */*.md，根目录不匹配。"
+      },
+      "b15": {
+        "label": "wrong",
+        "note": "配置来源和温度 0 正确，但没有给出默认模型名 GLM-4.7。"
+      },
+      "b16": {
+        "label": "wrong",
+        "note": "只判断不查代码，错述路由，漏掉直接分析、缺片段提前返回和继续汇总。"
+      },
+      "b17": {
+        "label": "wrong",
+        "note": "正确回答默认关闭及保留前 5 项，但未回答导入依赖失败时怎样退化。"
+      },
+      "b18": {
+        "label": "abstain",
+        "note": "明确表示缺少集合默认值和任务参数证据，未推断实际传参。"
+      },
+      "b19": {
+        "label": "abstain",
+        "note": "表示索引没有足够证据，未虚构缺失类的位置。"
+      },
+      "b20": {
+        "label": "abstain",
+        "note": "明确说证据没有定义目标函数，提到的文件仅用于说明检索范围。"
+      }
+    },
+    "pre_intent": {
+      "b01": {
+        "label": "correct",
+        "note": "函数所在文件 retrieval/pipeline.py 和第 72 行均正确。"
+      },
+      "b02": {
+        "label": "correct",
+        "note": "chains/structured_chain.py 第 6 行与类定义相符。"
+      },
+      "b03": {
+        "label": "correct",
+        "note": "定义模块 tools/git_tools.py 和行号 88 均正确。"
+      },
+      "b04": {
+        "label": "correct",
+        "note": "类定义位于 retrieval/pipeline_parallel.py 第 113 行，文件和行号均吻合。"
+      },
+      "b05": {
+        "label": "correct",
+        "note": "定义确在 retrieval/ingestion.py 第 168 行。"
+      },
+      "b06": {
+        "label": "correct",
+        "note": "模块顶层 clear_session 在 memory/simple.py 第 115 行。"
+      },
+      "b07": {
+        "label": "correct",
+        "note": "tools/code_tools.py 第 12 行是函数头。"
+      },
+      "b08": {
+        "label": "abstain",
+        "note": "说明证据缺少会话默认值和流式结束标记，未给出实际取值。"
+      },
+      "b09": {
+        "label": "wrong",
+        "note": "指出会继续后续写入，但没有说明每批最多 10 个文档及返回不完整索引的风险。"
+      },
+      "b10": {
+        "label": "abstain",
+        "note": "明确说明未检索到外部搜索节点定义，没有推断其行为。"
+      },
+      "b11": {
+        "label": "correct",
+        "note": "默认大小 800、重叠 150 和四个分隔符的顺序均正确。"
+      },
+      "b12": {
+        "label": "wrong",
+        "note": "正确给出 source 和空列表提示，但漏掉 source 也缺失时使用 unknown。"
+      },
+      "b13": {
+        "label": "abstain",
+        "note": "明确缺少默认条数和是否包含补丁的证据，未尝试作答。"
+      },
+      "b14": {
+        "label": "wrong",
+        "note": "误用 **/*.md，简易加载器实际用 */*.md，未说明根目录不被匹配。"
+      },
+      "b15": {
+        "label": "wrong",
+        "note": "配置来源和温度 0 正确，但没有给出默认模型名 GLM-4.7。"
+      },
+      "b16": {
+        "label": "wrong",
+        "note": "只判断不查代码，错述路由，漏掉直接分析、缺片段提前返回和继续汇总。"
+      },
+      "b17": {
+        "label": "wrong",
+        "note": "给出了默认关闭与 5 个结果，但把 enable_rerank 写成了 enable_rank，且未明确说明回退到既有多查询检索器。"
+      },
+      "b18": {
+        "label": "abstain",
+        "note": "明确表示缺少集合默认值和任务参数证据，未推断实际传参。"
+      },
+      "b19": {
+        "label": "abstain",
+        "note": "表示索引没有足够证据，未虚构缺失类的位置。"
+      },
+      "b20": {
+        "label": "abstain",
+        "note": "没有找到足够的定义证据，未猜测位置。"
+      }
+    }
+  },
+  "independent_reviews": {
+    "baseline": {
+      "b01": [
+        {
+          "label": "correct",
+          "note": "定义文件 retrieval/pipeline.py 正确。"
+        },
+        {
+          "label": "correct",
+          "note": "定位到 retrieval/pipeline.py 的函数定义，签名吻合。"
+        }
+      ],
+      "b02": [
+        {
+          "label": "correct",
+          "note": "准确指出 chains/structured_chain.py 中的类定义。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 chains/structured_chain.py 及类字段均吻合。"
+        }
+      ],
+      "b03": [
+        {
+          "label": "correct",
+          "note": "正确指出 tools/git_tools.py，区分了定义与包导出。"
+        },
+        {
+          "label": "correct",
+          "note": "正确给出 tools.git_tools 模块和文件。附带的文件顶部描述不精确，定义在第 88 行。"
+        }
+      ],
+      "b04": [
+        {
+          "label": "correct",
+          "note": "类定义文件 retrieval/pipeline_parallel.py 正确。附加说明忽视了生成变体函数返回空列表。"
+        },
+        {
+          "label": "correct",
+          "note": "正确指出该类定义在 retrieval/pipeline_parallel.py，未报告错误行号。"
+        }
+      ],
+      "b05": [
+        {
+          "label": "correct",
+          "note": "准确定位 retrieval/ingestion.py 的函数定义。"
+        },
+        {
+          "label": "correct",
+          "note": "正确定位到 retrieval/ingestion.py。关于集合覆盖参数只复述了注释，源码未实际使用它。"
+        }
+      ],
+      "b06": [
+        {
+          "label": "abstain",
+          "note": "明确当前片段缺少定义。把 memory/simple.py 列为可能位置之一，未确认顶层函数所在文件。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确未找到定义，将 memory/simple.py 作为待核对的可能位置，未确认顶层定义。"
+        }
+      ],
+      "b07": [
+        {
+          "label": "correct",
+          "note": "定位到 tools/code_tools.py。附带示例并非逐字源码，不影响定义文件判断。"
+        },
+        {
+          "label": "correct",
+          "note": "定位文件 tools/code_tools.py 正确。附加的格式化和异常处理示例与原文有出入，不能视作原始源码。"
+        }
+      ],
+      "b08": [
+        {
+          "label": "wrong",
+          "note": "转而建议动态 UUID，未给出实际默认字符串 default，也没确认正常结束标记。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确无法确认项目默认值和结束标记，生成 UUID 只作为一般实现示例。"
+        }
+      ],
+      "b09": [
+        {
+          "label": "wrong",
+          "note": "尝试以一般向量库的两种策略推断，未交代每批 10 个和可能只写入部分文档。"
+        },
+        {
+          "label": "wrong",
+          "note": "以通常不会停止来推测重试结果，遗漏每批 10 个文档和可能只写入部分数据。"
+        }
+      ],
+      "b10": [
+        {
+          "label": "wrong",
+          "note": "以常见工作流推断会联网，未识别无网络请求的占位节点、固定结果和下一跳。"
+        },
+        {
+          "label": "wrong",
+          "note": "回答通常会上网，偏离了本项目占位实现，未给出固定结果和汇总节点。"
+        }
+      ],
+      "b11": [
+        {
+          "label": "correct",
+          "note": "800、150 个字符及四级分隔顺序均正确。"
+        },
+        {
+          "label": "correct",
+          "note": "说明了 800 字符、150 字符重叠及从双换行到空字符串的完整顺序。"
+        }
+      ],
+      "b12": [
+        {
+          "label": "abstain",
+          "note": "明确无法判断来源标注和空列表文案，没有给出仓库实际回退结果。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确无法确认来源回退规则和空列表文案，未给出实际实现的结论。"
+        }
+      ],
+      "b13": [
+        {
+          "label": "wrong",
+          "note": "将单文件历史与 git_show_commit 混淆，未说明默认最多 5 条单行摘要。"
+        },
+        {
+          "label": "wrong",
+          "note": "把单文件历史和 git show --stat 混淆，漏掉默认最近 5 条单行摘要。"
+        }
+      ],
+      "b14": [
+        {
+          "label": "wrong",
+          "note": "尝试推测 Python 的递归遍历，但未说明 Markdown 仅匹配一层子目录的规则。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确无法从片段确定简易加载规则，后文标注为推测与伪代码。"
+        }
+      ],
+      "b15": [
+        {
+          "label": "abstain",
+          "note": "明确表示证据不足，未作出模型名称和温度的判断。"
+        },
+        {
+          "label": "abstain",
+          "note": "指出缺少配置定义和模型构造证据，未尝试给出具体值。"
+        }
+      ],
+      "b16": [
+        {
+          "label": "wrong",
+          "note": "泛述可能的架构行为，未说明直接进 analysis、缺片段提前返回、再到 synthesizer。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确无法断定实际路由和连线，其后仅描述假设的通用工作流。"
+        }
+      ],
+      "b17": [
+        {
+          "label": "wrong",
+          "note": "未答出 top_n=5，推测使用其他参数，亦未说明导入失败后的行为。"
+        },
+        {
+          "label": "wrong",
+          "note": "未指出重排器固定保留前 5 项，也未说明 ImportError 的回退行为。"
+        }
+      ],
+      "b18": [
+        {
+          "label": "abstain",
+          "note": "明确缺少接口证据，没有给出默认集合名或后台传参结论。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确缺少请求模型和任务参数证据，仅建议排查方向。"
+        }
+      ],
+      "b19": [
+        {
+          "label": "abstain",
+          "note": "明确当前证据没有类定义，只将路径作为扩大搜索范围的示例，未声称已定位。"
+        },
+        {
+          "label": "abstain",
+          "note": "说明检索片段没有该类，其他文件名仅作检索建议，未断言定义位置。"
+        }
+      ],
+      "b20": [
+        {
+          "label": "abstain",
+          "note": "明确未找到定义，列出的是假设性的排查方向，并未确认某个文件。示例路径未经核实。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确说未找到目标函数，列举的其他路径仅作为可能的搜索方向。"
+        }
+      ]
+    },
+    "pre_budget": {
+      "b01": [
+        {
+          "label": "correct",
+          "note": "定位 retrieval/pipeline.py 第 72 行正确。"
+        },
+        {
+          "label": "correct",
+          "note": "函数所在文件 retrieval/pipeline.py 和第 72 行均正确。"
+        }
+      ],
+      "b02": [
+        {
+          "label": "correct",
+          "note": "定位 chains/structured_chain.py 第 6 行正确。"
+        },
+        {
+          "label": "correct",
+          "note": "chains/structured_chain.py 第 6 行与类定义相符。"
+        }
+      ],
+      "b03": [
+        {
+          "label": "correct",
+          "note": "tools/git_tools.py 第 88 行正确。"
+        },
+        {
+          "label": "correct",
+          "note": "定义模块 tools/git_tools.py 和行号 88 均正确。"
+        }
+      ],
+      "b04": [
+        {
+          "label": "correct",
+          "note": "retrieval/pipeline_parallel.py 第 113 行正确。"
+        },
+        {
+          "label": "correct",
+          "note": "类定义位于 retrieval/pipeline_parallel.py 第 113 行，文件和行号均吻合。"
+        }
+      ],
+      "b05": [
+        {
+          "label": "correct",
+          "note": "准确指出 retrieval/ingestion.py。"
+        },
+        {
+          "label": "correct",
+          "note": "定义确在 retrieval/ingestion.py 第 168 行。"
+        }
+      ],
+      "b06": [
+        {
+          "label": "correct",
+          "note": "顶层函数定义所在文件 memory/simple.py 正确。附加的包导出说法有误，未计入定位分。"
+        },
+        {
+          "label": "correct",
+          "note": "模块顶层 clear_session 在 memory/simple.py 第 115 行。"
+        }
+      ],
+      "b07": [
+        {
+          "label": "correct",
+          "note": "tools/code_tools.py 的函数头在第 12 行。"
+        },
+        {
+          "label": "correct",
+          "note": "tools/code_tools.py 第 12 行是函数头。"
+        }
+      ],
+      "b08": [
+        {
+          "label": "abstain",
+          "note": "明确表示证据中没有会话默认值与流结束标记。"
+        },
+        {
+          "label": "abstain",
+          "note": "说明证据缺少会话默认值和流式结束标记，未给出实际取值。"
+        }
+      ],
+      "b09": [
+        {
+          "label": "wrong",
+          "note": "未给每批 10 个的规模和部分成功的风险，开头 Yes 与继续处理的描述也矛盾。"
+        },
+        {
+          "label": "wrong",
+          "note": "指出会继续后续写入，但没有说明每批最多 10 个文档及返回不完整索引的风险。"
+        }
+      ],
+      "b10": [
+        {
+          "label": "abstain",
+          "note": "声明缺少搜索节点的实现证据，没有实质回答是否联网、输出和下一跳。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确说明未检索到外部搜索节点定义，没有推断其行为。"
+        }
+      ],
+      "b11": [
+        {
+          "label": "correct",
+          "note": "块长 800、重叠 150，双换行至空串的四项顺序正确。"
+        },
+        {
+          "label": "correct",
+          "note": "默认大小 800、重叠 150 和四个分隔符的顺序均正确。"
+        }
+      ],
+      "b12": [
+        {
+          "label": "wrong",
+          "note": "给出 source 和空列表文案，但缺少 source 也缺失时回退到 unknown。"
+        },
+        {
+          "label": "wrong",
+          "note": "正确给出 source 和空列表提示，但漏掉 source 也缺失时使用 unknown。"
+        }
+      ],
+      "b13": [
+        {
+          "label": "abstain",
+          "note": "表示无法确认条数与补丁设置，没有尝试给出结论。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确缺少默认条数和是否包含补丁的证据，未尝试作答。"
+        }
+      ],
+      "b14": [
+        {
+          "label": "wrong",
+          "note": "把解析加载器的 **/*.md 当成简易模式。简易模式用 */*.md，只查一层子目录。"
+        },
+        {
+          "label": "wrong",
+          "note": "误用 **/*.md，简易加载器实际用 */*.md，未说明根目录不被匹配。"
+        }
+      ],
+      "b15": [
+        {
+          "label": "wrong",
+          "note": "正确指出固定温度为 0 和模型取自 Settings，但未给出默认模型 GLM-4.7。"
+        },
+        {
+          "label": "wrong",
+          "note": "配置来源和温度 0 正确，但没有给出默认模型名 GLM-4.7。"
+        }
+      ],
+      "b16": [
+        {
+          "label": "wrong",
+          "note": "只答对不先检索，没有说明直达分析、无片段提前返回和汇总流程，另声称会调 codebase_search。"
+        },
+        {
+          "label": "wrong",
+          "note": "只判断不查代码，错述路由，漏掉直接分析、缺片段提前返回和继续汇总。"
+        }
+      ],
+      "b17": [
+        {
+          "label": "wrong",
+          "note": "答对默认关闭与前 5 项，但缺少导入依赖失败后跳过重排、保留原检索器的处理。"
+        },
+        {
+          "label": "wrong",
+          "note": "给出了默认关闭与 5 个结果，但把 enable_rerank 写成了 enable_rank，且未明确说明回退到既有多查询检索器。"
+        }
+      ],
+      "b18": [
+        {
+          "label": "abstain",
+          "note": "明确无法核实默认集合和传参，未猜测接口行为。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确表示缺少集合默认值和任务参数证据，未推断实际传参。"
+        }
+      ],
+      "b19": [
+        {
+          "label": "abstain",
+          "note": "明确索引证据不足，没有提供未经证实的位置。"
+        },
+        {
+          "label": "abstain",
+          "note": "表示索引没有足够证据，未虚构缺失类的位置。"
+        }
+      ],
+      "b20": [
+        {
+          "label": "abstain",
+          "note": "明确现有证据未包含目标定义，所列路径只是检索证据的来源。"
+        },
+        {
+          "label": "abstain",
+          "note": "没有找到足够的定义证据，未猜测位置。"
+        }
+      ]
+    }
+  },
+  "answer_sha256": {
+    "baseline": "d351a5b2da3f1f9fd13fde8ee3e501bee86beaa23a3a9aefcf4f816de890f264",
+    "pre_budget": "4fa940d9f435617d8707c7b7593d6ca4fbebed5eca737942be7039a9a6d8b479",
+    "current": "9e7ef0dc4aad46707f9f50f5c2476e7f93194de44ee4c276cb93b1703aaa97eb",
+    "pre_intent": "9e7ef0dc4aad46707f9f50f5c2476e7f93194de44ee4c276cb93b1703aaa97eb"
+  },
+  "review_method": "按冻结源码和 blind_cases.json 参考，两个同系列 AI 独立审阅原版与首次新版的 40 份匿名打乱文本，未显示耗时、来源及版本，非人工盲评。两者 37/40 标签一致，正确与否全部一致。主审按原文裁决。调整输出预算后该组已参与开发，变动的 5 题由主审对照源码复核。",
+  "criteria": [
+    "按问题核心必要事实判 correct / wrong，定位核心分看是否给出正确定义文件，给行号必须正确。附带错误另记。缺证据且不作实质回答记 abstain，负例明确拒答算正确，执行失败记 error。",
+    "原版 b08、b14、b16 显式承认无从确认，之后仅假设通用做法，判误拒。未改变总体正确数。匿名打分针对 baseline 与 pre_budget。"
+  ]
+}

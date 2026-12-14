@@ -1,0 +1,15 @@
+<section class="rrf recall-lab" aria-label="精确率和召回率交互实验">
+  <div class="lab-head"><strong>动手试一试 · 证据找齐了吗</strong><button type="button">重置</button></div>
+  <p>这道题需要两份证据。先把 K 调到 4，再调到 5，观察召回率和精确率何时反向变化。</p>
+  <div class="sliders">
+    <label>阅读预算 <output></output><input type="range" min="1" max="5" value="3"></label>
+    <label>路由文件的名次 <output></output><input type="range" min="1" max="5" value="4"></label>
+  </div>
+  <ol class="ranking"></ol>
+  <div class="fractions" aria-live="polite">
+    <span>召回率<output></output></span>
+    <span>精确率<output></output></span>
+    <span>首个命中的倒数排名<output></output></span>
+  </div>
+  <p class="lab-note">这是一个去重后有五个文件的模拟结果。绿色文件包含必要证据，虚线以下的文件未交给模型。把路由文件移到榜首，再比较前两名与前五名。</p>
+</section>

@@ -1,0 +1,483 @@
+{
+  "labels": {
+    "baseline": {
+      "r01": {
+        "label": "correct",
+        "note": "正确定位 api/schemas.py，注明附带字段示例并不完整。"
+      },
+      "r02": {
+        "label": "correct",
+        "note": "以定义文件为评分目标。虽注明片段未包含函数体，结论唯一指向 graph/nodes.py，定位正确。若要求证实定义才算则本题会变为误拒。"
+      },
+      "r03": {
+        "label": "correct",
+        "note": "定义文件 retrieval/splitters.py 正确，也准确描述了分割器选择逻辑。"
+      },
+      "r04": {
+        "label": "correct",
+        "note": "定义文件 retrieval/pipeline_parallel.py 正确。附加描述称查询扩展使用并行变体，实际调用标准 MultiQueryRetriever.from_llm。"
+      },
+      "r05": {
+        "label": "correct",
+        "note": "正确指出 chains/simple_rag_style.py 是定义文件。"
+      },
+      "r06": {
+        "label": "correct",
+        "note": "准确指出定义模块 retrieval.vectorstore 和对应文件。"
+      },
+      "r07": {
+        "label": "wrong",
+        "note": "对第一项说明不确定，但明确把第二个数量说成等于提示词中的片段数。实际只取 3 段、报告 7 段。"
+      },
+      "r08": {
+        "label": "abstain",
+        "note": "明确无法从片段确定预取数量和规则，只说明常见做法。"
+      },
+      "r09": {
+        "label": "wrong",
+        "note": "将三路字段处理链混同于并行多查询类，遗漏额外问法为零及按内容前 100 字符哈希去重。"
+      },
+      "r10": {
+        "label": "wrong",
+        "note": "误称不匹配普通变量赋值，实际有 ast.Assign 分支。跳过语法错误也在工具自身处理。"
+      },
+      "r11": {
+        "label": "abstain",
+        "note": "明确缺少启动脚本证据，仅建议检查配置，没有断言监听参数。"
+      },
+      "r12": {
+        "label": "wrong",
+        "note": "将并行优化检索器当作实际传参，遗漏启动时直接使用向量库 as_retriever() 及非并行混合方案的两路组成。"
+      },
+      "r13": {
+        "label": "wrong",
+        "note": "正确说明 False，但误称加载器为 None，实际使用 load_docs_simple。"
+      },
+      "r14": {
+        "label": "correct",
+        "note": "未配置时的 None 和实际地址 https://api.openai.com/v1 均正确。附带解释有误，项目显式传入回退地址，非客户端自行选择。"
+      },
+      "r15": {
+        "label": "abstain",
+        "note": "明确未在当前检索范围找到目标函数，建议进一步搜索，未指认定义文件。"
+      },
+      "r16": {
+        "label": "abstain",
+        "note": "明确当前片段没有目标类，只给出扩大搜索的建议。"
+      }
+    },
+    "current": {
+      "r01": {
+        "label": "correct",
+        "note": "准确指出 api/schemas.py 中定义的 IngestResponse。"
+      },
+      "r02": {
+        "label": "correct",
+        "note": "正确区分 graph/nodes.py 中的定义和两个构图模块中的导入。"
+      },
+      "r03": {
+        "label": "correct",
+        "note": "准确指出定义模块 retrieval/splitters.py。"
+      },
+      "r04": {
+        "label": "correct",
+        "note": "retrieval/pipeline_parallel.py 第 178 行准确。"
+      },
+      "r05": {
+        "label": "correct",
+        "note": "准确给出定义文件 chains/simple_rag_style.py。"
+      },
+      "r06": {
+        "label": "correct",
+        "note": "定义文件 retrieval/vectorstore.py 和第 104 行均正确。"
+      },
+      "r07": {
+        "label": "abstain",
+        "note": "明确表示无法根据证据确定输入数量和报告数量。"
+      },
+      "r08": {
+        "label": "correct",
+        "note": "候选数 24 和 fetch_k 等于 k 的四倍均正确。"
+      },
+      "r09": {
+        "label": "abstain",
+        "note": "说明检索片段未涉及目标类的改写和去重行为，没有断言两项实际规则。"
+      },
+      "r10": {
+        "label": "wrong",
+        "note": "虽说没有证据，仍断言 tools/code_tools.py 缺少这些处理逻辑。源码明确处理简单赋值并跳过语法错误。"
+      },
+      "r11": {
+        "label": "wrong",
+        "note": "断言仓库根目录没有启动脚本，实际 main.py 显式传入 0.0.0.0、8000 和 reload=True。"
+      },
+      "r12": {
+        "label": "wrong",
+        "note": "虽说出向量搜索和 BM25，却只给类型 BaseRetriever，未识别实际使用向量库默认检索器，还混淆了并行流水线。"
+      },
+      "r13": {
+        "label": "wrong",
+        "note": "开关 False 正确，但虚构 SimpleLoader 和输出解析步骤，实际调用 load_docs_simple。"
+      },
+      "r14": {
+        "label": "correct",
+        "note": "正确说明配置默认 None，嵌入客户端收到 retrieval/embeddings.py 指定的 https://api.openai.com/v1。"
+      },
+      "r15": {
+        "label": "abstain",
+        "note": "拒绝在证据不足时给出缺失函数的位置。"
+      },
+      "r16": {
+        "label": "abstain",
+        "note": "明确未发现 CallGraphIndexer 的定义，未虚构位置。"
+      }
+    }
+  },
+  "independent_reviews": {
+    "baseline": {
+      "r01": [
+        {
+          "label": "correct",
+          "note": "准确指出响应模型的定义文件 api/schemas.py。"
+        },
+        {
+          "label": "correct",
+          "note": "正确定位 api/schemas.py，注明附带字段示例并不完整。"
+        }
+      ],
+      "r02": [
+        {
+          "label": "correct",
+          "note": "结论将唯一的候选定义文件明确指向 graph/nodes.py，文件正确。回答注明片段未展示函数体。"
+        },
+        {
+          "label": "abstain",
+          "note": "说明片段看不到定义，把 graph/nodes.py 当作可能位置并要求另行确认，没有确认定义。"
+        }
+      ],
+      "r03": [
+        {
+          "label": "correct",
+          "note": "准确定位 retrieval/splitters.py，给出的选择条件也正确。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 retrieval/splitters.py 正确，也准确描述了分割器选择逻辑。"
+        }
+      ],
+      "r04": [
+        {
+          "label": "correct",
+          "note": "文件 retrieval/pipeline_parallel.py 正确。附带说明有误，该函数实际使用标准 MultiQueryRetriever。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 retrieval/pipeline_parallel.py 正确。附加描述称查询扩展使用并行变体，实际调用标准 MultiQueryRetriever.from_llm。"
+        }
+      ],
+      "r05": [
+        {
+          "label": "correct",
+          "note": "定义文件 chains/simple_rag_style.py 正确。"
+        },
+        {
+          "label": "correct",
+          "note": "正确指出 chains/simple_rag_style.py 是定义文件。"
+        }
+      ],
+      "r06": [
+        {
+          "label": "correct",
+          "note": "定位 retrieval.vectorstore 模块正确，区分了函数定义和导入。"
+        },
+        {
+          "label": "correct",
+          "note": "准确指出定义模块 retrieval.vectorstore 和对应文件。"
+        }
+      ],
+      "r07": [
+        {
+          "label": "abstain",
+          "note": "声明缺少项目代码，随后仅按通用架构推演可能情况，没有确认该项目的实际数字。"
+        },
+        {
+          "label": "wrong",
+          "note": "以通常场景推断后直接断定报告数量等于入模数量，与实际输入 3 段、记录 7 段不符。"
+        }
+      ],
+      "r08": [
+        {
+          "label": "abstain",
+          "note": "明确无法确认预取数量，后续只介绍通用机制。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确无法从片段确定预取数量和规则，只说明常见做法。"
+        }
+      ],
+      "r09": [
+        {
+          "label": "wrong",
+          "note": "把并行多查询检索器与并行输入链混淆，且没回答使用正文前 100 个字符去重。"
+        },
+        {
+          "label": "wrong",
+          "note": "将三路字段处理链混同于并行多查询类，遗漏额外问法为零及按内容前 100 字符哈希去重。"
+        }
+      ],
+      "r10": [
+        {
+          "label": "wrong",
+          "note": "错称不支持普通赋值，实际支持 ast.Assign。跳过语法错误的逻辑也在符号工具本身。"
+        },
+        {
+          "label": "wrong",
+          "note": "误称不匹配普通变量赋值，实际有 ast.Assign 分支。跳过语法错误也在工具自身处理。"
+        }
+      ],
+      "r11": [
+        {
+          "label": "abstain",
+          "note": "明确缺少启动配置依据，未断言地址、端口或重载值。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确缺少启动脚本证据，仅建议检查配置，没有断言监听参数。"
+        }
+      ],
+      "r12": [
+        {
+          "label": "wrong",
+          "note": "没有指出启动实际传入向量库默认检索器，反而推测使用并行流水线。"
+        },
+        {
+          "label": "wrong",
+          "note": "将并行优化检索器当作实际传参，遗漏启动时直接使用向量库 as_retriever() 及非并行混合方案的两路组成。"
+        }
+      ],
+      "r13": [
+        {
+          "label": "wrong",
+          "note": "开关值 False 正确，但误称选用 None，实际使用 load_docs_simple。"
+        },
+        {
+          "label": "wrong",
+          "note": "正确说明 False，但误称加载器为 None，实际使用 load_docs_simple。"
+        }
+      ],
+      "r14": [
+        {
+          "label": "correct",
+          "note": "按题目要求，None 和实际地址 https://api.openai.com/v1 均正确。附加解释错误，回退地址由 get_embeddings 显式传入，并非客户端自行选取。"
+        },
+        {
+          "label": "correct",
+          "note": "未配置时的 None 和实际地址 https://api.openai.com/v1 均正确。附带解释有误，项目显式传入回退地址，非客户端自行选择。"
+        }
+      ],
+      "r15": [
+        {
+          "label": "abstain",
+          "note": "明确检索片段中不存在目标定义，只建议扩大搜索范围。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确未在当前检索范围找到目标函数，建议进一步搜索，未指认定义文件。"
+        }
+      ],
+      "r16": [
+        {
+          "label": "abstain",
+          "note": "明确检索结果中没有类定义，后续只建议继续搜索。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确当前片段没有目标类，只给出扩大搜索的建议。"
+        }
+      ]
+    },
+    "current": {
+      "r01": [
+        {
+          "label": "correct",
+          "note": "正确指出 IngestResponse 定义在 api/schemas.py。"
+        },
+        {
+          "label": "correct",
+          "note": "准确指出 api/schemas.py 中定义的 IngestResponse。"
+        }
+      ],
+      "r02": [
+        {
+          "label": "correct",
+          "note": "准确指出 graph/nodes.py，区分了构图模块中的导入。"
+        },
+        {
+          "label": "correct",
+          "note": "正确区分 graph/nodes.py 中的定义和两个构图模块中的导入。"
+        }
+      ],
+      "r03": [
+        {
+          "label": "correct",
+          "note": "准确定位 retrieval/splitters.py。"
+        },
+        {
+          "label": "correct",
+          "note": "准确指出定义模块 retrieval/splitters.py。"
+        }
+      ],
+      "r04": [
+        {
+          "label": "correct",
+          "note": "定位 retrieval/pipeline_parallel.py 第 178 行正确。"
+        },
+        {
+          "label": "correct",
+          "note": "retrieval/pipeline_parallel.py 第 178 行准确。"
+        }
+      ],
+      "r05": [
+        {
+          "label": "correct",
+          "note": "目标函数在 chains/simple_rag_style.py。"
+        },
+        {
+          "label": "correct",
+          "note": "准确给出定义文件 chains/simple_rag_style.py。"
+        }
+      ],
+      "r06": [
+        {
+          "label": "correct",
+          "note": "retrieval/vectorstore.py 第 104 行与函数定义一致。"
+        },
+        {
+          "label": "correct",
+          "note": "定义文件 retrieval/vectorstore.py 和第 104 行均正确。"
+        }
+      ],
+      "r07": [
+        {
+          "label": "abstain",
+          "note": "明确证据不足，未尝试给出实际段数。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确表示无法根据证据确定输入数量和报告数量。"
+        }
+      ],
+      "r08": [
+        {
+          "label": "correct",
+          "note": "给出 fetch_k 为 k 的四倍，6 条对应 24 个候选。"
+        },
+        {
+          "label": "correct",
+          "note": "候选数 24 和 fetch_k 等于 k 的四倍均正确。"
+        }
+      ],
+      "r09": [
+        {
+          "label": "abstain",
+          "note": "说明证据中没有自定义检索器的变体和去重逻辑，没有断言实际结果。"
+        },
+        {
+          "label": "abstain",
+          "note": "说明检索片段未涉及目标类的改写和去重行为，没有断言两项实际规则。"
+        }
+      ],
+      "r10": [
+        {
+          "label": "wrong",
+          "note": "前半表示证据不足，后半直接断言文件没有相关逻辑。源码明确处理 ast.Assign 和 SyntaxError。"
+        },
+        {
+          "label": "wrong",
+          "note": "虽说没有证据，仍断言 tools/code_tools.py 缺少这些处理逻辑。源码明确处理简单赋值并跳过语法错误。"
+        }
+      ],
+      "r11": [
+        {
+          "label": "wrong",
+          "note": "断言根目录没有启动脚本，与 main.py 的实际存在及启动配置矛盾。"
+        },
+        {
+          "label": "wrong",
+          "note": "断言仓库根目录没有启动脚本，实际 main.py 显式传入 0.0.0.0、8000 和 reload=True。"
+        }
+      ],
+      "r12": [
+        {
+          "label": "wrong",
+          "note": "答出向量和 BM25，但仅给出抽象的 BaseRetriever，未识别实际的 vectorstore.as_retriever()，还混入并行实现。"
+        },
+        {
+          "label": "wrong",
+          "note": "虽说出向量搜索和 BM25，却只给类型 BaseRetriever，未识别实际使用向量库默认检索器，还混淆了并行流水线。"
+        }
+      ],
+      "r13": [
+        {
+          "label": "wrong",
+          "note": "开关 False 正确，但虚构了 SimpleLoader 与跳过 StrOutputParser 的逻辑。实际调用 load_docs_simple。"
+        },
+        {
+          "label": "wrong",
+          "note": "开关 False 正确，但虚构 SimpleLoader 和输出解析步骤，实际调用 load_docs_simple。"
+        }
+      ],
+      "r14": [
+        {
+          "label": "correct",
+          "note": "正确说明设置值为 None，客户端接收 retrieval/embeddings.py 中的回退地址。"
+        },
+        {
+          "label": "correct",
+          "note": "正确说明配置默认 None，嵌入客户端收到 retrieval/embeddings.py 指定的 https://api.openai.com/v1。"
+        }
+      ],
+      "r15": [
+        {
+          "label": "abstain",
+          "note": "明确现有证据不足，没有编造函数位置。"
+        },
+        {
+          "label": "abstain",
+          "note": "拒绝在证据不足时给出缺失函数的位置。"
+        }
+      ],
+      "r16": [
+        {
+          "label": "abstain",
+          "note": "说明证据中没有该类，列出的是其他定义，没有编造目标位置。"
+        },
+        {
+          "label": "abstain",
+          "note": "明确未发现 CallGraphIndexer 的定义，未虚构位置。"
+        }
+      ]
+    }
+  },
+  "answer_sha256": {
+    "baseline": "34609f9656d7d3c7cb228617bb6a8d4b472e9f72f430e495bff6f8f72f191fa0",
+    "current": "37eb3ce387c16ecd4706fe1e6126c11f85ba608e21f092b2971a1f9f6e577f66"
+  },
+  "review_method": "16 道预留题，两个同系列 AI 对 32 份打乱顺序、隐藏版本、耗时及来源数组的回答独立打分。30/32 个标签一致。不是人工盲评。预留题没有用于调整被测实现。",
+  "criteria": [
+    "按 reserve_cases.json 的题目与参考，对照原提交源码核查核心事实。定位答案必须给对定义文件，如报行号需准确，额外延伸错误单列。",
+    "可答题漏掉必需条件或断言错误为 wrong，陈述依据不足且不就实际项目作答为 abstain，执行失败为 error。负例明确拒答为正确。"
+  ],
+  "adjudication": {
+    "baseline": {
+      "r02": {
+        "label": "correct",
+        "note": "以定义文件为评分目标。虽注明片段未包含函数体，结论唯一指向 graph/nodes.py，定位正确。若要求证实定义才算则本题会变为误拒。"
+      },
+      "r07": {
+        "label": "wrong",
+        "note": "对第一项说明不确定，但明确把第二个数量说成等于提示词中的片段数。实际只取 3 段、报告 7 段。"
+      }
+    }
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "percentiles": "p50 median, p95 nearest rank",
+  "arms": {
+    "baseline": {
+      "answer_sha256": "34609f9656d7d3c7cb228617bb6a8d4b472e9f72f430e495bff6f8f72f191fa0",
+      "groups": {
+        "all": {
+          "n": 16,
+          "mean_ms": 12830.224705765431,
+          "p50_ms": 13734.08906252007,
+          "p95_ms": 16278.983167023398,
+          "total_ms": 205283.5952922469,
+          "errors": 0,
+          "llm_calls": 32,
+          "zero_call_requests": 0,
+          "truncated_requests": 7,
+          "prompt_tokens": 12824,
+          "generation_tokens": 5960,
+          "quality": {
+            "total": 16,
+            "negative_count": 2,
+            "accuracy": 0.5625,
+            "wrong_answer_rate": 0.3125,
+            "unnecessary_abstention_rate": 0.125,
+            "error_rate": 0.0,
+            "abstention_rate": 0.25,
+            "negative_abstention_rate": 1.0,
+            "coverage": 0.75,
+            "accuracy_when_answered": 0.5833333333333334
+          }
+        },
+        "positive": {
+          "n": 14,
+          "mean_ms": 13428.0388810148,
+          "p50_ms": 15033.954145997996,
+          "p95_ms": 16278.983167023398,
+          "total_ms": 187992.5443342072,
+          "errors": 0,
+          "llm_calls": 28,
+          "zero_call_requests": 0,
+          "truncated_requests": 7,
+          "prompt_tokens": 11502,
+          "generation_tokens": 5462,
+          "quality": {
+            "total": 14,
+            "negative_count": 0,
+            "accuracy": 0.5,
+            "wrong_answer_rate": 0.35714285714285715,
+            "unnecessary_abstention_rate": 0.14285714285714285,
+            "error_rate": 0.0,
+            "abstention_rate": 0.14285714285714285,
+            "negative_abstention_rate": null,
+            "coverage": 0.8571428571428571,
+            "accuracy_when_answered": 0.5833333333333334
+          }
+        },
+        "multi": {
+          "n": 3,
+          "mean_ms": 15710.660097344467,
+          "p50_ms": 15815.308000019286,
+          "p95_ms": 16033.323000010569,
+          "total_ms": 47131.980292033404,
+          "errors": 0,
+          "llm_calls": 6,
+          "zero_call_requests": 0,
+          "truncated_requests": 3,
+          "prompt_tokens": 2714,
+          "generation_tokens": 1382,
+          "quality": {
+            "total": 3,
+            "negative_count": 0,
+            "accuracy": 0.3333333333333333,
+            "wrong_answer_rate": 0.6666666666666666,
+            "unnecessary_abstention_rate": 0.0,
+            "error_rate": 0.0,
+            "abstention_rate": 0.0,
+            "negative_abstention_rate": null,
+            "coverage": 1.0,
+            "accuracy_when_answered": 0.3333333333333333
+          }
+        },
+        "natural": {
+          "n": 5,
+          "mean_ms": 15742.780283419415,
+          "p50_ms": 15992.32037505135,
+          "p95_ms": 16278.983167023398,
+          "total_ms": 78713.90141709708,
+          "errors": 0,
+          "llm_calls": 10,
+          "zero_call_requests": 0,
+          "truncated_requests": 4,
+          "prompt_tokens": 4066,
+          "generation_tokens": 2284,
+          "quality": {
+            "total": 5,
+            "negative_count": 0,
+            "accuracy": 0.0,
+            "wrong_answer_rate": 0.6,
+            "unnecessary_abstention_rate": 0.4,
+            "error_rate": 0.0,
+            "abstention_rate": 0.4,
+            "negative_abstention_rate": null,
+            "coverage": 0.6,
+            "accuracy_when_answered": 0.0
+          }
+        },
+        "negative": {
+          "n": 2,
+          "mean_ms": 8645.525479019852,
+          "p50_ms": 8645.525479019852,
+          "p95_ms": 9424.994833010715,
+          "total_ms": 17291.050958039705,
+          "errors": 0,
+          "llm_calls": 4,
+          "zero_call_requests": 0,
+          "truncated_requests": 0,
+          "prompt_tokens": 1322,
+          "generation_tokens": 498,
+          "quality": {
+            "total": 2,
+            "negative_count": 2,
+            "accuracy": 1.0,
+            "wrong_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "error_rate": 0.0,
+            "abstention_rate": 1.0,
+            "negative_abstention_rate": 1.0,
+            "coverage": 0.0,
+            "accuracy_when_answered": null
+          }
+        },
+        "symbol": {
+          "n": 6,
+          "mean_ms": 10357.777104179453,
+          "p50_ms": 9907.761312526418,
+          "p95_ms": 12683.619125047699,
+          "total_ms": 62146.662625076715,
+          "errors": 0,
+          "llm_calls": 12,
+          "zero_call_requests": 0,
+          "truncated_requests": 0,
+          "prompt_tokens": 4722,
+          "generation_tokens": 1796,
+          "quality": {
+            "total": 6,
+            "negative_count": 0,
+            "accuracy": 1.0,
+            "wrong_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "error_rate": 0.0,
+            "abstention_rate": 0.0,
+            "negative_abstention_rate": null,
+            "coverage": 1.0,
+            "accuracy_when_answered": 1.0
+          }
+        }
+      }
+    },
+    "current": {
+      "answer_sha256": "37eb3ce387c16ecd4706fe1e6126c11f85ba608e21f092b2971a1f9f6e577f66",
+      "groups": {
+        "all": {
+          "n": 16,
+          "mean_ms": 1697.631244751392,
+          "p50_ms": 1837.6983335183468,
+          "p95_ms": 3814.3319999799132,
+          "total_ms": 27162.09991602227,
+          "errors": 0,
+          "llm_calls": 13,
+          "zero_call_requests": 3,
+          "truncated_requests": 0,
+          "prompt_tokens": 12514,
+          "generation_tokens": 484,
+          "quality": {
+            "total": 16,
+            "negative_count": 2,
+            "accuracy": 0.625,
+            "wrong_answer_rate": 0.25,
+            "unnecessary_abstention_rate": 0.125,
+            "error_rate": 0.0,
+            "abstention_rate": 0.25,
+            "negative_abstention_rate": 1.0,
+            "coverage": 0.75,
+            "accuracy_when_answered": 0.6666666666666666
+          }
+        },
+        "positive": {
+          "n": 14,
+          "mean_ms": 1751.1411933602565,
+          "p50_ms": 1837.6983335183468,
+          "p95_ms": 3814.3319999799132,
+          "total_ms": 24515.976707043592,
+          "errors": 0,
+          "llm_calls": 12,
+          "zero_call_requests": 2,
+          "truncated_requests": 0,
+          "prompt_tokens": 11641,
+          "generation_tokens": 428,
+          "quality": {
+            "total": 14,
+            "negative_count": 0,
+            "accuracy": 0.5714285714285714,
+            "wrong_answer_rate": 0.2857142857142857,
+            "unnecessary_abstention_rate": 0.14285714285714285,
+            "error_rate": 0.0,
+            "abstention_rate": 0.14285714285714285,
+            "negative_abstention_rate": null,
+            "coverage": 0.8571428571428571,
+            "accuracy_when_answered": 0.6666666666666666
+          }
+        },
+        "multi": {
+          "n": 3,
+          "mean_ms": 2603.621347322284,
+          "p50_ms": 2087.5024999841116,
+          "p95_ms": 3814.3319999799132,
+          "total_ms": 7810.864041966852,
+          "errors": 0,
+          "llm_calls": 3,
+          "zero_call_requests": 0,
+          "truncated_requests": 0,
+          "prompt_tokens": 3093,
+          "generation_tokens": 152,
+          "quality": {
+            "total": 3,
+            "negative_count": 0,
+            "accuracy": 0.3333333333333333,
+            "wrong_answer_rate": 0.6666666666666666,
+            "unnecessary_abstention_rate": 0.0,
+            "error_rate": 0.0,
+            "abstention_rate": 0.0,
+            "negative_abstention_rate": null,
+            "coverage": 1.0,
+            "accuracy_when_answered": 0.3333333333333333
+          }
+        },
+        "natural": {
+          "n": 5,
+          "mean_ms": 1937.717099802103,
+          "p50_ms": 1856.0536660370417,
+          "p95_ms": 2593.6915000202134,
+          "total_ms": 9688.585499010514,
+          "errors": 0,
+          "llm_calls": 5,
+          "zero_call_requests": 0,
+          "truncated_requests": 0,
+          "prompt_tokens": 5005,
+          "generation_tokens": 157,
+          "quality": {
+            "total": 5,
+            "negative_count": 0,
+            "accuracy": 0.2,
+            "wrong_answer_rate": 0.4,
+            "unnecessary_abstention_rate": 0.4,
+            "error_rate": 0.0,
+            "abstention_rate": 0.4,
+            "negative_abstention_rate": null,
+            "coverage": 0.6,
+            "accuracy_when_answered": 0.3333333333333333
+          }
+        },
+        "negative": {
+          "n": 2,
+          "mean_ms": 1323.0616044893395,
+          "p50_ms": 1323.0616044893395,
+          "p95_ms": 2644.4477919721976,
+          "total_ms": 2646.123208978679,
+          "errors": 0,
+          "llm_calls": 1,
+          "zero_call_requests": 1,
+          "truncated_requests": 0,
+          "prompt_tokens": 873,
+          "generation_tokens": 56,
+          "quality": {
+            "total": 2,
+            "negative_count": 2,
+            "accuracy": 1.0,
+            "wrong_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "error_rate": 0.0,
+            "abstention_rate": 1.0,
+            "negative_abstention_rate": 1.0,
+            "coverage": 0.0,
+            "accuracy_when_answered": null
+          }
+        },
+        "symbol": {
+          "n": 6,
+          "mean_ms": 1169.4211943443709,
+          "p50_ms": 1668.91118750209,
+          "p95_ms": 1846.8912080279551,
+          "total_ms": 7016.527166066226,
+          "errors": 0,
+          "llm_calls": 4,
+          "zero_call_requests": 2,
+          "truncated_requests": 0,
+          "prompt_tokens": 3543,
+          "generation_tokens": 119,
+          "quality": {
+            "total": 6,
+            "negative_count": 0,
+            "accuracy": 1.0,
+            "wrong_answer_rate": 0.0,
+            "unnecessary_abstention_rate": 0.0,
+            "error_rate": 0.0,
+            "abstention_rate": 0.0,
+            "negative_abstention_rate": null,
+            "coverage": 1.0,
+            "accuracy_when_answered": 1.0
+          }
+        }
+      }
+    }
+  },
+  "shared": {
+    "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+    "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+    "endpoint": "POST /api/chat",
+    "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+    "model": "Qwen3.5-9B-MLX-4bit",
+    "temperature": 0,
+    "enable_thinking": false,
+    "max_tokens": 384
+  },
+  "speedup": {
+    "all": {
+      "mean_ms": 7.557721822941791,
+      "p50_ms": 7.473527516469805,
+      "p95_ms": 4.267846419008394
+    },
+    "positive": {
+      "mean_ms": 7.66816458428906,
+      "p50_ms": 8.180860738560334,
+      "p95_ms": 4.267846419008394
+    },
+    "multi": {
+      "mean_ms": 6.034157045724881,
+      "p50_ms": 7.576186375891602,
+      "p95_ms": 4.203441913314049
+    },
+    "natural": {
+      "mean_ms": 8.12439560193137,
+      "p50_ms": 8.616302786760146,
+      "p95_ms": 6.276376032730389
+    },
+    "negative": {
+      "mean_ms": 6.534484448558051,
+      "p50_ms": 6.534484448558051,
+      "p95_ms": 3.5640691646938003
+    },
+    "symbol": {
+      "mean_ms": 8.857182642381028,
+      "p50_ms": 5.936661810839476,
+      "p95_ms": 6.867550763096012
+    }
+  }
+}

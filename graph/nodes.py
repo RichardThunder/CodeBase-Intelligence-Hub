@@ -1,301 +1,182 @@
-"""Node functions for LangGraph orchestration."""
+"""Request-local routing, audited retrieval and one grounded generation at most."""
 
-import json
 import re
-from typing import Any
-from datetime import datetime
-from pydantic import BaseModel, Field
+from datetime import UTC, datetime
+from time import perf_counter
+
 from langchain_core.language_models import BaseLanguageModel
+from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
 from langchain_core.retrievers import BaseRetriever
-from graph.state import AgentState
-from tools import get_code_tools, get_git_tools
-from config.prompts import (
-    ORCHESTRATOR_SYSTEM_PROMPT,
-    ANALYSIS_SYSTEM_PROMPT,
-    CODE_GENERATION_SYSTEM_PROMPT,
-    SYNTHESIZER_SYSTEM_PROMPT,
+from langchain_core.tools import StructuredTool
+from pydantic import ValidationError
+
+from chains.citations import clean_locations
+from chains.rag import (
+    ANSWER_PROMPT,
+    RETRIEVAL_FAILED,
+    SearchInput,
+    build_search_tool,
+    generation_input,
+    local_answer,
+    lookup_symbol,
+    retrieve_evidence,
 )
-
-
-def clean_json_output(text: str) -> str:
-    """Clean JSON output that might be wrapped in markdown code blocks.
-
-    Handles formats like:
-    - ```json\n{...}\n```
-    - ```\n{...}\n```
-    - Plain JSON
-    """
-    # Remove markdown code blocks
-    text = re.sub(r'^```(?:json)?\s*\n?', '', text)
-    text = re.sub(r'\n?```\s*$', '', text)
-    return text.strip()
-
-
-class IntentClassification(BaseModel):
-    """LLM output for intent classification."""
-    intent: str = Field(
-        description="Intent type: code_lookup, explanation, bug_analysis, or general_qa"
-    )
-    confidence: float = Field(ge=0, le=1, description="Confidence 0-1")
-    reasoning: str = Field(description="Brief reasoning")
+from config.prompts import CODE_GENERATION_SYSTEM_PROMPT
+from graph.state import AgentState
 
 
 def timestamp_node_entry(state: AgentState, node_name: str) -> dict:
-    """Record node execution timestamp."""
+    entry = {"node": node_name, "timestamp": datetime.now(UTC).isoformat()}
+    return {"timestamps": [*state.get("timestamps", []), entry]}
+
+
+def _intent(query: str) -> str:
+    """Intent changes the generation instructions, never the evidence requirement."""
+    if lookup_symbol(query):
+        return "code_lookup"
+    location = re.match(r"^\s*(?:which|where)\b|^\s*哪个", query, re.IGNORECASE)
+    if not location and re.search(
+        r"\b(bug|error|fail(?:s|ed|ure)?|debug|crash|exception|timeout)\b|报错|异常|排查|失败|超时",
+        query,
+        re.IGNORECASE,
+    ):
+        return "bug_analysis"
+    if re.search(
+        r"\b(how|why|explain|describe)\b|为什么|如何|解释|原理", query, re.IGNORECASE
+    ):
+        return "explanation"
+    if location or re.search(
+        r"\b(where|locate|which file|what function)\b|哪里|在哪|哪个文件",
+        query,
+        re.IGNORECASE,
+    ):
+        return "code_lookup"
+    return "general_qa"
+
+
+def orchestrator_node(state: AgentState, llm: BaseLanguageModel | None = None) -> dict:
+    """No classifier round trip or model-chosen tool. Keep llm for old callers."""
+    query = state.get("user_query")
     return {
-        "timestamps": [
-            {
-                "node": node_name,
-                "timestamp": datetime.now().isoformat(),
-            }
-        ]
-    }
-
-
-def orchestrator_node(
-    state: AgentState,
-    llm: BaseLanguageModel,
-) -> dict:
-    """Intent classification and routing orchestrator.
-
-    Classifies user intent and determines next agent to invoke.
-    """
-    # Early return if already classified
-    if state.get("intent") and state.get("next_agent"):
-        return {}
-
-    # Classify intent using production prompt
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", ORCHESTRATOR_SYSTEM_PROMPT),
-        ("human", "{query}"),
-    ])
-
-    # Use custom JSON parser with markdown cleanup
-    parser = JsonOutputParser(pydantic_object=IntentClassification)
-    chain = prompt | llm | StrOutputParser() | (lambda x: json.loads(clean_json_output(x))) | (lambda x: IntentClassification(**x))
-
-    try:
-        classification = chain.invoke({"query": state["user_query"]})
-    except Exception as e:
-        # Fallback: try with structured output
-        print(f"⚠️  Custom parsing failed: {e}, trying structured output...")
-        structured_llm = llm.with_structured_output(IntentClassification)
-        fallback_chain = prompt | structured_llm
-        classification = fallback_chain.invoke({"query": state["user_query"]})
-
-    # Route to appropriate agent
-    intent = classification.intent.lower()
-    routing_map = {
-        "code_lookup": "retrieval",
-        "explanation": "analysis",
-        "bug_analysis": "analysis",
-        "general_qa": "retrieval",
-    }
-    next_agent = routing_map.get(intent, "retrieval")
-
-    return {
-        "intent": intent,
-        "intent_confidence": classification.confidence,
-        "next_agent": next_agent,
-        "timestamps": timestamp_node_entry(state, "orchestrator")["timestamps"],
+        "intent": _intent(query)
+        if isinstance(query, str) and len(query) <= 4096
+        else "general_qa",
+        "intent_confidence": None,  # A rule match does not yield a calibrated probability.
+        "next_agent": "retrieval",
+        **timestamp_node_entry(state, "orchestrator"),
     }
 
 
 def retrieval_node(
-    state: AgentState,
-    retriever: BaseRetriever,
+    state: AgentState, retriever: BaseRetriever | StructuredTool
 ) -> dict:
-    """Retrieval agent: fetch relevant code snippets."""
-    if state.get("retrieved_chunks"):
-        return {}  # Already retrieved
-
+    """Execute the one bound tool. Traces contain no source text or raw exceptions."""
+    tool = (
+        retriever
+        if isinstance(retriever, StructuredTool)
+        else build_search_tool(retriever)
+    )
+    start = perf_counter()
+    chunks, symbol, error = [], None, None
     try:
-        docs = retriever.invoke(state["user_query"])
+        question = SearchInput(query=state.get("user_query")).query
+    except ValidationError:
+        status, error = "invalid", "invalid_query"
+    else:
+        try:
+            symbol, chunks = retrieve_evidence(tool, question)
+            status = "ok" if chunks else "empty"
+        except Exception:  # noqa: BLE001 - expose a typed tool failure only
+            status, error = "error", "retrieval_failed"
+    return {
+        "retrieved_chunks": chunks,
+        "lookup_symbol": symbol,
+        "error_message": error,
+        "tool_trace": {
+            "tool": tool.name,
+            "status": status,
+            "count": len(chunks),
+            "latency_ms": round((perf_counter() - start) * 1000, 3),
+        },
+        "next_agent": "synthesizer",
+        **timestamp_node_entry(state, "retrieval"),
+    }
 
-        retrieved_chunks = [
-            {
-                "file_path": doc.metadata.get("file_path", doc.metadata.get("source", "unknown")),
-                "content": doc.page_content,
-                "metadata": doc.metadata,
-            }
-            for doc in docs
-        ]
 
-        return {
-            "retrieved_chunks": retrieved_chunks,
-            "next_agent": "analysis" if state["intent"] == "explanation" else "synthesizer",
-            "timestamps": timestamp_node_entry(state, "retrieval")["timestamps"],
-        }
-    except Exception as e:
-        return {
-            "error_message": f"Retrieval error: {str(e)}",
-            "next_agent": "synthesizer",
-            "timestamps": timestamp_node_entry(state, "retrieval")["timestamps"],
-        }
+def synthesizer_node(state: AgentState, llm: BaseLanguageModel) -> dict:
+    """Avoid generating a speculative answer on missing or unavailable evidence."""
+    chunks = state.get("retrieved_chunks", [])
+    symbol = state.get("lookup_symbol")
+    if state.get("error_message"):
+        mode = "error"
+        answer = (
+            "问题不能为空或超过 4096 个字符。"
+            if state["error_message"] == "invalid_query"
+            else RETRIEVAL_FAILED
+        )
+    elif (answer := local_answer(symbol, chunks)) is not None:
+        mode = "definition" if chunks else "abstain"
+    else:
+        mode = "generation"
+        inputs = generation_input(
+            state["user_query"], chunks, state.get("intent", "general_qa")
+        )
+        answer = clean_locations(
+            (ANSWER_PROMPT | llm | StrOutputParser()).invoke(inputs)
+        )
+    return {
+        "final_answer": answer,
+        "answer_mode": mode,
+        "iteration_count": 1,
+        **timestamp_node_entry(state, "synthesizer"),
+    }
 
 
-def analysis_node(
-    state: AgentState,
-    llm: BaseLanguageModel,
-) -> dict:
-    """Analysis agent: analyze code and provide insights."""
-    if state.get("analysis_results"):
-        return {}  # Already analyzed
-
-    if not state.get("retrieved_chunks"):
-        return {
-            "error_message": "No retrieved chunks for analysis",
-            "next_agent": "synthesizer",
-        }
-
-    # Format context from retrieved chunks
-    # Escape curly braces to prevent LangChain template parsing
-    context = "\n\n".join([
-        f"【{chunk['file_path']}】\n{chunk['content'][:500].replace('{', '{{').replace('}', '}}')}"
-        for chunk in state["retrieved_chunks"][:3]
-    ])
-
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", ANALYSIS_SYSTEM_PROMPT),
-        ("human", f"""User Question: {state['user_query']}
-
-Code Context:
-{context}
-
-Please provide detailed analysis."""),
-    ])
-
-    analysis = prompt | llm | StrOutputParser()
-    result = analysis.invoke({})
-
+# Compatibility helpers for the experimental builder. None is registered as a
+# production tool. The graph above combines analysis and synthesis in one call.
+def analysis_node(state: AgentState, llm: BaseLanguageModel) -> dict:
+    result = synthesizer_node(state, llm)
     return {
         "analysis_results": [
             {
-                "analysis": result,
+                "analysis": result["final_answer"],
                 "chunks_analyzed": len(state.get("retrieved_chunks", [])),
             }
         ],
         "next_agent": "synthesizer",
-        "timestamps": timestamp_node_entry(state, "analysis")["timestamps"],
+        **timestamp_node_entry(state, "analysis"),
     }
 
 
-def code_node(
-    state: AgentState,
-    llm: BaseLanguageModel,
-) -> dict:
-    """Code generation agent: generate or fix code.
-
-    This agent requires human approval before execution.
-    """
-    # Plan code generation using production prompt
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", CODE_GENERATION_SYSTEM_PROMPT),
-        ("human", state["user_query"]),
-    ])
-
-    code_gen = prompt | llm | StrOutputParser()
-    generated_code = code_gen.invoke({})
-
+def code_node(state: AgentState, llm: BaseLanguageModel) -> dict:
+    """Produce a draft only. No code execution or write tools are available."""
+    prompt = ChatPromptTemplate.from_messages(
+        [
+            ("system", CODE_GENERATION_SYSTEM_PROMPT),
+            ("human", "{query}"),
+        ]
+    )
+    draft = (prompt | llm | StrOutputParser()).invoke({"query": state["user_query"]})
     return {
-        "code_outputs": [
-            {
-                "generated_code": generated_code,
-                "requires_approval": True,
-            }
-        ],
+        "code_outputs": [{"generated_code": draft, "requires_approval": True}],
         "requires_human_approval": True,
-        "next_agent": "human_approval" if True else "synthesizer",
-        "timestamps": timestamp_node_entry(state, "code")["timestamps"],
+        "next_agent": "human_approval",
+        **timestamp_node_entry(state, "code"),
     }
 
 
-def search_node(
-    state: AgentState,
-) -> dict:
-    """Web search agent: find external information.
-
-    Placeholder - would integrate with DuckDuckGo or Tavily.
-    """
-    # In production, would call external search API
+def search_node(state: AgentState) -> dict:
     return {
         "search_results": [
-            {
-                "query": state["user_query"],
-                "results": "Search not configured",
-            }
+            {"query": state["user_query"], "results": "Search not configured"}
         ],
         "next_agent": "synthesizer",
-        "timestamps": timestamp_node_entry(state, "search")["timestamps"],
-    }
-
-
-def synthesizer_node(
-    state: AgentState,
-    llm: BaseLanguageModel,
-) -> dict:
-    """Synthesizer: aggregate all results into final answer."""
-    # Aggregate results from all agents
-    aggregated_context = []
-
-    if state.get("retrieved_chunks"):
-        chunks_content = []
-        for chunk in state["retrieved_chunks"][:5]:  # Limit to 5 chunks
-            file_path = chunk.get("file_path", "unknown")
-            content = chunk.get("content", "")[:500]  # Limit content length
-            # Escape curly braces in code to prevent LangChain template parsing
-            escaped_content = content.replace("{", "{{").replace("}", "}}")
-            chunks_content.append(f"【{file_path}】\n{escaped_content}")
-
-        if chunks_content:
-            aggregated_context.append(
-                "Retrieved Code Snippets:\n" + "\n\n".join(chunks_content)
-            )
-
-    if state.get("analysis_results"):
-        aggregated_context.append(
-            f"分析结果: {state['analysis_results'][0].get('analysis', '')[:300]}"
-        )
-
-    if state.get("code_outputs"):
-        aggregated_context.append(
-            f"生成代码: {state['code_outputs'][0].get('generated_code', '')[:300]}"
-        )
-
-    if state.get("search_results"):
-        aggregated_context.append(f"外部搜索结果: {state['search_results'][0]}")
-
-    context_str = "\n".join(aggregated_context) if aggregated_context else "无特定结果"
-
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", SYNTHESIZER_SYSTEM_PROMPT),
-        ("human", f"""User Question: {state['user_query']}
-
-Available Information:
-{context_str}
-
-Please generate the final answer."""),
-    ])
-
-    synthesizer = prompt | llm | StrOutputParser()
-    final_answer = synthesizer.invoke({})
-
-    return {
-        "final_answer": final_answer,
-        "iteration_count": state.get("iteration_count", 0) + 1,
-        "timestamps": timestamp_node_entry(state, "synthesizer")["timestamps"],
+        **timestamp_node_entry(state, "search"),
     }
 
 
 def human_approval_node(state: AgentState) -> dict:
-    """Wait for human approval before executing generated code.
-
-    This node interrupts the workflow and waits for external confirmation.
-    In LangGraph, this is typically handled via graph.invoke with
-    interrupt_on="human_approval" or via checkpointer.
-    """
     return {
         "requires_human_approval": True,
         "human_approval_given": state.get("human_approval_given", False),

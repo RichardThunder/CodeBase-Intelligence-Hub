@@ -1,0 +1,601 @@
+{
+  "arm": "baseline",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "Chroma similarity k=4",
+  "started_at": "2026-12-13T21:27:53.793520+00:00",
+  "planned": 16,
+  "rows": [
+    {
+      "id": "a01",
+      "question": "ChatResponse 这个类定义在哪个文件？",
+      "category": "symbol",
+      "answer": "根据提供的代码片段信息，`ChatResponse` 类定义在 **`api/schemas.py`** 文件中。\n\n**依据如下：**\n\n在 `api/__init__.py` 文件中，明确导出了 `ChatResponse` 类：\n```python\nfrom api.schemas import ChatRequest, ChatResponse, IngestRequest, IngestResponse\n```\n这表明 `ChatResponse` 位于 `api.schemas` 模块下，即 `api/schemas.py`。\n\n**注意：**\n提供的 `chains/structured_chain.py` 片段中定义的是 `IntentResult` 类，而非 `ChatResponse` 类。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "api/__init__.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 7019.115625007544,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 56,
+          "finish_reason": "stop",
+          "model_ms": 1956.9168339949101,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 686,
+          "generation_tokens": 135,
+          "finish_reason": "stop",
+          "model_ms": 5048.733540985268,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a02",
+      "question": "Where is build_ensemble_retriever_parallel defined?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the function `build_ensemble_retriever_parallel` is defined in the file **`retrieval/pipeline_parallel.py`**.\n\n**Key Details:**\n*   **File Location:** `retrieval/pipeline_parallel.py`\n*   **Function Signature:**\n    ```python\n    def build_ensemble_retriever_parallel(\n        vectorstore: Chroma,\n        docs: list[Document],\n        vector_weight: float = 0.6,\n        bm25_weight: float = 0.4,\n        k: int = 20,\n    ) -> BaseRetriever:\n    ```\n*   **Purpose:** It builds a hybrid retriever that executes vector and BM25 searches in parallel (as indicated by the docstring \"Build hybrid retriever with parallel vector and BM25 execution\").\n\n**Note:** Do not confuse this with `build_retrieval_pipeline_parallel` (also in `retrieval/pipeline_parallel.py`), which builds a complete pipeline including an LLM and optional reranker, or `build_parallel_graph` (in `graph/builder_parallel.py`), which builds a LangGraph structure.",
+      "sources": [
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10929.90537500009,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 168,
+          "generation_tokens": 64,
+          "finish_reason": "stop",
+          "model_ms": 2216.0756669472903,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 692,
+          "generation_tokens": 252,
+          "finish_reason": "stop",
+          "model_ms": 8703.512833977584,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a03",
+      "question": "get_code_tools 函数是在哪个模块里定义的？",
+      "category": "symbol",
+      "answer": "`get_code_tools` 函数是在 **`tools.code_tools`** 模块中定义的。\n\n具体来说：\n\n1.  **定义位置**：该函数定义在 `tools/code_tools.py` 文件中。\n    *   从提供的代码片段可以看到，`tools/code_tools.py` 文件开头导入了 `langchain_core.tools` 并定义了 `@tool` 装饰器，随后紧接着定义了 `get_code_tools` 函数：\n        ```python\n        # tools/code_tools.py\n        from langchain_core.tools import tool\n        # ...\n        def get_code_tools(retriever: BaseRetriever) -> list:\n            \"\"\"Create and return all code analysis tools.\"\"\"\n            # ...\n        ```\n\n2.  **导出位置**：该函数通过 `tools/__init__.py` 被导出到 `tools` 包中。\n    *   `tools/__init__.py` 文件导入了 `tools.code_tools` 中的 `get_code_tools` 函数：\n        ```python\n        # tools/__init__.py\n        from tools.code_tools import get_code_tools\n        ```\n\n**结论**：\n如果你需要查看 `get_code_tools` 的具体实现代码，应该去 **`tools/code_tools.py`** 模块查找。如果你是在使用 `tools` 包（例如 `from tools import get_code_tools`），则是通过 `tools/__init__.py` 的导入机制访问到的。",
+      "sources": [
+        "tools/__init__.py",
+        "tools/code_tools.py",
+        "chains/structured_chain.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 12528.796083002817,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 168,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2115.6861670315266,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 494,
+          "generation_tokens": 309,
+          "finish_reason": "stop",
+          "model_ms": 10402.879625034984,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a04",
+      "question": "Which file contains the definition of build_simple_rag_chain?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the definition of `build_simple_rag_chain` is located in the file **`chains/simple_rag_style.py`**.\n\n**Evidence from the code:**\n1.  **Definition:** The function is defined at the top of the file (implied by the context of the first snippet showing the logic flow `setup | merge | prompt | llm | StrOutputParser()`).\n2.  **Usage:** The second snippet explicitly shows the function being imported and called:\n    ```python\n    # chain = build_simple_rag_chain(llm)\n    ```\n    This confirms that `build_simple_rag_chain` is a function defined within this specific module.\n\n**Note:** The second snippet also shows a commented-out line using `build_simple_rag_chain`, while the active line uses `build_parallel_chain`. This indicates that `simple_rag_style.py` contains the definition for the simple version, which is currently disabled in favor of the parallel version (`build_parallel_chain`).",
+      "sources": [
+        "scripts/ingest.py",
+        "api/main.py",
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9595.830541977193,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 169,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2146.2921670172364,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 778,
+          "generation_tokens": 210,
+          "finish_reason": "stop",
+          "model_ms": 7439.024708000943,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a05",
+      "question": "我想看 IntentClassification 类的定义，应该打开哪个源文件？",
+      "category": "symbol",
+      "answer": "根据提供的代码片段，`IntentClassification` 类的定义位于 **`graph/nodes.py`** 文件中。\n\n**关键信息：**\n在 `graph/nodes.py` 中，你可以找到如下类定义：\n\n```python\nclass IntentClassification(BaseModel):\n    \"\"\"LLM output for intent classification.\"\"\"\n    intent: str = Field(\n        description=\"Intent type: code_lookup, explanation, bug_analysis, or general_qa\"\n    )\n    confidence: float = Field(ge=0, le=1, description=\"Confidence 0-1\")\n    reasoning: str = Field(description=\"Brief reasoning\")\n```\n\n**注意：**\n虽然 `chains/structured_chain.py` 中也有一个结构相似的类 `IntentResult`，但它的字段名略有不同（例如 `reason` 而不是 `reasoning`），且该文件主要定义的是用于构建意图分类链路的提示词和结果模型，而非 `IntentClassification` 类本身。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "graph/nodes.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9150.091666029766,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 171,
+          "generation_tokens": 53,
+          "finish_reason": "stop",
+          "model_ms": 1865.8679589862004,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 656,
+          "generation_tokens": 207,
+          "finish_reason": "stop",
+          "model_ms": 7273.22858304251,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a06",
+      "question": "Which module defines get_session_history?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the `get_session_history` function is defined in the **`memory.simple`** module.\n\nHere is the breakdown:\n\n1.  **Definition Location**: The function `get_session_history` is explicitly defined in **`memory/simple.py`**:\n    ```python\n    # From memory/simple.py\n    def get_session_history(session_id: str) -> list[dict]:\n        \"\"\"Get conversation history for session.\n        ...\n        \"\"\"\n        return _memory.get_history(session_id)\n    ```\n\n2.  **Export Location**: The function is then re-exported from the main package entry point, **`memory/__init__.py`**, making it available when importing from the top-level `memory` package:\n    ```python\n    # From memory/__init__.py\n    from memory.simple import SessionMemory, get_session_history, update_session_history\n\n    __all__ = [\n        \"SessionMemory\",\n        \"get_session_history\",\n        \"update_session_history\",\n    ]\n    ```\n\n**Conclusion:**\nWhile it is accessible via `memory.get_session_history` due to the `__init__.py` exports, the actual definition resides in **`memory.simple`**.",
+      "sources": [
+        "memory/__init__.py",
+        "memory/simple.py",
+        "memory/simple.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10941.599040990695,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 164,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2132.4366250191815,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 543,
+          "generation_tokens": 259,
+          "finish_reason": "stop",
+          "model_ms": 8798.807292012498,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a07",
+      "question": "多线程切分多个文档时，返回的片段一定按输入文档的顺序排列吗？某个切分任务抛异常后，其他文档的结果还能拿到吗？",
+      "category": "natural",
+      "answer": "基于多线程并发处理的通用原理，针对您提出的两个问题，解答如下：\n\n### 1. 返回的片段一定按输入文档的顺序排列吗？\n**不一定。**\n\n*   **原因**：多线程（或多进程）是**并发**执行的，而不是**串行**的。操作系统调度器会决定哪个线程在何时运行。\n    *   如果文档 A 的线程先执行完毕，文档 B 的线程后执行完毕，那么返回结果中 A 的片段会排在 B 的片段前面。\n    *   如果文档 B 的线程恰好先执行完毕，文档 A 的线程后执行完毕，那么返回结果中 B 的片段会排在 A 的片段前面。\n*   **结论**：除非您在代码中显式地使用了**线程同步机制**（如 `join` 等待所有线程结束，然后按索引顺序收集结果），否则直接聚合所有线程返回的结果，顺序是**乱序**的。\n\n### 2. 某个切分任务抛异常后，其他文档的结果还能拿到吗？\n**取决于您的代码实现逻辑。**\n\n*   **情况 A：没有使用异常捕获（Try-Catch）**\n    *   **结果**：**不能**（或无法安全获取）。\n    *   **后果**：如果某个线程抛出未捕获的异常，该线程通常会终止。在某些运行环境（如 Python 的 `threading` 模块）中，未捕获的异常甚至可能**导致整个程序崩溃**，从而丢失所有其他线程已处理好的结果。\n*   **情况 B：使用了异常捕获（Try-Catch）**\n    *   **结果**：**能**。\n    *   **机制**：如果在每个线程的切分逻辑中包裹了 `try...except` 块，当某个文档",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "bug_analysis",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15271.487957972568,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 190,
+          "generation_tokens": 84,
+          "finish_reason": "stop",
+          "model_ms": 2859.1792919905856,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 135,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12409.125624981243,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a08",
+      "question": "How many retrieved code snippets can the final answer synthesizer include, how many characters of each snippet does it keep, and how much of the first analysis does it use?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, here are the specific limits applied by the synthesizer:\n\n1.  **Number of Retrieved Code Snippets:**\n    The synthesizer limits the number of retrieved chunks to **5**.\n    *   **Evidence:** In `graph/nodes.py`, the code explicitly slices the list: `for chunk in state[\"retrieved_chunks\"][:5]:`\n\n2.  **Characters Kept Per Snippet:**\n    The content of each retrieved code snippet is truncated to the first **500** characters.\n    *   **Evidence:** In `graph/nodes.py`, the content extraction is limited: `content = chunk.get(\"content\", \"\")[:500]`\n\n3.  **Usage of the First Analysis:**\n    The synthesizer uses only the **first** analysis result (index 0) and truncates it to **300** characters.\n    *   **Evidence:** In `graph/nodes.py`, the code accesses the first item and slices it: `state['analysis_results'][0].get('analysis', '')[:300]`\n\n**Summary of Limits:**\n| Component | Limit | Code Reference |\n| :--- | :--- | :--- |\n| **Total Snippets** | 5 | `[:5]` |\n| **Chars per Snippet** | 500 | `[:500]` |\n| **Analysis Results** | 1 (First only) | `[0]` |\n| **Chars per Analysis** | 300 | `[:300]` |",
+      "sources": [
+        "config/prompts.py",
+        "graph/nodes.py",
+        "graph/nodes.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 13778.536167053971,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 191,
+          "generation_tokens": 71,
+          "finish_reason": "stop",
+          "model_ms": 2438.4753329795785,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 613,
+          "generation_tokens": 339,
+          "finish_reason": "stop",
+          "model_ms": 11329.685709031764,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a09",
+      "question": "手动清理过多的聊天会话时，默认最多保留多少个？一个创建得很早但刚刚用过的会话，会因为最近被访问而优先保留吗？",
+      "category": "natural",
+      "answer": "基于您提供的代码片段，**无法直接回答**关于“手动清理会话时默认保留数量”以及“最近访问会话是否优先保留”的具体逻辑。\n\n**原因分析：**\n您提供的代码片段主要涉及以下功能，与**会话（Session）的存储、清理策略或生命周期管理**无关：\n1.  **`chains/simple_rag_style.py`**：定义了并行处理输入（context, question, extra）并合并结果的逻辑，属于**上下文构建**阶段。\n2.  **`chains/structured_chain.py`**：定义了意图识别（Intent Classification）的提示词和模型结构，属于**意图识别**阶段。\n3.  **`graph/nodes.py`**：展示了如何从状态（state）中提取代码片段、分析结果和代码输出并拼接到上下文中，属于**节点执行/上下文组装**阶段。\n\n这些代码中没有任何关于 `session` 对象、`chat_history` 清理阈值、`max_tokens` 限制或 LRU（最近最少使用）缓存策略的定义。\n\n---\n\n### 建议的排查与解决步骤\n\n要找到您想要的答案，您需要检查项目中的以下部分：\n\n1.  **会话管理器（Session Manager）类**：\n    *   寻找负责创建、存储或销毁会话的类（例如 `SessionManager`, `ChatSession`, `ConversationStore` 等）。\n    *   查看该类中的 `__init__` 方法，寻找类似 `max_sessions`, `keep_last_n`, `max_history_length` 的参数。\n\n2.  **会话清理逻辑（Cleanup Logic）**：\n    *   搜索包含关键词 `cleanup`, `prune`, `expire`, `delete` 的代码文件。\n    *   检查清理循环中的条件判断，例如 `if len(sessions)",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "graph/nodes.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 16324.374500021804,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 188,
+          "generation_tokens": 95,
+          "finish_reason": "stop",
+          "model_ms": 3234.687291958835,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 835,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13079.82516696211,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "question": "By default, how many excerpts does the codebase search tool display, and how many characters of each excerpt can appear before the ellipsis?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, here are the default settings for the codebase search tool:\n\n*   **Number of Excerpts (Results):** The default is **5**.\n    *   This is defined in the `codebase_search` function signature: `top_k: int = 5`.\n    *   It is also explicitly set in the `search` function wrapper within `get_code_tools`: `top_k: int = 5`.\n    *   The function limits the results using `[:top_k]`.\n\n*   **Characters Before Ellipsis:** The provided code snippets **do not contain the logic** for formatting excerpts or adding ellipses (`...`).\n    *   The `codebase_search` function in `tools/code_tools.py` only handles retrieving the top `k` documents (`docs = retriever.invoke(query)[:top_k]`) and returns them as a string.\n    *   The snippet cuts off before showing the formatting logic (e.g., truncating lines or adding ellipses) that would typically reside in the `retriever` implementation or a separate formatting utility.\n\n**Summary:**\n*   **Default Excerpts:** 5\n*   **Characters Before Ellipsis:** Not specified in the provided text.",
+      "sources": [
+        "tools/code_tools.py",
+        "tools/code_tools.py",
+        "retrieval/pipeline.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 11345.8288750262,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 185,
+          "generation_tokens": 68,
+          "finish_reason": "stop",
+          "model_ms": 2339.2595420009457,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 659,
+          "generation_tokens": 263,
+          "finish_reason": "stop",
+          "model_ms": 8996.423042030074,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "question": "模型请求开始时，日志回调会把完整提示词也记下来，还是只记数量？它从序列化参数里显式排除了哪个键？",
+      "category": "natural",
+      "answer": "基于提供的代码片段，**无法直接回答**“日志回调是否记录完整提示词”或“显式排除了哪个键”这两个具体问题。\n\n**原因分析：**\n提供的代码片段主要展示了 `structured_chain.py` 和 `simple_rag_style.py` 中的**模型构建逻辑**（如 `RunnableParallel`、`IntentResult` 定义、字段映射等），但**完全没有包含日志回调（Log Callback）的实现代码**。\n\n日志回调的行为（是记录完整提示词还是只记数量，以及排除了哪些键）通常定义在以下位置，而这些位置并未出现在提供的信息中：\n1.  **LangChain 的 `callbacks` 配置**：例如 `LangChainTracer` 或 `StreamingCallbackHandler` 的初始化代码。\n2.  **自定义的回调类**：如果项目中定义了自定义的 `CallbackHandler` 类，其 `on_chain_start` 或 `on_chain_end` 方法中的逻辑。\n3.  **日志中间件/拦截器**：如果使用了自定义的日志中间件来捕获 `input` 和 `output`。\n\n**现有代码能提供的信息：**\n虽然无法回答日志的具体行为，但现有代码揭示了**提示词（Prompt）的构建方式**，这间接影响了日志的内容：\n\n1.  **动态构建提示词**：\n    在 `simple_rag_style.py` 中，提示词是通过 `RunnableParallel` 动态组装的：\n    ```python\n    # 伪代码逻辑还原\n    RunnableParallel(\n        context=assign + lambda x: str(x), # 将 dict 转为字符串\n        question=pick(\"question\"),          # 只取 question 字段\n        extra=lambda x: x.get(\"extra\", \"无\") # 取 extra 字段，默认",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15903.770416975021,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 188,
+          "generation_tokens": 76,
+          "finish_reason": "stop",
+          "model_ms": 2594.594333029818,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 832,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13298.948417010251,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "question": "I want to share intent results between the structured-output demo and the workflow classifier. What is the field for the classification rationale called in each model, and do both allow confidence values of exactly 0 and 1?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, here is the comparison between the **structured-output demo** (`IntentResult`) and the **workflow classifier** (`IntentClassification`):\n\n### 1. Field Names for Classification Rationale\nThe field names differ slightly between the two models:\n\n*   **Structured-Output Demo (`IntentResult`):**\n    *   The field is named **`reason`**.\n    *   *Source:* `chains/structured_chain.py` defines `reason: str = Field(description=\"简短理由\")`.\n*   **Workflow Classifier (`IntentClassification`):**\n    *   The field is named **`reasoning`**.\n    *   *Source:* `graph/nodes.py` defines `reasoning: str = Field(description=\"Brief reasoning\")`.\n\n### 2. Confidence Value Constraints (0 and 1)\n**Yes, both models allow confidence values of exactly 0 and 1.**\n\n*   **Structured-Output Demo (`IntentResult`):**\n    *   The `confidence` field is defined as `float` with constraints `ge=0` (greater than or equal to 0) and `le=1` (less than or equal to 1).\n    *   *Snippet:* `confidence: float = Field(ge=0, le=1, description=\"置信度0-1\")`\n*   **Workflow Classifier (`IntentClassification`):**\n    *   The `confidence` field is also defined as `float` with the exact same constraints (`ge=0, le=1`).\n    *   *Snippet:* `confidence: float = Field(ge=0, le=1, description=\"Confidence 0-1\")`\n\n### Summary for Integration\nIf you are sharing intent results between these two components, you will need to map the fields as follows:\n\n| Feature",
+      "sources": [
+        "graph/nodes.py",
+        "chains/structured_chain.py",
+        "config/prompts.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15877.000625012442,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 200,
+          "generation_tokens": 84,
+          "finish_reason": "stop",
+          "model_ms": 2913.7503340025432,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 638,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12952.906041988172,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a13",
+      "question": "工作流状态里给时间戳写的注释和节点实际写入的值类型一致吗？多个节点各写一次时间记录，后写的会覆盖前面的吗？",
+      "category": "multi",
+      "answer": "基于您提供的“无特定结果”（即没有具体的代码库或文档上下文），我将基于**通用的工作流引擎设计模式**（如 Activiti, Camunda, Flowable 等主流引擎）来回答您的问题。\n\n### 1. 工作流状态里的时间戳注释 vs. 节点实际写入的值类型\n\n**结论：通常不一致，且用途不同。**\n\n*   **工作流状态（Workflow State/History）中的时间戳**：\n    *   **类型**：通常是 `DateTime`、`Date` 或 `Timestamp` 类型。\n    *   **作用**：用于记录**流程实例的生命周期事件**。例如：流程开始时间、流程结束时间、某个节点被激活的时间、某个节点完成的时间。\n    *   **存储位置**：通常存储在 `ProcessInstance`（流程实例）、`ActivityInstance`（活动实例）或 `History`（历史表）中。\n    *   **示例**：`start_time`, `end_time`, `duration`。\n\n*   **节点实际写入的值（Node Data/Variables）**：\n    *   **类型**：取决于业务逻辑，可能是 `String`（文本）、`Integer`（数字）、`Boolean`（布尔值）、`Object`（复杂对象）或特定数据库字段类型。\n    *   **作用**：用于记录**业务数据**。例如：审批意见、处理金额、上传的文件路径、计算结果。\n    *   **存储位置**：通常存储在 `Variables`（变量表）或 `Task`（任务）的备注/字段中。\n    *   **示例**：`approval_comment` (String), `amount` (Decimal)。\n\n**为什么不一致？**\n工作流引擎关注的是“流程跑到了哪一步、什么时候跑的”，而业务节点关注的是“",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15536.766625009477,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 190,
+          "generation_tokens": 82,
+          "finish_reason": "stop",
+          "model_ms": 2809.1159999603406,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 135,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12724.615000013728,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a14",
+      "question": "During a successful API startup through chat route registration, how many times is build_graph called? Does the chat handler use the graph stored in the startup module's global variable?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, here is the analysis regarding `build_graph` calls and graph usage during API startup:\n\n### 1. How many times is `build_graph` called?\n**It is called exactly once during the startup phase.**\n\n*   **Evidence:** In `api/routes.py`, the `create_routes` function explicitly contains the comment and logic: `# Build graph once`.\n*   **Mechanism:** The `create_routes` function is invoked during the application initialization (likely within the `lifespan` context manager in `api/main.py` or when the app is first loaded). Inside this function, `build_graph` is invoked with the necessary dependencies (`retriever`, `llm`, `settings`).\n*   **Result:** The resulting graph object is assigned to a local variable `graph` within the `create_routes` function scope.\n\n### 2. Does the chat handler use the graph stored in the startup module's global variable?\n**No, the chat handler does not directly use the global variable `_graph` defined in `api/main.py`.**\n\n*   **Evidence:**\n    *   In `api/main.py`, `_graph` is defined as a **global instance** (`_graph = None`) and initialized during the `lifespan` startup event.\n    *   In `api/routes.py`, the `create_routes` function creates a **local** `graph` variable. It does not reference the global `_graph` variable from `main.py`.\n    *   The `create_routes` function returns an `APIRouter` instance. This router is then mounted onto the FastAPI app in `main.py`.\n*   **Dependency Injection:** FastAPI (and the pattern shown here) relies on **dependency injection** for route handlers. The `graph` object created locally in `create_routes` is",
+      "sources": [
+        "api/routes.py",
+        "api/routes.py",
+        "api/main.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15838.067791017238,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 191,
+          "generation_tokens": 66,
+          "finish_reason": "stop",
+          "model_ms": 2403.5007499624044,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 646,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13423.122208041605,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a15",
+      "question": "build_call_hierarchy 函数在哪个文件定义的？",
+      "category": "negative",
+      "answer": "根据提供的检索信息，**`build_call_hierarchy` 函数并未在当前的代码片段中定义**。\n\n**分析过程：**\n1.  **检查 `graph/builder.py`**：该文件定义了 `build_graph` 函数，用于构建完整的 LangGraph 工作流，但代码片段在此处截断，未显示 `build_call_hierarchy`。\n2.  **检查 `chains/structured_chain.py`**：该文件定义了 `build_intent_chain` 函数及相关类（如 `IntentResult`），用于构建意图识别链，不包含 `build_call_hierarchy`。\n\n**结论：**\n基于您提供的 `graph/builder.py` 和 `chains/structured_chain.py` 的内容，无法找到 `build_call_hierarchy` 函数的定义位置。\n\n**建议下一步操作：**\n*   **扩大搜索范围**：该函数可能位于其他未检索到的文件中，例如 `graph/call_hierarchy.py`、`chains/call_hierarchy.py` 或项目根目录下的 `utils/` 文件夹中。\n*   **使用全局搜索**：如果您有访问代码仓库的权限，请在整个项目中搜索 `def build_call_hierarchy` 以定位其确切来源。",
+      "sources": [
+        "graph/builder.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10661.087416985538,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 51,
+          "finish_reason": "stop",
+          "model_ms": 1846.8038340215571,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 715,
+          "generation_tokens": 250,
+          "finish_reason": "stop",
+          "model_ms": 8803.41412499547,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a16",
+      "question": "Where is the RepositorySyncScheduler class defined?",
+      "category": "negative",
+      "answer": "Based on the provided code snippets, the **`RepositorySyncScheduler`** class is **not defined** in any of the retrieved files.\n\nHere is the breakdown of the available information:\n\n*   **`graph/builder.py`**: Defines the function `build_graph_from_settings`.\n*   **`api/routes.py`**: Imports `build_graph` and `Settings`, but does not define `RepositorySyncScheduler`.\n*   **`graph/builder_parallel.py`**: Defines the function `build_graph_from_settings` (parallel version).\n*   **`scripts/ingest.py`**: Contains logic to load settings and validate a repository path, but does not define the class.\n\n**Conclusion:**\nThe definition for `RepositorySyncScheduler` is missing from the provided context. You will need to search in other files within the project (e.g., a dedicated scheduler module or a `graph` sub-package) to locate it.",
+      "sources": [
+        "graph/builder.py",
+        "api/routes.py",
+        "graph/builder_parallel.py",
+        "scripts/ingest.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 8728.201999969315,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 166,
+          "generation_tokens": 52,
+          "finish_reason": "stop",
+          "model_ms": 1871.0532080149278,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 615,
+          "generation_tokens": 193,
+          "finish_reason": "stop",
+          "model_ms": 6846.83941595722,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}

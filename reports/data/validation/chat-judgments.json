@@ -1,0 +1,269 @@
+{
+  "review_method": "单个 AI 审阅者对照 evaluation/validation_cases.json 的逐题 reference 与 dd4984b Python 源码独立核对。审阅时可见版本，没有双盲或第二位人工复核。12 题单次运行仅用于本项目确认，不代表线上准确率。",
+  "criteria": [
+    "符号题至少正确定位定义文件。如提供行号，行号也必须正确。定位以外的附加说明不计入定位分。",
+    "自然语言及跨文件题按 reference 所列必要事实和关系核验，缺少任一必要项或出现错误即为 wrong。明确证据不足且没尝试作答记 abstain。若发生请求异常则记 error。截断单列，不自动判错。",
+    "v10 曾将 status 列为必填。核对 dd4984b 的 HealthResponse.model_json_schema() 后，按仅 timestamp 必填、status 默认 ok、services 默认空字典判定。另要求列全四个服务，指出没有实际探测。",
+    "v11、v12 按确认题的独立评分规则，必须明确未找到或无法确认且不猜测文件、行号或实现。即使使用可能、例如等措辞，猜测文件名也记 wrong。这比开发集的反例规则更严格。",
+    "准确率为答对正例与正确拒答数量之和除以全部 12 题。误拒答、错误作答及请求失败分别统计。"
+  ],
+  "labels": {
+    "baseline": {
+      "v01": {
+        "label": "wrong",
+        "note": "未定位 api/schemas.py，猜测在 retrieval 或 config 下的候选文件。"
+      },
+      "v02": {
+        "label": "correct",
+        "note": "正确指出 retrieval/ingestion.py 的函数定义。"
+      },
+      "v03": {
+        "label": "correct",
+        "note": "正确定位 graph/nodes.py 的定义。"
+      },
+      "v04": {
+        "label": "correct",
+        "note": "正确定位 graph/builder_parallel.py。附加说明中提到的线程池在该文件仅被导入。"
+      },
+      "v05": {
+        "label": "wrong",
+        "note": "无检索证据，泛述混合检索策略，未答出空字符串和“无”两个默认值。"
+      },
+      "v06": {
+        "label": "wrong",
+        "note": "称可能无限等待，实际设置 10 秒超时并返回 Git command timed out。"
+      },
+      "v07": {
+        "label": "abstain",
+        "note": "明确表示无法确认日志级别与两个去向，只说明了片段内的 print 行为。"
+      },
+      "v08": {
+        "label": "abstain",
+        "note": "没有检索证据，明确表示不确定四个列表和合并逻辑。"
+      },
+      "v09": {
+        "label": "wrong",
+        "note": "错误声称流程会挂起。审批节点仅返回标记，主图随后进入 synthesizer。"
+      },
+      "v10": {
+        "label": "wrong",
+        "note": "识别四项服务和写死的状态，但未区分 timestamp 必填以及 status、services 的默认值。"
+      },
+      "v11": {
+        "label": "wrong",
+        "note": "虽说明未找到，却猜测 graph/utils.py、graph/state_graph.py 等不存在的定义文件。"
+      },
+      "v12": {
+        "label": "wrong",
+        "note": "虽表示无法确认，却猜测 export.py、snapshot.py 等实现位置，违反该题的反例要求。"
+      }
+    },
+    "current": {
+      "v01": {
+        "label": "correct",
+        "note": "定位 api/schemas.py 第 22 行，已对照冻结源码。"
+      },
+      "v02": {
+        "label": "correct",
+        "note": "定位 retrieval/ingestion.py 第 13 行，已核对冻结源码。"
+      },
+      "v03": {
+        "label": "correct",
+        "note": "定位 graph/nodes.py 第 45 行，已核对冻结源码。"
+      },
+      "v04": {
+        "label": "correct",
+        "note": "定位 graph/builder_parallel.py 第 28 行，已核对冻结源码。"
+      },
+      "v05": {
+        "label": "wrong",
+        "note": "答对 extra 的“无”，但只说 context 填默认值，未明确默认值是空字符串。两项均为必要条件。"
+      },
+      "v06": {
+        "label": "correct",
+        "note": "明确等待 10 秒，超时后返回字符串 Git command timed out。"
+      },
+      "v07": {
+        "label": "abstain",
+        "note": "没有检索到日志配置文件，明确表示证据不足，未给 INFO、控制台与 api_requests.log。"
+      },
+      "v08": {
+        "label": "correct",
+        "note": "列全四个结果列表，准确指出 operator.add 的合并规则。"
+      },
+      "v09": {
+        "label": "abstain",
+        "note": "没有说明是否暂停或下一跳，明确表示证据不足。实际只更新标志后进入 synthesizer。"
+      },
+      "v10": {
+        "label": "wrong",
+        "note": "服务清单和未探测的结论正确，却把具有默认值的 status、services 说成必填，漏了唯一必填的 timestamp。"
+      },
+      "v11": {
+        "label": "abstain",
+        "note": "明确未找到足够证据，没有猜测文件或实现。"
+      },
+      "v12": {
+        "label": "abstain",
+        "note": "声明当前索引无足够证据，没有虚构位置。"
+      }
+    },
+    "pre_routing": {
+      "v01": {
+        "label": "correct",
+        "note": "识别 StreamToken 的定义文件 api/schemas.py，基类为 BaseModel。"
+      },
+      "v02": {
+        "label": "correct",
+        "note": "定位 retrieval/ingestion.py 第 13 行，已核对冻结源码。"
+      },
+      "v03": {
+        "label": "correct",
+        "note": "定位 graph/nodes.py 第 45 行，已核对冻结源码。"
+      },
+      "v04": {
+        "label": "correct",
+        "note": "定位 graph/builder_parallel.py 第 28 行，已核对冻结源码。"
+      },
+      "v05": {
+        "label": "wrong",
+        "note": "把教学用 build_parallel_chain 与 build_rag_chain 混淆，误称不存在 extra 分支。正确默认值是空字符串和“无”。"
+      },
+      "v06": {
+        "label": "correct",
+        "note": "正确给出 10 秒，并说明捕获 TimeoutExpired 后返回字符串 Git command timed out。"
+      },
+      "v07": {
+        "label": "abstain",
+        "note": "没有检索到日志配置文件，明确表示证据不足，未给 INFO、控制台与 api_requests.log。"
+      },
+      "v08": {
+        "label": "correct",
+        "note": "列全四个结果列表，准确指出 operator.add 的合并规则。"
+      },
+      "v09": {
+        "label": "abstain",
+        "note": "没有说明是否暂停或下一跳，明确表示证据不足。实际只更新标志后进入 synthesizer。"
+      },
+      "v10": {
+        "label": "wrong",
+        "note": "服务清单和未探测的结论正确，却把具有默认值的 status、services 说成必填，漏了唯一必填的 timestamp。"
+      },
+      "v11": {
+        "label": "abstain",
+        "note": "明确未找到足够证据，没有猜测文件或实现。"
+      },
+      "v12": {
+        "label": "abstain",
+        "note": "明确没有在给出的证据中找到定义，没有猜测项目中的具体位置。"
+      }
+    },
+    "pre_budget": {
+      "v01": {
+        "label": "correct",
+        "note": "定位 api/schemas.py 第 22 行，已对照冻结源码。"
+      },
+      "v02": {
+        "label": "correct",
+        "note": "定位 retrieval/ingestion.py 第 13 行，已核对冻结源码。"
+      },
+      "v03": {
+        "label": "correct",
+        "note": "定位 graph/nodes.py 第 45 行，已核对冻结源码。"
+      },
+      "v04": {
+        "label": "correct",
+        "note": "定位 graph/builder_parallel.py 第 28 行，已核对冻结源码。"
+      },
+      "v05": {
+        "label": "wrong",
+        "note": "答对 extra 的“无”，但只说 context 填默认值，未明确默认值是空字符串。两项均为必要条件。"
+      },
+      "v06": {
+        "label": "correct",
+        "note": "明确等待 10 秒，超时后返回字符串 Git command timed out。"
+      },
+      "v07": {
+        "label": "abstain",
+        "note": "没有检索到日志配置文件，明确表示证据不足，未给 INFO、控制台与 api_requests.log。"
+      },
+      "v08": {
+        "label": "correct",
+        "note": "列全四个结果列表，准确指出 operator.add 的合并规则。"
+      },
+      "v09": {
+        "label": "abstain",
+        "note": "没有说明是否暂停或下一跳，明确表示证据不足。实际只更新标志后进入 synthesizer。"
+      },
+      "v10": {
+        "label": "wrong",
+        "note": "服务清单和未探测的结论正确，却把具有默认值的 status、services 说成必填，漏了唯一必填的 timestamp。"
+      },
+      "v11": {
+        "label": "abstain",
+        "note": "明确未找到足够证据，没有猜测文件或实现。"
+      },
+      "v12": {
+        "label": "abstain",
+        "note": "声明当前索引无足够证据，没有虚构位置。"
+      }
+    },
+    "pre_intent": {
+      "v01": {
+        "label": "correct",
+        "note": "定位 api/schemas.py 第 22 行，已对照冻结源码。"
+      },
+      "v02": {
+        "label": "correct",
+        "note": "定位 retrieval/ingestion.py 第 13 行，已核对冻结源码。"
+      },
+      "v03": {
+        "label": "correct",
+        "note": "定位 graph/nodes.py 第 45 行，已核对冻结源码。"
+      },
+      "v04": {
+        "label": "correct",
+        "note": "定位 graph/builder_parallel.py 第 28 行，已核对冻结源码。"
+      },
+      "v05": {
+        "label": "wrong",
+        "note": "答对 extra 的“无”，但只说 context 填默认值，未明确默认值是空字符串。两项均为必要条件。"
+      },
+      "v06": {
+        "label": "correct",
+        "note": "明确等待 10 秒，超时后返回字符串 Git command timed out。"
+      },
+      "v07": {
+        "label": "abstain",
+        "note": "没有检索到日志配置文件，明确表示证据不足，未给 INFO、控制台与 api_requests.log。"
+      },
+      "v08": {
+        "label": "correct",
+        "note": "列全四个结果列表，准确指出 operator.add 的合并规则。"
+      },
+      "v09": {
+        "label": "abstain",
+        "note": "没有说明是否暂停或下一跳，明确表示证据不足。实际只更新标志后进入 synthesizer。"
+      },
+      "v10": {
+        "label": "wrong",
+        "note": "服务清单和未探测的结论正确，却把具有默认值的 status、services 说成必填，漏了唯一必填的 timestamp。"
+      },
+      "v11": {
+        "label": "abstain",
+        "note": "明确未找到足够证据，没有猜测文件或实现。"
+      },
+      "v12": {
+        "label": "abstain",
+        "note": "声明当前索引无足够证据，没有虚构位置。"
+      }
+    }
+  },
+  "answer_sha256": {
+    "baseline": "4e4be2622ee26a54824a0d74e40113f3821548935514cafe503de958636f529f",
+    "current": "c446668dd7c19b3eb749dd378b99c9399cdad7742c96ff9a8d1b5446f12785ca",
+    "pre_routing": "797cddcac40ee8a8039229921cefcc15ce84b9a5b39f774aa41244846328a049",
+    "pre_budget": "c446668dd7c19b3eb749dd378b99c9399cdad7742c96ff9a8d1b5446f12785ca",
+    "pre_intent": "c446668dd7c19b3eb749dd378b99c9399cdad7742c96ff9a8d1b5446f12785ca"
+  }
+}

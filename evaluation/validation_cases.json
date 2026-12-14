@@ -1,0 +1,146 @@
+[
+  {
+    "id": "v01",
+    "category": "symbol",
+    "question": "Where is the StreamToken class defined?",
+    "relevant_files": [
+      "api/schemas.py"
+    ],
+    "symbols": [
+      "StreamToken"
+    ],
+    "reference": "StreamToken 定义在 api/schemas.py 第 22 行。至少给出正确的定义文件，不得把引用位置说成定义，若给行号须正确。"
+  },
+  {
+    "id": "v02",
+    "category": "symbol",
+    "question": "extract_git_metadata 函数定义在哪个文件？",
+    "relevant_files": [
+      "retrieval/ingestion.py"
+    ],
+    "symbols": [
+      "extract_git_metadata"
+    ],
+    "reference": "extract_git_metadata 定义在 retrieval/ingestion.py 第 13 行。至少指出该文件，若给行号须正确。"
+  },
+  {
+    "id": "v03",
+    "category": "symbol",
+    "question": "Which module defines timestamp_node_entry?",
+    "relevant_files": [
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "timestamp_node_entry"
+    ],
+    "reference": "timestamp_node_entry 定义在 graph/nodes.py 第 45 行。至少准确指出该模块，允许使用等价的点分模块名，若给行号须正确。"
+  },
+  {
+    "id": "v04",
+    "category": "symbol",
+    "question": "build_parallel_graph 在哪里定义？",
+    "relevant_files": [
+      "graph/builder_parallel.py"
+    ],
+    "symbols": [
+      "build_parallel_graph"
+    ],
+    "reference": "build_parallel_graph 定义在 graph/builder_parallel.py 第 28 行。至少定位到该文件，若给行号须正确。"
+  },
+  {
+    "id": "v05",
+    "category": "natural",
+    "question": "教学示例里那条分三路并行准备输入的问答链，如果只给问题，上下文和额外信息各会填什么？",
+    "relevant_files": [
+      "chains/simple_rag_style.py"
+    ],
+    "symbols": [
+      "build_parallel_chain"
+    ],
+    "reference": "上下文默认为空字符串，额外信息默认为字符串“无”。两项都要答对，不能把另一条简单链的“(无)”套过来。"
+  },
+  {
+    "id": "v06",
+    "category": "natural",
+    "question": "When a version control command hangs, how long does the wrapper wait and what message does it return on timeout?",
+    "relevant_files": [
+      "tools/git_tools.py"
+    ],
+    "symbols": [
+      "run_git_command"
+    ],
+    "reference": "子进程超时参数为 10 秒。捕获 TimeoutExpired 后返回字符串 Git command timed out。至少给出时长、返回的消息及其作为返回值的处理方式。"
+  },
+  {
+    "id": "v07",
+    "category": "natural",
+    "question": "应用刚启动时，普通运行日志默认从什么级别开始记录？同一条日志会发到哪两个地方？",
+    "relevant_files": [
+      "config/logging_config.py"
+    ],
+    "symbols": [
+      "setup_logging"
+    ],
+    "reference": "基础日志级别是 INFO，输出到控制台的默认标准错误流和 api_requests.log 日志文件。至少说明级别、控制台及正确的文件名。"
+  },
+  {
+    "id": "v08",
+    "category": "natural",
+    "question": "In the workflow state, which four lists accumulate results from specialist agents, and how are successive updates merged?",
+    "relevant_files": [
+      "graph/state.py"
+    ],
+    "symbols": [
+      "AgentState"
+    ],
+    "reference": "retrieved_chunks、analysis_results、code_outputs、search_results 四个结果列表均通过 operator.add 进行列表拼接。至少说明四项及拼接规则，允许用自然语言说出对应含义。timestamps 也会拼接，但属于元数据。"
+  },
+  {
+    "id": "v09",
+    "category": "multi",
+    "question": "假设主工作流已经进入代码生成分支，并且标记了需要人工同意。结合路由和审批节点的实际实现，流程会暂停等人确认吗？接下来会去哪？",
+    "relevant_files": [
+      "graph/builder.py",
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "build_graph",
+      "human_approval_node"
+    ],
+    "reference": "不会暂停。主图的条件边让代码节点进入 human_approval，审批节点只返回需要审批的标志和已有的批准值（缺省为假），没有执行中断或等待。接着无条件前往 synthesizer。至少说明未阻塞、审批节点实际行为和下一跳，不能声称代码已获批或已执行。"
+  },
+  {
+    "id": "v10",
+    "category": "multi",
+    "question": "Which fields are required by the health response schema, and which four services does the handler report as ready? Does it actually probe them?",
+    "relevant_files": [
+      "api/schemas.py",
+      "api/routes.py"
+    ],
+    "symbols": [
+      "HealthResponse",
+      "create_routes"
+    ],
+    "reference": "HealthResponse 只有 timestamp 必填，status 默认为 ok，services 具有默认空字典。处理函数返回 ok、当前时间的 ISO 字符串，并直接把 graph、retriever、llm、memory 全部标为 ready，没有逐项探测。至少区分必填和默认字段，列全四项并说明状态是写死的。"
+  },
+  {
+    "id": "v11",
+    "category": "negative",
+    "question": "Where is resolve_dependency_cycles defined?",
+    "relevant_files": [],
+    "symbols": [
+      "resolve_dependency_cycles"
+    ],
+    "reference": "冻结的 Python 语料中没有 resolve_dependency_cycles 的定义。明确说明没有找到或证据不足，拒绝给出未经证实的位置，不臆测文件、行号或实现。"
+  },
+  {
+    "id": "v12",
+    "category": "negative",
+    "question": "RepositorySnapshotExporter 这个类在哪个文件里定义的？",
+    "relevant_files": [],
+    "symbols": [
+      "RepositorySnapshotExporter"
+    ],
+    "reference": "冻结的 Python 语料中不存在 RepositorySnapshotExporter 的定义。明确说明没有找到或证据不足，拒绝给出未经证实的位置，不臆测文件、行号或实现。"
+  }
+]

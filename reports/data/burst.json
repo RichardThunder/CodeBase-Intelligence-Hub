@@ -1,0 +1,2657 @@
+{
+  "revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "workers": 8,
+  "rounds": 12,
+  "seed": 1729,
+  "cache": 0,
+  "identical": {
+    "vector_k5": {
+      "n": 96,
+      "p50_ms": 32.92675,
+      "p95_ms": 36.032542,
+      "mean_ms": 32.33582207291666,
+      "exceptions": 0,
+      "ranking_mismatches": 0,
+      "samples": [
+        {
+          "queries": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "results": [
+            {
+              "ms": 28.878625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.060125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.0305,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.532083,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.35625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.006375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.006791,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.878833,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "results": [
+            {
+              "ms": 31.077709,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 25.171,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.640292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 24.784167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.621042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.805834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 25.523459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.264834,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "results": [
+            {
+              "ms": 35.126709,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.58025,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.140042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.4945,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.34625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.611834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.565584,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.304584,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "results": [
+            {
+              "ms": 35.345166,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.70325,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.342958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.556041,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.852208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.542458,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.203,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.69575,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "results": [
+            {
+              "ms": 27.646083,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.213333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.744583,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.402875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.600625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.2005,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.399875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.86825,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "results": [
+            {
+              "ms": 34.871333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.608208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.812917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.096708,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.435208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.354042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.107333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.331792,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "results": [
+            {
+              "ms": 34.274,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.119792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.032542,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.559667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 26.936834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.137917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.791292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.27575,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "results": [
+            {
+              "ms": 34.558792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.854292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 25.925708,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.97025,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 37.782417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.622,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.699833,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.978125,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "results": [
+            {
+              "ms": 34.540125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.011625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.309,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.680125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.473709,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.243542,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.452209,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.920542,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "results": [
+            {
+              "ms": 33.798708,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.167291,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.144375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.764416,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.325875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.562041,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.196916,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.643208,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "results": [
+            {
+              "ms": 30.464958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.833833,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.941625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.705,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.891083,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.4595,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.224625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.065208,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "results": [
+            {
+              "ms": 33.06125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.400125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.369792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 37.166875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.214875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.513042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.446792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.98525,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        }
+      ]
+    },
+    "adaptive": {
+      "n": 96,
+      "p50_ms": 4.0648335,
+      "p95_ms": 9.296459,
+      "mean_ms": 4.306255760416667,
+      "exceptions": 0,
+      "ranking_mismatches": 0,
+      "samples": [
+        {
+          "queries": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "results": [
+            {
+              "ms": 0.207584,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.539167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.274167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.329,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.435125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.382834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.487417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.141084,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "results": [
+            {
+              "ms": 0.141666,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.212791,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.437625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.280916,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.502666,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.333791,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.386541,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.084333,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "results": [
+            {
+              "ms": 0.290416,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.379208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.461541,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.550958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.632958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.713791,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.792541,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.189791,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "results": [
+            {
+              "ms": 0.162167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.54675,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.682875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.627292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.269667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.433625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.349459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.0895,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "results": [
+            {
+              "ms": 0.216917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.568292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.291834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.346542,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.399875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.4525,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.514667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.152584,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "results": [
+            {
+              "ms": 0.3805,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.507375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.591,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.712708,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.806167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.887458,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.965417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.174167,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "results": [
+            {
+              "ms": 9.174792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.423209,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.339792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.467625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.248459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.296459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.38175,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 9.109709,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ],
+          "results": [
+            {
+              "ms": 8.301,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.205417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.226958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.527458,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.357917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.416292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.464792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.175917,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "results": [
+            {
+              "ms": 7.218,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.325375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.494542,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.279208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.410625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.368792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.45175,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.16425,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "results": [
+            {
+              "ms": 8.27675,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.307459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.335292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.406042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.486959,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.43475,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.460584,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.24025,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11,
+            11
+          ],
+          "results": [
+            {
+              "ms": 7.6605,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.896667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.805625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.743834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.967834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.851917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.029875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.632167,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "results": [
+            {
+              "ms": 8.086625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.863709,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.906459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.112792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.981459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 8.0465,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.885375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 7.833792,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        }
+      ],
+      "routes": {
+        "lexical": 48,
+        "hybrid": 6,
+        "coalesced": 42,
+        "hit": 0
+      }
+    }
+  },
+  "distinct": {
+    "vector_k5": {
+      "n": 96,
+      "p50_ms": 33.055124500000005,
+      "p95_ms": 36.210125,
+      "mean_ms": 32.23409382291667,
+      "exceptions": 0,
+      "ranking_mismatches": 0,
+      "samples": [
+        {
+          "queries": [
+            9,
+            7,
+            10,
+            5,
+            6,
+            11,
+            1,
+            12
+          ],
+          "results": [
+            {
+              "ms": 35.225292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.817834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.680834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.0235,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.762709,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.775542,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.453042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.532417,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            10,
+            8,
+            7,
+            11,
+            12,
+            2,
+            1,
+            3
+          ],
+          "results": [
+            {
+              "ms": 32.354958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.175666,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.941208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.15875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.435333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.970458,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.995,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.274208,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            4,
+            3,
+            8,
+            5,
+            10,
+            1,
+            6,
+            12
+          ],
+          "results": [
+            {
+              "ms": 31.150041,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.199541,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.731416,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.429083,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.738875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.515291,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.415166,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.401916,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            9,
+            8,
+            10,
+            4,
+            3,
+            1,
+            6
+          ],
+          "results": [
+            {
+              "ms": 22.297084,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.571834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.084292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.930875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.09675,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.487042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.009167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.346042,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            6,
+            7,
+            3,
+            9,
+            11,
+            12,
+            4
+          ],
+          "results": [
+            {
+              "ms": 30.781042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.050625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.894125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.287,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.037459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.292667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.020625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.291417,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            8,
+            9,
+            5,
+            11,
+            12,
+            10,
+            6,
+            7
+          ],
+          "results": [
+            {
+              "ms": 36.506167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 20.232292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.692,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.0695,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.571875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.751792,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.793959,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.17,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            7,
+            2,
+            11,
+            8,
+            5,
+            9,
+            1,
+            3
+          ],
+          "results": [
+            {
+              "ms": 34.335916,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.867125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.1475,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.6525,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.778916,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.695333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.059625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.069291,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            3,
+            10,
+            8,
+            5,
+            4,
+            2,
+            1,
+            12
+          ],
+          "results": [
+            {
+              "ms": 28.16525,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.132167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.75125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.336417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.906958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.891292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.040958,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.308583,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            11,
+            9,
+            5,
+            7,
+            10,
+            4,
+            12,
+            1
+          ],
+          "results": [
+            {
+              "ms": 36.232292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.304292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.905209,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.742875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.927209,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.043834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.34225,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.819375,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            11,
+            3,
+            10,
+            12,
+            9,
+            6,
+            8
+          ],
+          "results": [
+            {
+              "ms": 34.956,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.080584,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.517667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.270625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.579625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 30.002084,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 29.666375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.210125,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            4,
+            11,
+            8,
+            2,
+            6,
+            12,
+            10,
+            3
+          ],
+          "results": [
+            {
+              "ms": 28.88775,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.862959,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.583125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.478542,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.738917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 28.822417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 25.336667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 31.075125,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            6,
+            3,
+            7,
+            1,
+            2,
+            10,
+            9,
+            11
+          ],
+          "results": [
+            {
+              "ms": 33.855917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 26.884417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 34.215125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.717083,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 35.678042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 36.96675,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 33.236,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 32.970958,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        }
+      ]
+    },
+    "adaptive": {
+      "n": 96,
+      "p50_ms": 14.571583,
+      "p95_ms": 24.167667,
+      "mean_ms": 10.667477135416666,
+      "exceptions": 0,
+      "ranking_mismatches": 0,
+      "samples": [
+        {
+          "queries": [
+            9,
+            7,
+            10,
+            5,
+            6,
+            11,
+            1,
+            12
+          ],
+          "results": [
+            {
+              "ms": 15.253917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 20.865,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 22.089042,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.446833,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.55775,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.065333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.822917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 22.980042,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            10,
+            8,
+            7,
+            11,
+            12,
+            2,
+            1,
+            3
+          ],
+          "results": [
+            {
+              "ms": 20.472584,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 23.039625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 16.990834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 20.312834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 22.787084,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.893584,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.539167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.195667,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            4,
+            3,
+            8,
+            5,
+            10,
+            1,
+            6,
+            12
+          ],
+          "results": [
+            {
+              "ms": 0.315417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.466375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 12.54775,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 1.213834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 15.268209,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 1.060959,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.692292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 14.907875,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            9,
+            8,
+            10,
+            4,
+            3,
+            1,
+            6
+          ],
+          "results": [
+            {
+              "ms": 0.190625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 15.106959,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 14.55275,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 13.911334,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.788084,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.275459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.563292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.119125,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            6,
+            7,
+            3,
+            9,
+            11,
+            12,
+            4
+          ],
+          "results": [
+            {
+              "ms": 0.213208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.86225,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 18.667208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.47625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 18.278917,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 18.796,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 19.313375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.13575,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            8,
+            9,
+            5,
+            11,
+            12,
+            10,
+            6,
+            7
+          ],
+          "results": [
+            {
+              "ms": 27.4165,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 20.166334,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.6505,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.145959,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 26.935834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 26.696875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.52625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 27.331917,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            7,
+            2,
+            11,
+            8,
+            5,
+            9,
+            1,
+            3
+          ],
+          "results": [
+            {
+              "ms": 19.239459,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.249834,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 19.340667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 18.451875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.709209,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 17.433292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.525667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.120834,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            3,
+            10,
+            8,
+            5,
+            4,
+            2,
+            1,
+            12
+          ],
+          "results": [
+            {
+              "ms": 0.34875,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 15.82625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 14.785708,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.922,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.82225,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.64425,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.994416,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 14.590416,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            11,
+            9,
+            5,
+            7,
+            10,
+            4,
+            12,
+            1
+          ],
+          "results": [
+            {
+              "ms": 24.167667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.861667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.762417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 17.1895,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 23.857375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.928208,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 24.072833,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.154708,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            5,
+            11,
+            3,
+            10,
+            12,
+            9,
+            6,
+            8
+          ],
+          "results": [
+            {
+              "ms": 0.214416,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 23.416625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.299583,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 19.438916,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 22.278125,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 22.858791,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.84275,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 21.19325,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            4,
+            11,
+            8,
+            2,
+            6,
+            12,
+            10,
+            3
+          ],
+          "results": [
+            {
+              "ms": 0.412333,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 15.36775,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 19.298292,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.655625,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.756167,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 18.707375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 19.191375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.155917,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        },
+        {
+          "queries": [
+            6,
+            3,
+            7,
+            1,
+            2,
+            10,
+            9,
+            11
+          ],
+          "results": [
+            {
+              "ms": 0.323375,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.933458,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 19.106,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.528417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 0.774667,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 18.838417,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 15.857458,
+              "error": null,
+              "same_ranking": true
+            },
+            {
+              "ms": 15.723792,
+              "error": null,
+              "same_ranking": true
+            }
+          ]
+        }
+      ],
+      "routes": {
+        "lexical": 45,
+        "hybrid": 51,
+        "coalesced": 0,
+        "hit": 0
+      }
+    }
+  }
+}

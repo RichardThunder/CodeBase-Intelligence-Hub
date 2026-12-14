@@ -1,4 +1,6 @@
-from pydantic import SecretStr
+from typing import Literal
+
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,3 +22,7 @@ class Settings(BaseSettings):
 
     # Feature flags
     enable_rerank: bool = False
+    model_timeout_seconds: float = Field(default=60, gt=0)
+    retrieval_mode: Literal["adaptive", "hybrid", "vector"] = "adaptive"
+    retrieval_k: int = Field(default=5, ge=1, le=5)
+    retrieval_cache_size: int = Field(default=256, ge=0, le=4096)

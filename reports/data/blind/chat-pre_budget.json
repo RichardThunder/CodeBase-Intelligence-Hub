@@ -1,0 +1,705 @@
+{
+  "arm": "pre_budget",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "adaptive k=5 cache=0",
+  "started_at": "2026-12-13T21:23:30.996135+00:00",
+  "planned": 20,
+  "rows": [
+    {
+      "id": "b01",
+      "question": "Where is build_multiquery_retriever defined?",
+      "category": "symbol",
+      "answer": "`build_multiquery_retriever` 的定义位于 `retrieval/pipeline.py` 第 72 行。",
+      "sources": [
+        "retrieval/pipeline.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.881
+        }
+      },
+      "latency_ms": 4.022250010166317,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "b02",
+      "question": "IntentResult 这个类定义在哪个文件？",
+      "category": "symbol",
+      "answer": "`IntentResult` 的定义位于 `chains/structured_chain.py` 第 6 行。",
+      "sources": [
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.447
+        }
+      },
+      "latency_ms": 1.5715000336058438,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "b03",
+      "question": "Which module defines get_git_tools?",
+      "category": "symbol",
+      "answer": "`get_git_tools` 的定义位于 `tools/git_tools.py` 第 88 行。",
+      "sources": [
+        "tools/git_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.521
+        }
+      },
+      "latency_ms": 1.7972499481402338,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "b04",
+      "question": "ParallelMultiQueryRetriever 类在哪儿定义？",
+      "category": "symbol",
+      "answer": "`ParallelMultiQueryRetriever` 的定义位于 `retrieval/pipeline_parallel.py` 第 113 行。",
+      "sources": [
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.716
+        }
+      },
+      "latency_ms": 2.103875041939318,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "b05",
+      "question": "Where can I find the definition of ingest_single_document?",
+      "category": "symbol",
+      "answer": "The definition of `ingest_single_document` is located in `retrieval/ingestion.py`.",
+      "sources": [
+        "retrieval/ingestion.py",
+        "retrieval/splitters.py",
+        "tools/code_tools.py",
+        "retrieval/pipeline_parallel.py",
+        "graph/state.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.723
+        }
+      },
+      "latency_ms": 1534.4499159837142,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 869,
+          "generation_tokens": 22,
+          "finish_reason": "stop",
+          "model_ms": 1530.270749994088,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "question": "模块顶层的 clear_session 函数定义在哪个文件？",
+      "category": "symbol",
+      "answer": "模块顶层的 clear_session 函数定义在 `memory/simple.py`，通过 `memory/__init__.py` 导出。",
+      "sources": [
+        "memory/simple.py",
+        "chains/structured_chain.py",
+        "config/prompts.py",
+        "memory/__init__.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.535
+        }
+      },
+      "latency_ms": 1668.4217090369202,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 864,
+          "generation_tokens": 27,
+          "finish_reason": "stop",
+          "model_ms": 1665.4253749875352,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "question": "Where is the codebase_search function defined?",
+      "category": "symbol",
+      "answer": "`codebase_search` 的定义位于 `tools/code_tools.py` 第 12 行。",
+      "sources": [
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.548
+        }
+      },
+      "latency_ms": 1.6839170129969716,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "b08",
+      "question": "聊天的流式接口里，如果我没传会话编号，会用哪个默认值？客户端收到什么标记才算正常结束？",
+      "category": "natural",
+      "answer": "Evidence does not contain default session ID or stream end markers; it only defines intent classification chains and RAG routes.",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "graph/nodes.py",
+        "chains/rag.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 9.232
+        }
+      },
+      "latency_ms": 1561.6207499988377,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 885,
+          "generation_tokens": 24,
+          "finish_reason": "stop",
+          "model_ms": 1550.0919579644687,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b09",
+      "question": "While building a vector store from documents, what happens if the bulk write raises a ValueError mentioning “non-empty list”? Will a failed retry batch stop the remaining writes?",
+      "category": "natural",
+      "answer": "Yes, `retrieval/vectorstore.py` shows a retry loop for \"non-empty list\" errors that continues processing remaining batches without stopping the entire operation.",
+      "sources": [
+        "retrieval/vectorstore.py",
+        "retrieval/ingestion.py",
+        "api/main.py",
+        "main.py",
+        "retrieval/pipeline.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "bug_analysis",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.704
+        }
+      },
+      "latency_ms": 1921.6276669758372,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 916,
+          "generation_tokens": 33,
+          "finish_reason": "stop",
+          "model_ms": 1918.7086249585263,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "question": "工作流里的外部网页搜索节点真的会上网查资料吗？它把什么结果交给下一步？",
+      "category": "natural",
+      "answer": "证据未包含外部网页搜索节点定义，仅显示代码库检索节点 `codebase_search` 及 `graph/nodes.py` 中处理 `search_results` 的逻辑。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "graph/nodes.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 9.154
+        }
+      },
+      "latency_ms": 2223.0231660068966,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 973,
+          "generation_tokens": 39,
+          "finish_reason": "stop",
+          "model_ms": 2211.471124959644,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "question": "For ordinary text documents, what are the default chunk size and overlap? Which separators does the recursive splitter try, in order?",
+      "category": "natural",
+      "answer": "For ordinary text, defaults are chunk_size=800 and chunk_overlap=150; separators are [\"\\n\\n\", \"\\n\", \" \", \"\"] per retrieval/splitters.py.",
+      "sources": [
+        "retrieval/splitters.py",
+        "retrieval/vectorstore.py",
+        "api/schemas.py",
+        "retrieval/ingestion.py",
+        "scripts/ingest.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.561
+        }
+      },
+      "latency_ms": 2120.9969999617897,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 862,
+          "generation_tokens": 42,
+          "finish_reason": "stop",
+          "model_ms": 2118.2647919631563,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "question": "给问答链拼接检索上下文时，文档没有文件路径字段会用什么标注来源？如果一个文档都没搜到，会填什么？",
+      "category": "natural",
+      "answer": "文档无 file_path 时取 source 字段，未搜到文档时填\"(未检索到相关文档)\"，依据 chains/rag.py。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/rag.py",
+        "api/__init__.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.379
+        }
+      },
+      "latency_ms": 2006.7321250098757,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1083,
+          "generation_tokens": 32,
+          "finish_reason": "stop",
+          "model_ms": 1996.765875024721,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "question": "When I look up the recent history of a single file, how many commits does the Git tool show by default, and does it include the full patch?",
+      "category": "natural",
+      "answer": "The provided evidence does not contain the default commit count or patch inclusion settings for the Git tool's file history feature.",
+      "sources": [
+        "tools/git_tools.py",
+        "tools/code_tools.py",
+        "api/schemas.py",
+        "api/routes.py",
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.53
+        }
+      },
+      "latency_ms": 1530.3508330252953,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 843,
+          "generation_tokens": 24,
+          "finish_reason": "stop",
+          "model_ms": 1527.7333749691024,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "question": "我用简易加载方式导入仓库，为什么能找到多层目录里的 Python 源码，却可能漏掉仓库根目录的 Markdown？两种文件各用了什么匹配规则？",
+      "category": "natural",
+      "answer": "基于提供的仓库证据，以下是关于“简易加载方式为何能加载多层目录 Python 源码却可能漏掉根目录 Markdown\"的解释，以及两种文件的匹配规则差异：\n\n### 1. 现象解释：为什么 Python 源码能加载多层目录，而 Markdown 可能漏掉根目录？\n\n**观察：**\n在证据 `retrieval/loaders.py` 中，Python 文件和 Markdown 文件使用了不同的加载策略：\n*   **Python 文件**：代码中直接打印了 `Loaded {len(filtered_docs)} Python files`，暗示 Python 文件是通过某种默认的全局或递归方式加载的（虽然具体的 `DirectoryLoader` 调用被注释掉或替换了，但逻辑上 Python 文件通常通过 `**/*.py` 这种通配符加载，或者在 `load_codebase_with_parser` 的上下文中，Python 文件往往作为默认上下文被优先或全量处理）。\n*   **Markdown 文件**：代码明确调用了 `DirectoryLoader` 并设置了 `glob=\"**/*.md\"`。\n\n**推理与验证：**\n*   **Markdown 加载规则**：证据显示 `md_loader = DirectoryLoader(repo_path, glob=\"**/*.md\", ...)`。\n    *   **规则含义**：`glob=\"**/*.md\"` 是 `DirectoryLoader` 的匹配规则。在 `langchain` 库的 `DirectoryLoader` 实现中，`glob` 参数控制文件匹配。\n    *   **潜在问题**：如果 `DirectoryLoader` 的 `glob` 参数在某些版本或特定配置下对根目录文件（即没有父目录的文件）的处理存在限制，或者如果 `repo_path` 指向的根目录下的 `.md` 文件因为某种原因（如文件名包含特殊字符、大小写敏感问题",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "graph/nodes.py",
+        "retrieval/loaders.py",
+        "chains/rag.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.696
+        }
+      },
+      "latency_ms": 13971.479790983722,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1421,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13961.414791992866,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "question": "If I leave the model configuration untouched, which chat model and temperature does the API use at startup? Where does each value come from?",
+      "category": "multi",
+      "answer": "At startup, the API uses the `llm_model` from `Settings` and a fixed temperature of `0` defined in `api/main.py`.",
+      "sources": [
+        "api/main.py",
+        "retrieval/embeddings.py",
+        "api/routes.py",
+        "retrieval/vectorstore.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.492
+        }
+      },
+      "latency_ms": 1801.9315000274219,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 837,
+          "generation_tokens": 32,
+          "finish_reason": "stop",
+          "model_ms": 1799.3032920057885,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "question": "主工作流把一个新问题判成错误分析时，会先查代码吗？假定本轮没有已有片段和分析结果，结合分类路由和图上的连线说明接下来会发生什么。",
+      "category": "multi",
+      "answer": "不查代码；经分类路由后，若意图为查代码则调用 codebase_search 工具，否则走 RAG 或解释分支。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/rag.py",
+        "graph/nodes.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.693
+        }
+      },
+      "latency_ms": 2079.8949169693515,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1113,
+          "generation_tokens": 32,
+          "finish_reason": "stop",
+          "model_ms": 2069.8927919729613,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "question": "Is cross-encoder reranking enabled out of the box? In the standard non-parallel retrieval pipeline, how many results does it keep when enabled, and what happens if a reranking dependency cannot be imported?",
+      "category": "multi",
+      "answer": "Based on the provided repository evidence, here is the explanation regarding cross-encoder reranking:\n\n### 1. Is cross-encoder reranking enabled out of the box?\n**No.**\n*   **Observation:** In both `retrieval/pipeline_parallel.py` and `retrieval/pipeline.py`, the code block responsible for adding the cross-encoder reranker is wrapped in a conditional check: `if settings.enable_rerank:`.\n*   **Reasoning:** The reranking logic (importing `CrossEncoderReranker`, creating the `HuggingFaceCrossEncoder` model, and wrapping the retriever in `ContextualCompressionRetriever`) is only executed if the `enable_rerank` flag within the `settings` object is explicitly set to `True`.\n*   **Verification:** The code does not instantiate the `ContextualCompressionRetriever` or the `CrossEncoderReranker` unconditionally; it relies on the external `settings` configuration.\n\n### 2. How many results does it keep when enabled?\n**It keeps the top 5 results.**\n*   **Observation:** In the `retrieval/pipeline_parallel.py` and `retrieval/pipeline.py` files, the initialization of the `CrossEncoderReranker` includes the argument `top_n=5`.\n    ```python\n    compressor = CrossEncoderReranker(model=model, top_n=5)\n    ```\n*   **Reasoning:** The `top_n` parameter in the `CrossEncoderReranker` class dictates the number of top-ranked documents to return after scoring. Since this parameter is hardcoded to 5 within the provided code, the reranking step will reduce the result set to the top 5 candidates.\n*   **Verification:** The identifier `top_n=5` is explicitly",
+      "sources": [
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline.py",
+        "retrieval/splitters.py",
+        "chains/simple_rag_style.py",
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.526
+        }
+      },
+      "latency_ms": 13632.191208016593,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1175,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13629.69895801507,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "question": "通过接口导入仓库时，目标集合名称默认是什么？如果请求里改成另一个名字，响应里回显这个名字是否就说明后台任务收到了它？请核对请求模型和任务参数。",
+      "category": "multi",
+      "answer": "证据中未包含接口导入仓库的目标集合名称默认值、请求模型定义或任务参数回显逻辑，无法回答该问题。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/rag.py",
+        "chains/structured_chain.py",
+        "graph/builder_parallel.py",
+        "scripts/test_ingest_multithread.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.464
+        }
+      },
+      "latency_ms": 1816.117208043579,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 969,
+          "generation_tokens": 29,
+          "finish_reason": "stop",
+          "model_ms": 1806.3386250287294,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "question": "Where is the WorkspaceIndexCoordinator class defined?",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.527
+        }
+      },
+      "latency_ms": 1.5843749861232936,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "b20",
+      "question": "export_dependency_graph 这个顶层函数是在哪个文件定义的？",
+      "category": "negative",
+      "answer": "export_dependency_graph 未在提供的证据中定义，仅包含 build_graph 和 build_graph_from_settings，来源路径为 agents/__init__.py 和 graph/builder.py。",
+      "sources": [
+        "agents/__init__.py",
+        "graph/builder.py",
+        "graph/builder_parallel.py",
+        "api/main.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.278
+        }
+      },
+      "latency_ms": 1827.7073330245912,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 734,
+          "generation_tokens": 37,
+          "finish_reason": "stop",
+          "model_ms": 1818.303208972793,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}

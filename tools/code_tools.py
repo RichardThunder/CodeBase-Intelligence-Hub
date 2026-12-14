@@ -1,11 +1,10 @@
 """Code analysis and search tools for agents."""
 
 import ast
-import os
 from pathlib import Path
-from typing import Any, Optional
-from langchain_core.tools import tool
+
 from langchain_core.retrievers import BaseRetriever
+from langchain_core.tools import tool
 
 
 @tool
@@ -27,20 +26,22 @@ def codebase_search(query: str, retriever: BaseRetriever, top_k: int = 5) -> str
 
         results = []
         for i, doc in enumerate(docs, 1):
-            source = doc.metadata.get("file_path", doc.metadata.get("source", "unknown"))
+            source = doc.metadata.get(
+                "file_path", doc.metadata.get("source", "unknown")
+            )
             content = doc.page_content[:300]
             results.append(f"【结果 {i}】{source}\n{content}...")
 
         return "\n\n".join(results)
-    except Exception as e:
-        return f"Search error: {str(e)}"
+    except Exception:  # noqa: BLE001 - do not expose provider diagnostics
+        return "Search error: retrieval failed"
 
 
 @tool
 def symbol_lookup(
     symbol_name: str,
     repo_path: str = ".",
-    file_path: Optional[str] = None,
+    file_path: str | None = None,
 ) -> str:
     """Look up function/class definitions by name using AST.
 
@@ -79,9 +80,7 @@ def symbol_lookup(
                         )
                 elif isinstance(node, ast.ClassDef):
                     if node.name == symbol_name:
-                        results.append(
-                            f"Class '{symbol_name}' at {file}:{node.lineno}"
-                        )
+                        results.append(f"Class '{symbol_name}' at {file}:{node.lineno}")
                 elif isinstance(node, ast.Assign):
                     for target in node.targets:
                         if isinstance(target, ast.Name) and target.id == symbol_name:
@@ -157,46 +156,17 @@ def get_code_tools(retriever: BaseRetriever) -> list:
     Returns:
         List of Tool objects ready for use in agents
     """
-    tools = []
 
-    # Create codebase_search with retriever bound
-    @tool
+    @tool("codebase_search")
     def search(query: str, top_k: int = 5) -> str:
-        """Search codebase for relevant code snippets."""
-        return codebase_search.invoke({
-            "query": query,
-            "top_k": top_k,
-        })
+        """Search the bound codebase without serializing the retriever as input."""
+        return codebase_search.invoke(
+            {
+                "query": query,
+                "retriever": retriever,
+                "top_k": min(5, max(1, top_k)),
+            }
+        )
 
-    search_tool = search
-    search_tool.func = lambda query, top_k=5: codebase_search.invoke({
-        "query": query,
-        "top_k": top_k,
-    })
-
-    # Actually, let's just wrap the search function properly
-    from langchain_core.tools import Tool
-
-    search_tool = Tool(
-        name="codebase_search",
-        description="Search the codebase for code snippets matching a query",
-        func=lambda query: codebase_search.invoke({"query": query}),
-    )
-
-    tools.extend([
-        search_tool,
-        Tool(
-            name="symbol_lookup",
-            description="Look up function/class definitions by name using AST",
-            func=lambda symbol_name: symbol_lookup.invoke({"symbol_name": symbol_name}),
-        ),
-        Tool(
-            name="file_tree_view",
-            description="Generate a directory tree view of the repository",
-            func=lambda path_prefix=".": file_tree_view.invoke({
-                "path_prefix": path_prefix
-            }),
-        ),
-    ])
-
-    return tools
+    # Local utilities only. The serving graph registers its read-only search tool.
+    return [search, symbol_lookup, file_tree_view]

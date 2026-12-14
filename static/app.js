@@ -6,6 +6,12 @@
 // Import marked for markdown rendering
 import { marked } from 'https://cdn.jsdelivr.net/npm/marked@11.1.1/+esm';
 
+import DOMPurify from 'https://cdn.jsdelivr.net/npm/dompurify@3.3.1/+esm';
+
+function renderMarkdownSafe(content) {
+    return DOMPurify.sanitize(marked(content));
+}
+
 // Configure marked
 marked.setOptions({
     breaks: true,
@@ -151,27 +157,23 @@ async function streamChat(query) {
     const reader = response.body.getReader();
     const decoder = new TextDecoder();
 
+    let pending = '';
     while (true) {
         const { done, value } = await reader.read();
-
-        if (done) break;
-
-        const text = decoder.decode(value, { stream: true });
-        const lines = text.split('\n');
-
-        for (const line of lines) {
-            if (line.startsWith('data: ')) {
-                const data = line.slice(6);
-
-                if (data === '[DONE]') {
-                    continue;
-                }
-
-                fullResponse += data;
-                contentEl.innerHTML = marked(fullResponse);
-                chatMessages.scrollTop = chatMessages.scrollHeight;
-            }
+        pending += decoder.decode(value, { stream: !done });
+        const events = pending.split('\n\n');
+        pending = events.pop();
+        for (const event of events) {
+            const data = event.split('\n')
+                .filter(line => line.startsWith('data: '))
+                .map(line => line.slice(6)).join('\n');
+            if (data !== '[DONE]') fullResponse += data;
         }
+        if (events.length) {
+            contentEl.innerHTML = renderMarkdownSafe(fullResponse);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        if (done) break;
     }
 
     if (!fullResponse) {
@@ -213,9 +215,11 @@ async function regularChat(query) {
             const filePath = source.file_path || 'Unknown';
             const preview = source.preview || '';
 
-            sourceItem.innerHTML = `
-                <span class="source-file" title="${preview}">${filePath}</span>
-            `;
+            const label = document.createElement('span');
+            label.className = 'source-file';
+            label.title = preview;
+            label.textContent = source.line ? filePath + ' · L' + source.line : filePath;
+            sourceItem.appendChild(label);
 
             sourcesEl.appendChild(sourceItem);
         });
@@ -234,7 +238,7 @@ function addMessage(role, content, renderMarkdown = false) {
 
     // Render markdown for assistant messages
     if (renderMarkdown && role === 'assistant') {
-        bubble.innerHTML = marked(content);
+        bubble.innerHTML = renderMarkdownSafe(content);
     } else {
         bubble.textContent = content;
     }
@@ -295,7 +299,7 @@ async function handleIngest() {
         showNotification('Ingestion started successfully', 'success');
 
         // Poll for completion
-        pollIngestCompletion();
+        await pollIngestCompletion(data.job_id);
     } catch (error) {
         ingestStatus.textContent = `❌ ${error.message}`;
         ingestStatus.className = 'ingest-status error';
@@ -305,32 +309,18 @@ async function handleIngest() {
     }
 }
 
-function pollIngestCompletion() {
-    let attempts = 0;
-    const maxAttempts = 60; // 30 seconds max
-
-    const poll = async () => {
-        try {
-            const response = await fetch(`${API_BASE}/api/health`);
-
-            if (response.ok) {
-                // Assume completion after successful health check
-                attempts = maxAttempts;
-                setTimeout(() => {
-                    ingestStatus.textContent = '✅ Repository ingested and indexed successfully!';
-                }, 2000);
-            }
-        } catch (error) {
-            // Ignore polling errors
+async function pollIngestCompletion(jobId) {
+    while (true) {
+        const response = await fetch(API_BASE + '/api/ingest/' + jobId);
+        if (!response.ok) throw new Error('Cannot read ingestion status');
+        const job = await response.json();
+        if (job.status === 'failed') throw new Error('Ingestion failed: ' + job.error);
+        if (job.status === 'complete') {
+            ingestStatus.textContent = '✅ Index ready. New chunks: ' + job.chunks_created;
+            return;
         }
-
-        attempts++;
-        if (attempts < maxAttempts) {
-            setTimeout(poll, 500);
-        }
-    };
-
-    poll();
+        await new Promise(resolve => setTimeout(resolve, 1000));
+    }
 }
 
 // ===== Health Check =====

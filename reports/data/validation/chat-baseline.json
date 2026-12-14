@@ -1,0 +1,448 @@
+{
+  "arm": "baseline",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "Chroma similarity k=4",
+  "started_at": "2026-12-13T21:11:09.164679+00:00",
+  "planned": 12,
+  "rows": [
+    {
+      "id": "v01",
+      "question": "Where is the StreamToken class defined?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the **`StreamToken`** class is **not defined** in any of the retrieved files.\n\nHere is the breakdown of the available information:\n\n*   **【api/main.py】**: Imports `add_routes` from `langserve` and sets up a FastAPI app, but does not define `StreamToken`.\n*   **【config/logging_config.py】**: Defines `setup_logging` and imports `BaseCallbackHandler` from `langchain_core`, but does not define `StreamToken`.\n*   **【retrieval/ingestion.py】**: Defines the ingestion pipeline and imports various retrieval components, but does not define `StreamToken`.\n*   **【retrieval/vectorstore.py】**: Defines vector store initialization using `Chroma` and imports embeddings, but does not define `StreamToken`.\n\n**Conclusion:**\nThe `StreamToken` class is likely defined in a file that was **not included** in the retrieved snippets. It is probable that the class resides in:\n1.  A separate utility file within the `retrieval` directory (e.g., `retrieval/stream_token.py` or `retrieval/utils.py`).\n2.  A file within the `config` directory.\n3.  An external library (though less likely given the naming convention, which suggests a custom class).\n\n**Next Steps:**\nTo locate the definition, please check:\n*   The `retrieval` directory for other Python files.\n*   The `config` directory for additional configuration or utility files.\n*   The `api` directory for any additional route handlers or models.",
+      "sources": [
+        "api/main.py",
+        "config/logging_config.py",
+        "retrieval/ingestion.py",
+        "retrieval/vectorstore.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 13501.639666967094,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 165,
+          "generation_tokens": 58,
+          "finish_reason": "stop",
+          "model_ms": 2058.8301660027355,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 489,
+          "generation_tokens": 341,
+          "finish_reason": "stop",
+          "model_ms": 11428.057291021105,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v02",
+      "question": "extract_git_metadata 函数定义在哪个文件？",
+      "category": "symbol",
+      "answer": "根据提供的检索代码片段，`extract_git_metadata` 函数定义在 **`retrieval/ingestion.py`** 文件中。\n\n**依据：**\n在 `retrieval/ingestion.py` 的代码块中，可以直接看到该函数的定义：\n\n```python\ndef extract_git_metadata(docs: list[Document], repo_path: str) -> list[Document]:\n    \"\"\"Enrich documents with git-based metadata.\n\n    Args:\n        docs: List of documents from loaders\n        repo_path: Root path of repository\n\n    Returns:\n        Documents with added git metadata (repo_root, relative_path, etc.)\n    \"\"\"\n    repo_root = Path(repo_path).resolve()\n    for doc in docs:\n        source = doc.metadata.get(\"source\", \"\")\n        if source:\n            try:\n                rel_path =\n```\n\n其他文件（如 `chains/rag.py`、`tools/__init__.py`、`tools/code_tools.py`）中均未包含此函数的定义。",
+      "sources": [
+        "retrieval/ingestion.py",
+        "chains/rag.py",
+        "tools/__init__.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9423.004542011768,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 59,
+          "finish_reason": "stop",
+          "model_ms": 2110.194374981802,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 475,
+          "generation_tokens": 215,
+          "finish_reason": "stop",
+          "model_ms": 7302.285833982751,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v03",
+      "question": "Which module defines timestamp_node_entry?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the `timestamp_node_entry` function is defined in the **`graph/nodes.py`** module.\n\n**Evidence:**\n*   In the first snippet labeled `【graph/nodes.py】`, the function definition is explicitly present:\n    ```python\n    def timestamp_node_entry(state: AgentState, node_name: str) -> dict:\n        \"\"\"Record node execution timestamp.\"\"\"\n        return {\n            \"timestamps\": [\n    ```\n*   The second snippet labeled `【graph/nodes.py】` shows the function being imported and used within that same file (likely in a different class or function context):\n    ```python\n    \"timestamps\": timestamp_node_entry(state, \"synthesizer\")[\"timestamps\"],\n    ```\n\nThe `graph/state.py` file only defines the data structure (`timestamps`) that the function returns, and `api/routes.py` imports the graph builder but does not contain the function definition itself.",
+      "sources": [
+        "graph/nodes.py",
+        "graph/state.py",
+        "api/routes.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9062.784624984488,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 164,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2129.0862080059014,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 541,
+          "generation_tokens": 201,
+          "finish_reason": "stop",
+          "model_ms": 6923.348375014029,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v04",
+      "question": "build_parallel_graph 在哪里定义？",
+      "category": "symbol",
+      "answer": "根据提供的代码片段，`build_parallel_graph` 函数定义在 **`graph/builder_parallel.py`** 文件中。\n\n具体信息如下：\n\n*   **文件路径**: `graph/builder_parallel.py`\n*   **函数签名**:\n    ```python\n    def build_parallel_graph(\n        retriever: BaseRetriever,\n        llm: BaseLanguageModel,\n        settings: Settings,\n    ) -> \"CompiledStateGraph\":\n    ```\n*   **功能描述**: 该函数用于构建支持并行执行的 LangGraph。它优化了执行流程，将检索（Retrieval）、分析（Analysis）和代码生成（Code）等独立节点并行化，以显著降低延迟（预期提速约 40%）。\n\n**关键实现逻辑（基于片段）：**\n代码中展示了 `route_parallel` 函数的定义，用于在 `Orchestrator` 之后将任务路由到不同的并行分支（如 `code_lookup`, `explanation`, `bug_analysis`, `general_qa`），并使用了 `concurrent.futures.ThreadPoolExecutor` 来并发执行 LLM 调用。",
+      "sources": [
+        "graph/builder_parallel.py",
+        "graph/builder_parallel.py",
+        "graph/builder_parallel.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10239.465499995276,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 164,
+          "generation_tokens": 52,
+          "finish_reason": "stop",
+          "model_ms": 1832.0820829831064,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 601,
+          "generation_tokens": 240,
+          "finish_reason": "stop",
+          "model_ms": 8396.957791992463,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v05",
+      "question": "教学示例里那条分三路并行准备输入的问答链，如果只给问题，上下文和额外信息各会填什么？",
+      "category": "natural",
+      "answer": "由于您提供的可用信息中显示“无特定结果”，我无法直接引用具体的代码库或文档片段来确认您所指的具体教学示例（例如是某个特定开源项目如 LangChain 的官方示例，还是某本特定书籍中的案例）。\n\n不过，基于通用的**多路并行检索（Multi-Path Retrieval）**或**混合检索（Hybrid Retrieval）**架构的设计逻辑，我可以为您推导并解释在“只给问题”的情况下，这三条并行链路通常是如何填充上下文的。\n\n### 核心结论\n\n如果输入**只包含问题（Query）**，而没有提供任何文档、知识库或额外信息，那么这三条并行链路的填充情况通常如下：\n\n1.  **问题链路 (Query Path)**：\n    *   **输入**：用户提供的原始问题。\n    *   **上下文来源**：通常通过搜索引擎（如 Google/Bing API）或内部向量数据库检索相关片段。\n    *   **结果**：会返回与问题语义最匹配的**检索结果片段（Chunks）**。\n\n2.  **上下文链路 (Context Path)**：\n    *   **输入**：用户提供的原始问题。\n    *   **上下文来源**：通常指**静态知识库**（如公司 Wiki、产品手册、FAQ 文档）或**动态上下文**（如最近的对话历史）。\n    *   **结果**：\n        *   如果是**静态知识库**：系统会根据问题的语义，从知识库中检索出最相关的文档段落。\n        *   如果是**动态上下文**：由于没有提供额外的对话历史，这里通常填入**空字符串**或**系统预设的通用提示词**（例如：“请根据以下对话历史回答...\"，但历史为空）。\n\n3.  **额外信息链路 (Extra Info / Tool Use Path)**：\n    *   **",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15709.229457948823,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 183,
+          "generation_tokens": 97,
+          "finish_reason": "stop",
+          "model_ms": 3293.8897910062224,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 128,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12411.912458017468,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v06",
+      "question": "When a version control command hangs, how long does the wrapper wait and what message does it return on timeout?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, **it is not possible to determine the specific timeout duration or the exact error message returned** when a version control command hangs.\n\n### Reasoning\nThe retrieved code snippets (`tools/git_tools.py` and `graph/builder.py`) define the logic for executing Git commands and building the workflow, but they **do not include any timeout configuration or error handling logic** for hung processes.\n\n1.  **Execution Logic:** The `run_git_command` function in `tools/git_tools.py` uses `subprocess.run`.\n    ```python\n    result = subprocess.run(\n        cmd,\n        cwd=repo_path, # Note: 'repo' in the snippet seems to be a typo for 'repo_path'\n        # ... other arguments likely follow in the full code\n    )\n    ```\n    The standard `subprocess.run` call in Python **does not have a built-in timeout argument** in older Python versions, and even in newer versions, the provided snippet does not show `timeout=` being passed.\n\n2.  **Missing Error Handling:** The snippet shows a `try` block starting, but it cuts off before showing the `except` block or any logic that would catch a `subprocess.TimeoutExpired` exception. Consequently, there is no code to define a wait time or return a specific \"timeout\" message.\n\n### Conclusion\nThe current implementation relies on the operating system's default process limits (which can be infinite or very long depending on the system) rather than an application-level timeout. If a command hangs, the wrapper will likely **wait indefinitely** (or until the system kills the process via OOM or similar limits) and return whatever output was generated before the kill, or potentially raise a generic exception if the process never terminates.\n\n### Suggested Next Steps\nTo implement the desired behavior (waiting for a specific",
+      "sources": [
+        "tools/git_tools.py",
+        "tools/git_tools.py",
+        "tools/git_tools.py",
+        "graph/builder.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15250.438999966718,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 179,
+          "generation_tokens": 67,
+          "finish_reason": "stop",
+          "model_ms": 2320.903832965996,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 664,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12918.652459047735,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v07",
+      "question": "应用刚启动时，普通运行日志默认从什么级别开始记录？同一条日志会发到哪两个地方？",
+      "category": "natural",
+      "answer": "基于您提供的代码片段，**无法直接回答**关于“应用刚启动时普通运行日志默认级别”以及“同一条日志发送到的两个地方”这两个具体问题。\n\n**原因分析：**\n您提供的三个代码片段主要涉及 **API 路由注册**、**LangChain 链式结构定义**（意图识别、RAG 并行处理）以及 **日志打印语句**，但**缺少日志配置（Logging Configuration）的具体代码**。\n\n1.  **关于日志级别：**\n    *   在 `api/main.py` 中，仅看到了 `print` 语句用于打印初始化状态（如 \"✅ API routes registered\"），没有看到 `logging.basicConfig` 或 `logging.getLogger().setLevel` 等配置代码。\n    *   在 `chains/structured_chain.py` 和 `chains/simple_rag_style.py` 中，仅包含逻辑实现代码，没有日志配置。\n    *   **结论：** 日志级别通常由 `main.py` 中的 `if __name__ == \"__main__\":` 块下的日志配置，或者独立的 `config.py` / `settings.py` 文件决定，当前片段未包含此信息。\n\n2.  **关于日志发送目的地：**\n    *   代码中仅使用了 Python 原生的 `print()` 函数（例如 `print(\"✅ API routes registered\")`）。\n    *   `print()` 函数默认将内容输出到 **标准输出 (stdout)**。\n    *   代码中**没有**看到 `logging.Logger` 实例化、`FileHandler`（文件处理器）或 `StreamHandler`（流处理器）的配置，因此无法判断是否同时发送到文件或其他位置。\n\n---\n\n### 如何找到答案？\n\n要回答这个问题，您需要查看项目中**未提供**的以下部分：",
+      "sources": [
+        "api/main.py",
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15513.262458960526,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 181,
+          "generation_tokens": 71,
+          "finish_reason": "stop",
+          "model_ms": 2459.2584999627434,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 826,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13043.465291964822,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v08",
+      "question": "In the workflow state, which four lists accumulate results from specialist agents, and how are successive updates merged?",
+      "category": "natural",
+      "answer": "Based on the available information provided (\"无特定结果\" - No specific results), **I cannot generate a specific answer** regarding the four lists that accumulate results from specialist agents or how successive updates are merged.\n\nThe provided context does not contain the necessary details about the specific workflow state, the architecture of the specialist agents, or the merging logic you are asking about.\n\n**Next Steps:**\nTo provide the accurate answer you need, please provide:\n1.  The **code snippet** or **documentation** describing the workflow state.\n2.  The **system design** or **architecture** details regarding the specialist agents.\n3.  Any **error logs** or **trace outputs** if this is related to a specific runtime issue.\n\nOnce you share the relevant technical details, I will be able to synthesize the information and explain the specific lists and merging mechanisms.",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 8502.194082946517,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 178,
+          "generation_tokens": 77,
+          "finish_reason": "stop",
+          "model_ms": 2658.7015830446035,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 122,
+          "generation_tokens": 179,
+          "finish_reason": "stop",
+          "model_ms": 5839.782583003398,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v09",
+      "question": "假设主工作流已经进入代码生成分支，并且标记了需要人工同意。结合路由和审批节点的实际实现，流程会暂停等人确认吗？接下来会去哪？",
+      "category": "multi",
+      "answer": "基于您提供的场景（主工作流进入代码生成分支且标记了“需要人工同意”），结合通用的工作流引擎（如 Argo Workflows, Airflow, 或自研引擎）中**路由（Router）**和**审批节点（Approval/Wait Node）**的典型实现逻辑，流程的行为如下：\n\n### 1. 流程会暂停等人确认吗？\n**是的，流程会暂停（挂起）。**\n\n*   **逻辑推导**：\n    *   **代码生成分支**：通常意味着工作流引擎已经根据某些条件（如代码变更、特定标签）动态创建了一个新的子工作流（Subworkflow）或任务分支。\n    *   **标记“需要人工同意”**：这是一个强阻断条件。在大多数工作流引擎的设计中，一旦某个节点被标记为需要人工干预（Human Intervention），该节点的状态会变为 `Pending`（待处理）或 `Suspended`（挂起）。\n    *   **执行机制**：工作流引擎在调度器（Scheduler）中运行。当它遇到一个状态为“等待人工确认”的节点时，由于没有自动执行的条件（如 `success`, `failure` 或 `timeout`），引擎无法决定该节点是继续执行还是终止。因此，引擎会**停止调度**该分支及其后续依赖的节点，直到有人通过 UI 或 API 对该节点进行确认操作。\n\n### 2. 接下来会去哪？\n流程的走向取决于**人工确认后的动作**以及**路由节点（Router）的具体配置**。\n\n#### 情况 A：人工确认动作是“通过/批准” (Approve)\n如果用户确认了代码生成分支的结果（例如点击了“批准”或“合并”）：\n1.  **状态变更**：审批节点的状态从",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15274.520958948415,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 193,
+          "generation_tokens": 83,
+          "finish_reason": "stop",
+          "model_ms": 2834.283583040815,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 138,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12437.163833994418,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v10",
+      "question": "Which fields are required by the health response schema, and which four services does the handler report as ready? Does it actually probe them?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, here are the answers to your questions:\n\n### 1. Required Fields in the Health Response Schema\nThe provided code snippet for `api/routes.py` shows the **runtime return value** of the `/health` endpoint, but it does not explicitly define the `HealthResponse` class in `api/schemas.py` (the definition is missing from the retrieved text).\n\nHowever, based on the return statement in `routes.py`:\n```python\nreturn HealthResponse(\n    status=\"ok\",\n    timestamp=datetime.now().isoformat(),\n    services={\n        \"graph\": \"ready\",\n        \"retriever\": \"ready\",\n        \"llm\": \"ready\",\n        \"memory\": \"ready\",\n    },\n)\n```\n\nThe fields currently being populated are:\n*   **`status`**: A string (e.g., \"ok\").\n*   **`timestamp`**: An ISO format string representing the current time.\n*   **`services`**: A dictionary containing the status of specific services.\n\n**Note:** Since the `HealthResponse` class definition is not visible in the provided `api/schemas.py` snippet, we cannot definitively list the *strict* Pydantic required fields (`Field(...)`) without seeing that specific class definition. However, the code above implies these are the fields expected by the schema.\n\n### 2. Four Services Reported as Ready\nThe handler reports the following four services as ready:\n1.  **`graph`**\n2.  **`retriever`**\n3.  **`llm`**\n4.  **`memory`**\n\n### 3. Does It Actually Probe Them?\n**No, it does not actually probe them.**\n\nThe code in `api/routes.py` **hardcodes** the",
+      "sources": [
+        "config/prompts.py",
+        "api/routes.py",
+        "api/schemas.py",
+        "api/schemas.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15572.072792041581,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 184,
+          "generation_tokens": 77,
+          "finish_reason": "stop",
+          "model_ms": 2635.5474169831723,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 601,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12926.453125022817,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v11",
+      "question": "Where is resolve_dependency_cycles defined?",
+      "category": "negative",
+      "answer": "Based on the provided code snippets, **`resolve_dependency_cycles` is not defined** in any of the retrieved files.\n\nHere is the breakdown of the available information:\n\n*   **【graph/builder.py】**: Contains the `build_graph` function, which sets up a `StateGraph` and adds node functions, but does not define `resolve_dependency_cycles`.\n*   **【scripts/ingest.py】**: Handles argument parsing, environment loading, and settings configuration. It does not contain the target function.\n*   **【graph/builder_parallel.py】**: Defines `build_graph_from_settings`, which acts as a wrapper for building a graph with parallel execution. It does not define `resolve_dependency_cycles`.\n*   **【tools/code_tools.py】**: Defines tools like `codebase_search` and `symbol_lookup`. It does not define `resolve_dependency_cycles`.\n\n**Conclusion:**\nThe function `resolve_dependency_cycles` is likely located in a file **not included** in the current retrieval (e.g., possibly in `graph/utils.py`, `graph/state_graph.py`, or a separate dependency resolution module). You will need to search the rest of the project's source code to locate its definition.",
+      "sources": [
+        "graph/builder.py",
+        "scripts/ingest.py",
+        "graph/builder_parallel.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10515.852250042371,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 164,
+          "generation_tokens": 57,
+          "finish_reason": "stop",
+          "model_ms": 2001.937541004736,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 611,
+          "generation_tokens": 245,
+          "finish_reason": "stop",
+          "model_ms": 8503.846124978736,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v12",
+      "question": "RepositorySnapshotExporter 这个类在哪个文件里定义的？",
+      "category": "negative",
+      "answer": "根据提供的检索信息，**无法确定** `RepositorySnapshotExporter` 类在哪个文件里定义。\n\n**原因分析：**\n在您提供的三个代码片段中：\n1.  **`chains/rag.py`**：主要包含 `extract_sources` 函数，用于从文档中提取文件路径和内容预览，未提及 `RepositorySnapshotExporter`。\n2.  **`scripts/ingest.py`**：主要包含 `main` 函数，用于处理命令行参数（如 `--repo-path`）和初始化 `Settings` 对象，也未包含该类的定义。\n\n**建议下一步操作：**\n由于该名称暗示了“仓库快照导出”的功能，它很可能位于以下目录或文件中（需进一步搜索确认）：\n*   `scripts/` 目录下可能有其他文件（例如 `export.py` 或 `snapshot.py`）。\n*   `chains/` 目录下可能有其他文件。\n*   专门的 `export` 或 `snapshot` 模块目录中。\n\n您可以尝试在代码库中搜索该类的定义：\n```bash\ngrep -r \"class RepositorySnapshotExporter\" .\n```\n或者搜索该类的实例化位置：\n```bash\ngrep -r \"RepositorySnapshotExporter(\" .\n```",
+      "sources": [
+        "chains/rag.py",
+        "scripts/ingest.py",
+        "scripts/ingest.py",
+        "scripts/ingest.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10855.902082985267,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 169,
+          "generation_tokens": 50,
+          "finish_reason": "stop",
+          "model_ms": 1795.71020900039,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 563,
+          "generation_tokens": 264,
+          "finish_reason": "stop",
+          "model_ms": 9049.841000000015,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}

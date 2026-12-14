@@ -1,0 +1,1109 @@
+{
+  "arm": "pre_routing",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "adaptive k=5 cache=0",
+  "started_at": "2026-12-13T21:16:07.904991+00:00",
+  "planned": 34,
+  "rows": [
+    {
+      "id": "s01",
+      "question": "Where is get_embeddings defined?",
+      "category": "symbol",
+      "answer": "`get_embeddings` 的定义位于 `retrieval/embeddings.py` 第 7 行。",
+      "sources": [
+        "retrieval/embeddings.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.594
+        }
+      },
+      "latency_ms": 2.7039999840781093,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s02",
+      "question": "AgentState 在哪里定义？",
+      "category": "symbol",
+      "answer": "`AgentState` 的定义位于 `graph/state.py` 第 8 行。",
+      "sources": [
+        "graph/state.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.419
+        }
+      },
+      "latency_ms": 1.504375017248094,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s03",
+      "question": "Where is build_rag_chain_with_source defined?",
+      "category": "symbol",
+      "answer": "`build_rag_chain_with_source` 的定义位于 `chains/rag.py` 第 75 行。",
+      "sources": [
+        "chains/rag.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.433
+        }
+      },
+      "latency_ms": 1.401917019393295,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s04",
+      "question": "SessionMemory 类在哪个文件里？",
+      "category": "symbol",
+      "answer": "`SessionMemory` 的定义位于 `memory/simple.py` 第 8 行。",
+      "sources": [
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.38
+        }
+      },
+      "latency_ms": 1.3046250096522272,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s05",
+      "question": "Where is git_blame defined?",
+      "category": "symbol",
+      "answer": "`git_blame` 的定义位于 `tools/git_tools.py` 第 36 行。",
+      "sources": [
+        "tools/git_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.427
+        }
+      },
+      "latency_ms": 1.3708340120501816,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s06",
+      "question": "load_codebase_with_parser 函数在哪定义的？",
+      "category": "symbol",
+      "answer": "`load_codebase_with_parser` 的定义位于 `retrieval/loaders.py` 第 37 行。",
+      "sources": [
+        "retrieval/loaders.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.451
+        }
+      },
+      "latency_ms": 1.3821659958921373,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s07",
+      "question": "Where is IngestRequest defined?",
+      "category": "symbol",
+      "answer": "`IngestRequest` 的定义位于 `api/schemas.py` 第 28 行。",
+      "sources": [
+        "api/schemas.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.336
+        }
+      },
+      "latency_ms": 1.3494580052793026,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s08",
+      "question": "在哪能找到 get_python_splitter 的实现？",
+      "category": "symbol",
+      "answer": "`get_python_splitter` 的定义位于 `retrieval/splitters.py` 第 16 行。",
+      "sources": [
+        "retrieval/splitters.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.457
+        }
+      },
+      "latency_ms": 1.5682089724577963,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s09",
+      "question": "Which module implements symbol_lookup?",
+      "category": "symbol",
+      "answer": "`symbol_lookup` 的定义位于 `tools/code_tools.py` 第 40 行。",
+      "sources": [
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.399
+        }
+      },
+      "latency_ms": 1.3310410431586206,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s10",
+      "question": "ParallelEnsembleRetriever 类定义在哪个文件？",
+      "category": "symbol",
+      "answer": "`ParallelEnsembleRetriever` 的定义位于 `retrieval/pipeline_parallel.py` 第 34 行。",
+      "sources": [
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.469
+        }
+      },
+      "latency_ms": 1.325167017057538,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s11",
+      "question": "Where is orchestrator_node defined?",
+      "category": "symbol",
+      "answer": "`orchestrator_node` 的定义位于 `graph/nodes.py` 第 57 行。",
+      "sources": [
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.44
+        }
+      },
+      "latency_ms": 1.3531250297091901,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "s12",
+      "question": "build_intent_chain 在哪里定义？",
+      "category": "symbol",
+      "answer": "`build_intent_chain` 的定义位于 `chains/structured_chain.py` 第 12 行。",
+      "sources": [
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.436
+        }
+      },
+      "latency_ms": 1.2832920183427632,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "n01",
+      "question": "Which callback records the start, completion and failure of an LLM request?",
+      "category": "natural",
+      "answer": "The `LLMRequestLogger` callback in `config/logging_config.py` records start, completion, and failure via `on_llm_start`, `on_llm_end`, and `on_llm_error` methods.",
+      "sources": [
+        "config/logging_config.py",
+        "api/routes.py",
+        "api/main.py",
+        "api/__init__.py",
+        "scripts/test_ingest_multithread.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.418
+        }
+      },
+      "latency_ms": 2195.574250014033,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 884,
+          "generation_tokens": 45,
+          "finish_reason": "stop",
+          "model_ms": 2192.541208991315,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n02",
+      "question": "会话历史是怎样用 deque 限制长度并加锁的？",
+      "category": "natural",
+      "answer": "会话历史通过 `deque(maxlen=self.max_history)` 限制长度，并在 `with self._lock:` 块内加锁，文件为 `memory/simple.py`。",
+      "sources": [
+        "memory/simple.py",
+        "memory/simple.py",
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 3,
+          "latency_ms": 0.467
+        }
+      },
+      "latency_ms": 1713.5505000478588,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 640,
+          "generation_tokens": 37,
+          "finish_reason": "stop",
+          "model_ms": 1710.9142090193927,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n03",
+      "question": "Where does the FastAPI application mount static files and serve the home page?",
+      "category": "natural",
+      "answer": "Static files mount at `/static` in `api/main.py`, while the home page serves `index.html` from the same directory via `@app.get(\"/\")` in `api/main.py`.",
+      "sources": [
+        "api/main.py",
+        "api/__init__.py",
+        "main.py",
+        "api/routes.py",
+        "config/logging_config.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.417
+        }
+      },
+      "latency_ms": 1888.788249983918,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 712,
+          "generation_tokens": 40,
+          "finish_reason": "stop",
+          "model_ms": 1886.1674999934621,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n04",
+      "question": "哪个工具通过 ast.walk 查找 Python 函数和类的定义行号？",
+      "category": "natural",
+      "answer": "工具 `tools/code_tools.py` 中的 `symbol_lookup` 通过 `ast.walk` 查找函数和类定义行号。",
+      "sources": [
+        "tools/code_tools.py",
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "retrieval/splitters.py",
+        "retrieval/loaders.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.537
+        }
+      },
+      "latency_ms": 1810.4798749554902,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 975,
+          "generation_tokens": 29,
+          "finish_reason": "stop",
+          "model_ms": 1807.853708975017,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n05",
+      "question": "Where are the default Chroma collection name and embedding model configured?",
+      "category": "natural",
+      "answer": "Default collection is \"codebase_v1\" in `api/schemas.py` and `config/settings.py`; embedding model is \"embedding-3\" in `config/settings.py` and resolved in `retrieval/embeddings.py`.",
+      "sources": [
+        "retrieval/vectorstore.py",
+        "api/schemas.py",
+        "scripts/ingest.py",
+        "config/settings.py",
+        "retrieval/embeddings.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.556
+        }
+      },
+      "latency_ms": 2230.1385829923674,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 817,
+          "generation_tokens": 48,
+          "finish_reason": "stop",
+          "model_ms": 2227.4180420208722,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n06",
+      "question": "从本地目录加载 Chroma 和连接远端 HTTP 服务的分支在哪里？",
+      "category": "natural",
+      "answer": "从本地目录加载的分支在 `retrieval/vectorstore.py` 的 `else` 块，连接远端 HTTP 服务的分支在 `if settings.chroma_host:` 块。",
+      "sources": [
+        "retrieval/vectorstore.py",
+        "chains/structured_chain.py",
+        "main.py",
+        "api/main.py",
+        "config/settings.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.568
+        }
+      },
+      "latency_ms": 2230.3161660092883,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 918,
+          "generation_tokens": 42,
+          "finish_reason": "stop",
+          "model_ms": 2227.1129169967026,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n07",
+      "question": "How are the vector and BM25 rankings merged using Reciprocal Rank Fusion?",
+      "category": "natural",
+      "answer": "The code in `retrieval/pipeline.py` and `retrieval/pipeline_parallel.py` merges rankings by instantiating an `EnsembleRetriever` or `ParallelEnsembleRetriever` with `vector_weight` and `bm25_weight` parameters, but provides no implementation of the Reciprocal Rank Fusion formula itself.",
+      "sources": [
+        "retrieval/pipeline.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/vectorstore.py",
+        "retrieval/ingestion.py",
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.594
+        }
+      },
+      "latency_ms": 3229.583417007234,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 951,
+          "generation_tokens": 72,
+          "finish_reason": "stop",
+          "model_ms": 3226.5691249631345,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n08",
+      "question": "哪里用 RecursiveCharacterTextSplitter 为 Python 设置分块大小和重叠长度？",
+      "category": "natural",
+      "answer": "在 `retrieval/splitters.py` 中，通过 `get_python_splitter` 函数设置 `chunk_size=1000` 和 `chunk_overlap=200` 来为 Python 配置分块大小和重叠长度。",
+      "sources": [
+        "retrieval/splitters.py",
+        "retrieval/loaders.py",
+        "retrieval/ingestion.py",
+        "graph/nodes.py",
+        "scripts/test_ingest_multithread.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.576
+        }
+      },
+      "latency_ms": 2653.6481250077486,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 906,
+          "generation_tokens": 56,
+          "finish_reason": "stop",
+          "model_ms": 2650.841834023595,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n09",
+      "question": "Which tool uses git show --stat to inspect a commit?",
+      "category": "natural",
+      "answer": "The `git_show_commit` function in `tools/git_tools.py` uses `git show --stat` to inspect a commit.",
+      "sources": [
+        "tools/git_tools.py",
+        "graph/builder.py",
+        "tools/code_tools.py",
+        "tools/__init__.py",
+        "retrieval/ingestion.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.541
+        }
+      },
+      "latency_ms": 1554.937292006798,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 832,
+          "generation_tokens": 27,
+          "finish_reason": "stop",
+          "model_ms": 1552.4745840230025,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "n10",
+      "question": "哪段代码把仓库路径交给 FastAPI 的 BackgroundTasks，异步启动入库？",
+      "category": "natural",
+      "answer": "代码 `api/routes.py` 中的 `ingest` 接口通过 `background_tasks.add_task(ingest_repo, ...)` 将任务交给 FastAPI 异步启动。",
+      "sources": [
+        "api/routes.py",
+        "api/main.py",
+        "api/__init__.py",
+        "main.py",
+        "chains/rag.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.428
+        }
+      },
+      "latency_ms": 1903.2753750216216,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 815,
+          "generation_tokens": 38,
+          "finish_reason": "stop",
+          "model_ms": 1900.8090000133961,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m01",
+      "question": "Where is include_sources declared on chat requests and where is it checked to build a response?",
+      "category": "multi",
+      "answer": "include_sources is declared in `api/schemas.py` and checked in `api/routes.py` to build sources.",
+      "sources": [
+        "api/schemas.py",
+        "api/routes.py",
+        "api/__init__.py",
+        "chains/rag.py",
+        "config/logging_config.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.445
+        }
+      },
+      "latency_ms": 1772.7237499784678,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 747,
+          "generation_tokens": 36,
+          "finish_reason": "stop",
+          "model_ms": 1770.208542002365,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "question": "从 ingest_repo 追到 split_document，入库从哪里发起切块，实际又如何选 Python 分割器？",
+      "category": "multi",
+      "answer": "从 ingest_repo 发起切块调用 split_document，实际通过 use_python_for_py 条件选择 py_splitter 或 doc_splitter。",
+      "sources": [
+        "retrieval/splitters.py",
+        "retrieval/ingestion.py",
+        "scripts/test_ingest_multithread.py",
+        "scripts/ingest.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.57
+        }
+      },
+      "latency_ms": 1776.3697920017876,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 924,
+          "generation_tokens": 30,
+          "finish_reason": "stop",
+          "model_ms": 1773.7528340076096,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "question": "Where is the setting embedding_model declared, and where is it passed into OpenAIEmbeddings?",
+      "category": "multi",
+      "answer": "embedding_model is declared in `config/settings.py` and passed to `OpenAIEmbeddings` in `retrieval/embeddings.py`.",
+      "sources": [
+        "retrieval/embeddings.py",
+        "retrieval/vectorstore.py",
+        "config/settings.py",
+        "chains/structured_chain.py",
+        "api/main.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.412
+        }
+      },
+      "latency_ms": 1864.7539159865119,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 661,
+          "generation_tokens": 40,
+          "finish_reason": "stop",
+          "model_ms": 1862.1503750327975,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "question": "从 API 到数据结构，哪个路由更新会话历史，update_session_history 又在哪里实现？",
+      "category": "multi",
+      "answer": "API 路由 `/chat` 调用 `update_session_history`（位于 `memory/__init__.py` 导入，`memory/simple.py` 实现），该函数通过 `SessionMemory` 更新会话历史。",
+      "sources": [
+        "memory/simple.py",
+        "memory/__init__.py",
+        "api/routes.py",
+        "chains/structured_chain.py",
+        "api/schemas.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.513
+        }
+      },
+      "latency_ms": 2081.62741700653,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 719,
+          "generation_tokens": 46,
+          "finish_reason": "stop",
+          "model_ms": 2078.8751670042984,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "question": "Which module defines LLMRequestLogger and which wires it into ChatOpenAI during startup?",
+      "category": "multi",
+      "answer": "LLMRequestLogger is defined in `config/logging_config.py` and wired into ChatOpenAI via the `callbacks` parameter in `api/main.py`.",
+      "sources": [
+        "config/logging_config.py",
+        "api/main.py",
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.532
+        }
+      },
+      "latency_ms": 1779.2761659948155,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 855,
+          "generation_tokens": 32,
+          "finish_reason": "stop",
+          "model_ms": 1776.6518749995157,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "question": "build_graph 怎样把 retrieval_node 注册到主流程，节点本身如何整理检索片段？",
+      "category": "multi",
+      "answer": "build_graph 通过 `graph/builder.py` 中的 `workflow.add_node(\"retrieval\", retrieval_wrapper)` 注册节点，节点在 `graph/nodes.py` 中通过 `retriever.invoke` 整理检索片段。",
+      "sources": [
+        "graph/builder.py",
+        "graph/nodes.py",
+        "chains/rag.py",
+        "graph/builder_parallel.py",
+        "agents/__init__.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.547
+        }
+      },
+      "latency_ms": 2380.7353749871254,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 877,
+          "generation_tokens": 51,
+          "finish_reason": "stop",
+          "model_ms": 2378.0961660086177,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "question": "Where is the RAG chain assembled by build_rag_chain, and which file exposes it via LangServe?",
+      "category": "multi",
+      "answer": "The RAG chain is assembled in `chains/rag.py` via `build_rag_chain` and exposed via LangServe in `api/main.py` at path `/rag`.",
+      "sources": [
+        "chains/rag.py",
+        "api/main.py",
+        "scripts/ingest.py",
+        "api/__init__.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.617
+        }
+      },
+      "latency_ms": 2004.434125032276,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 925,
+          "generation_tokens": 37,
+          "finish_reason": "stop",
+          "model_ms": 2001.7124579753727,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "question": "ingest_repo 从哪里调用 load_codebase_with_parser，过滤虚拟环境的逻辑在哪实现？",
+      "category": "multi",
+      "answer": "`ingest_repo` 在 `retrieval/ingestion.py` 中通过 `if use_parser` 条件调用 `load_codebase_with_parser`，虚拟环境过滤逻辑在 `retrieval/loaders.py` 的 `EXCLUDE_DIRS` 集合中实现。",
+      "sources": [
+        "retrieval/ingestion.py",
+        "retrieval/loaders.py",
+        "scripts/ingest.py",
+        "api/routes.py",
+        "scripts/test_ingest_multithread.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.558
+        }
+      },
+      "latency_ms": 2773.700999969151,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 916,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2771.055500023067,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "x01",
+      "question": "Where is RedisSessionReplicator defined?",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.418
+        }
+      },
+      "latency_ms": 1.5159999602474272,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "x02",
+      "question": "sync_elasticsearch_shards 函数在哪里定义？",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 11.725
+        }
+      },
+      "latency_ms": 13.03054200252518,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "x03",
+      "question": "Where is upload_s3_index_snapshot defined?",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.495
+        }
+      },
+      "latency_ms": 1.5516250277869403,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "x04",
+      "question": "KafkaIngestConsumer 类是在哪个文件实现的？",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.369
+        }
+      },
+      "latency_ms": 1.2632920406758785,
+      "llm_calls": 0,
+      "calls": []
+    }
+  ]
+}

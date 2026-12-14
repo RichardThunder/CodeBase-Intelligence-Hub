@@ -2,105 +2,44 @@
 
 from contextlib import asynccontextmanager
 from pathlib import Path
+
+from dotenv import load_dotenv
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
-from langserve import add_routes
-from dotenv import load_dotenv
-
-from config.settings import Settings
-from config.logging_config import setup_logging, LLMRequestLogger
-from retrieval.vectorstore import get_vectorstore
-from retrieval.embeddings import get_embeddings
-from retrieval.pipeline import build_retrieval_pipeline
-from chains.rag import build_rag_chain, build_rag_chain_with_source
 from langchain_openai import ChatOpenAI
+from langserve import add_routes
+
 from api.routes import create_routes
-
-
-# Global instances
-_settings = None
-_llm = None
-_graph = None
-_rag_chain = None
+from chains.rag import build_rag_chain
+from config.logging_config import LLMRequestLogger, setup_logging
+from config.settings import Settings
+from retrieval.runtime import build_runtime_retriever
+from retrieval.vectorstore import get_vectorstore
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Manage application startup and shutdown.
-
-    Initialize components on startup, cleanup on shutdown.
-    """
-    global _settings, _llm, _graph, _rag_chain
-
-    # Startup
-    print("⏳ Initializing CodeBase Intelligence Hub API...")
-
-    # Set up logging
-    setup_logging()
-    print("✅ Logging configured")
-
-    load_dotenv()
-    _settings = Settings()
-
-    # Initialize LLM with request logging
-    llm_logger = LLMRequestLogger()
-    _llm = ChatOpenAI(
-        model=_settings.llm_model,
-        temperature=0,
-        api_key=_settings.openai_api_key.get_secret_value(),
-        base_url=_settings.openai_api_base,
-        callbacks=[llm_logger],
-    )
-    print("✅ LLM initialized with request logging")
-
-    # Initialize embeddings and vector store (without loading documents)
-    try:
-        embeddings = get_embeddings(_settings)
-        vectorstore = get_vectorstore(_settings)
-        print(f"✅ Vector store initialized: {_settings.chroma_collection}")
-
-        # Initialize with empty retriever - will be built after ingest
-        retriever = vectorstore.as_retriever()
-
-        # Build RAG chain with empty retriever
-        _rag_chain = build_rag_chain(retriever, _llm)
-        print("✅ RAG chain initialized (awaiting document ingestion)")
-
-        # Build LangGraph (imported here to avoid circular dependencies)
-        from graph.builder import build_graph
-        _graph = build_graph(retriever, _llm, _settings)
-        print("✅ LangGraph orchestrator initialized")
-
-        # Register API routes (with LangGraph)
-        api_routes = create_routes(retriever, _llm, _settings)
-        app.include_router(api_routes)
-        print("✅ API routes registered")
-
-        # Add RAG chain via LangServe
-        add_routes(app, _rag_chain, path="/rag")
-        print("✅ LangServe RAG endpoint registered")
-
-    except Exception as e:
-        print(f"⚠️  Warning during initialization: {e}")
-        print("💡 Core services may not be fully initialized")
-
-    print("\n" + "="*60)
-    print("🚀 API ready at http://localhost:8000")
-    print("="*60)
-    print("\n📋 Next steps:")
-    print("  1. Open http://localhost:8000")
-    print("  2. Enter your project folder path in the sidebar")
-    print("  3. Click '📥 Ingest' to index your codebase")
-    print("  4. Start asking questions about your code!\n")
-    print("📚 API Documentation: http://localhost:8000/docs")
-    print("🔌 LangServe Playground: http://localhost:8000/rag/playground")
-
+    """Wire both interfaces once. A broken store must fail startup visibly."""
+    if not getattr(app.state, "initialized", False):
+        setup_logging()
+        load_dotenv()
+        settings = Settings()
+        llm = ChatOpenAI(
+            model=settings.llm_model,
+            temperature=0,
+            api_key=settings.openai_api_key.get_secret_value(),
+            base_url=settings.openai_api_base,
+            callbacks=[LLMRequestLogger()],
+            timeout=settings.model_timeout_seconds,
+            max_retries=1,
+        )
+        retriever = build_runtime_retriever(get_vectorstore(settings), settings)
+        app.include_router(create_routes(retriever, llm, settings))
+        add_routes(app, build_rag_chain(retriever, llm), path="/rag")
+        app.state.initialized = True
     yield
-
-    # Shutdown
-    print("⏹️  Shutting down...")
 
 
 # Create FastAPI app
@@ -114,7 +53,7 @@ app = FastAPI(
 # Add CORS middleware for local development
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow all origins for local development
+    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -123,7 +62,9 @@ app.add_middleware(
 # Mount static files
 static_dir = Path(__file__).parent.parent / "static"
 if static_dir.exists():
-    app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
+    app.mount(
+        "/static", StaticFiles(directory=str(static_dir), html=True), name="static"
+    )
 
 
 @app.get("/")
@@ -135,6 +76,7 @@ async def root():
 
     # Fallback if index.html doesn't exist
     from fastapi.responses import HTMLResponse
+
     return HTMLResponse("""
     <html>
         <head>
@@ -168,8 +110,8 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(
-        app,
-        host="0.0.0.0",
+        "api.main:app",
+        host="127.0.0.1",
         port=8000,
         reload=True,
         log_level="info",

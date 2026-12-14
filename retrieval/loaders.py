@@ -1,132 +1,130 @@
+"""Read repository files without descending into dependencies or following links."""
+
+import ast
+import json
+import os
+import tokenize
+from collections.abc import Iterator
 from pathlib import Path
-from langchain_community.document_loaders import (
-    DirectoryLoader,
-    TextLoader,
-    UnstructuredMarkdownLoader,
-    PythonLoader,
-)
-from langchain_community.document_loaders.generic import GenericLoader
-from langchain_community.document_loaders.parsers import LanguageParser
+
 from langchain_core.documents import Document
+
+_EXCLUDED_DIRS = {
+    "venv",
+    "env",
+    "__pycache__",
+    "node_modules",
+    "dist",
+    "build",
+    "chroma_db",
+}
+_PYTHON_SEGMENT_THRESHOLD = 500
+
+
+def _sources(root: Path) -> Iterator[Path]:
+    # Filter directories before descent. Do not silently turn an I/O failure into
+    # a successful partial scan: ingestion would remove the missing files.
+    with os.scandir(root) as entries:
+        children = sorted(entries, key=lambda item: item.name)
+    for entry in children:
+        name = entry.name
+        if name.startswith("."):
+            continue
+        if entry.is_dir(follow_symlinks=False):
+            if name not in _EXCLUDED_DIRS and not name.endswith(".egg-info"):
+                yield from _sources(Path(entry.path))
+        elif name.endswith((".py", ".md")) and entry.is_file(follow_symlinks=False):
+            yield Path(entry.path)
+
+
+def _python_documents(code: str, metadata: dict) -> Iterator[Document]:
+    """Parse once and keep original lines, including decorators and module code."""
+    try:
+        tree = ast.parse(code, filename=metadata["source"])
+    except SyntaxError:
+        # Even incomplete Python in an editor is useful for text retrieval.
+        yield Document(page_content=code, metadata={**metadata, "parse_error": True})
+        return
+
+    definitions = [
+        node
+        for node in tree.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+    ]
+    # An empty mapping distinguishes parsed code without definitions from
+    # old unstructured documents that have not been checked by the parser.
+    metadata = {**metadata, "symbols": "{}"}
+    lines = code.split("\n")
+    if len(lines) - int(code.endswith("\n")) <= _PYTHON_SEGMENT_THRESHOLD:
+        if definitions:
+            metadata["symbols"] = json.dumps(
+                {node.name: node.lineno for node in definitions}
+            )
+        yield Document(page_content=code, metadata=metadata)
+        return
+
+    # Keep gaps separate instead of synthesizing a summary with invalid line numbers.
+    cursor = 0
+    for node in definitions:
+        first = node.decorator_list[0] if node.decorator_list else node
+        start = first.lineno - 1
+        end = node.end_lineno
+        gap = "\n".join(lines[cursor:start])
+        if gap.strip():
+            yield Document(
+                page_content=gap, metadata={**metadata, "start_line": cursor + 1}
+            )
+        yield Document(
+            page_content="\n".join(lines[start:end]),
+            metadata={
+                **metadata,
+                "start_line": start + 1,
+                "content_type": "functions_classes",
+                "symbols": json.dumps({node.name: node.lineno}),
+            },
+        )
+        cursor = end
+    tail = "\n".join(lines[cursor:])
+    if tail.strip():
+        yield Document(
+            page_content=tail, metadata={**metadata, "start_line": cursor + 1}
+        )
 
 
 def load_docs_simple(dir_path: str) -> list[Document]:
-    docs = []
-    loaders = [
-        DirectoryLoader(
-            dir_path,
-            glob="**/*.py",
-            loader_cls=PythonLoader,
-            loader_kwargs={"encoding": "utf-8"},
-            show_progress=True,
-        ),
-        DirectoryLoader(
-            dir_path,
-            glob="*/*.md",
-            loader_cls=TextLoader,
-            loader_kwargs={"encoding": "utf-8"},
-            show_progress=True,
-        ),
-    ]
+    """Read Python and Markdown as text using the same inclusion rules."""
+    documents = []
+    for path in _sources(Path(dir_path).resolve(strict=True)):
+        python = path.suffix == ".py"
+        metadata = {
+            "source": str(path),
+            "file_path": str(path),
+            "language": "python" if python else "markdown",
+            "start_line": 1,
+        }
+        try:
+            if python:
+                with tokenize.open(path) as stream:
+                    text = stream.read()
+            else:
+                text = path.read_text(encoding="utf-8-sig")
+        except (UnicodeError, SyntaxError) as error:
+            raise ValueError(f"Cannot decode {path}") from error
+        documents.append(Document(page_content=text, metadata=metadata))
+    return documents
 
-    for loader in loaders:
-        docs.extend(loader.load())
-    return docs
+
+def parse_documents(docs: list[Document]) -> list[Document]:
+    """Parse loaded sources so an incremental scan can omit unchanged files."""
+    result = []
+    for doc in docs:
+        if doc.metadata.get("language") == "python":
+            result.extend(_python_documents(doc.page_content, doc.metadata))
+        else:
+            result.append(doc)
+    return result
 
 
 def load_codebase_with_parser(repo_path: str) -> list[Document]:
-    """Load Python and Markdown files, excluding virtual environments and caches.
-
-    Args:
-        repo_path: Path to repository root
-
-    Returns:
-        List of Documents with parsed Python and Markdown code
-    """
-    from pathlib import Path
-    import fnmatch
-
-    # Directories to exclude
-    EXCLUDE_DIRS = {
-        ".venv", "venv", "env", ".env",
-        "__pycache__", ".pytest_cache", ".mypy_cache",
-        "node_modules", ".git", ".idea", ".vscode",
-        "dist", "build", "*.egg-info",
-        ".next", ".svelte-kit",
-    }
-
-    def should_exclude(path_str: str) -> bool:
-        """Check if path should be excluded."""
-        path = Path(path_str)
-        # Check each part of the path
-        for part in path.parts:
-            if part in EXCLUDE_DIRS or any(fnmatch.fnmatch(part, pattern) for pattern in EXCLUDE_DIRS):
-                return True
-        return False
-
-    print("  🔍 Loading Python files...")
-    # Load Python files with error handling
-    loader = GenericLoader.from_filesystem(
-        repo_path,
-        glob="**/*.py",
-        suffixes=[".py"],
-        parser=LanguageParser(language="python", parser_threshold=500),
-        show_progress=False,  # Disable progress to avoid clutter with errors
-    )
-
-    filtered_docs = []
-    skipped_count = 0
-
-    try:
-        for doc in loader.lazy_load():
-            path = doc.metadata.get("source", "")
-            if not should_exclude(path):
-                doc.metadata["file_path"] = path
-                doc.metadata["language"] = "python"
-                filtered_docs.append(doc)
-    except UnicodeDecodeError as e:
-        print(f"  ⚠️  Skipping file with encoding error: {e}")
-        skipped_count += 1
-    except Exception as e:
-        print(f"  ⚠️  Error loading Python files: {e}")
-
-    print(f"  ✅ Loaded {len(filtered_docs)} Python files")
-
-    print("  🔍 Loading Markdown files...")
-    # Also load Markdown files with error handling
-    try:
-        md_loader = DirectoryLoader(
-            repo_path,
-            glob="**/*.md",
-            loader_cls=TextLoader,
-            loader_kwargs={"encoding": "utf-8", "autodetect_encoding": True},
-            show_progress=False,
-        )
-        md_docs = md_loader.load()
-    except Exception as e:
-        print(f"  ⚠️  Error loading Markdown files: {e}")
-        md_docs = []
-
-    # Filter Markdown docs
-    filtered_md_docs = []
-    for doc in md_docs:
-        path = doc.metadata.get("source", "")
-        if not should_exclude(path):
-            doc.metadata["file_path"] = path
-            doc.metadata["language"] = "markdown"
-            filtered_md_docs.append(doc)
-
-    print(f"  ✅ Loaded {len(filtered_md_docs)} Markdown files")
-
-    return filtered_docs + filtered_md_docs
-
-
-if __name__ == "__main__":
-    # docs = load_docs_simple(".")
-    # print(docs)
-    # doc_sources = [doc.metadata["source"] for doc in docs]
-    # print("Loaded document sources:", doc_sources)
-
-    docs = load_codebase_with_parser(".")
-    doc_sources = [doc.metadata["source"] for doc in docs]
-    print("Loaded document sources:", doc_sources)
+    """Extract top-level definitions and split Python files over 500 lines."""
+    return parse_documents(load_docs_simple(repo_path))

@@ -1,0 +1,589 @@
+{
+  "arm": "current",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "adaptive k=5 cache=0",
+  "started_at": "2026-12-13T21:38:51.538156+00:00",
+  "planned": 16,
+  "rows": [
+    {
+      "id": "r01",
+      "question": "我想调整 IngestResponse 类的字段，应该去哪个文件找它的定义？",
+      "category": "symbol",
+      "answer": "IngestResponse 类定义在 `api/schemas.py` 文件中，通过 `api/__init__.py` 导出并在 `api/routes.py` 中使用。",
+      "sources": [
+        "api/schemas.py",
+        "api/__init__.py",
+        "api/routes.py",
+        "chains/structured_chain.py",
+        "config/logging_config.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.7
+        }
+      },
+      "latency_ms": 1801.8676660140045,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 758,
+          "generation_tokens": 36,
+          "finish_reason": "stop",
+          "model_ms": 1796.9777089892887,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "question": "Which source file defines the code_node function?",
+      "category": "symbol",
+      "answer": "The `code_node` function is defined in `graph/nodes.py` and imported in `graph/builder_parallel.py` and `graph/builder.py`.",
+      "sources": [
+        "graph/nodes.py",
+        "tools/code_tools.py",
+        "graph/builder_parallel.py",
+        "graph/builder.py",
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.701
+        }
+      },
+      "latency_ms": 1828.5054590087384,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 853,
+          "generation_tokens": 33,
+          "finish_reason": "stop",
+          "model_ms": 1825.5203749868087,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "question": "_split_single_document 这个辅助函数在哪个模块里定义？",
+      "category": "symbol",
+      "answer": "函数 `_split_single_document` 定义在 `retrieval/splitters.py` 模块中，无其他模块包含该定义。",
+      "sources": [
+        "retrieval/splitters.py",
+        "retrieval/ingestion.py",
+        "chains/structured_chain.py",
+        "retrieval/pipeline_parallel.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.575
+        }
+      },
+      "latency_ms": 1846.8912080279551,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 970,
+          "generation_tokens": 30,
+          "finish_reason": "stop",
+          "model_ms": 1844.192624965217,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "question": "Where can I find the definition of build_retrieval_pipeline_parallel?",
+      "category": "symbol",
+      "answer": "`build_retrieval_pipeline_parallel` 的定义位于 `retrieval/pipeline_parallel.py` 第 178 行。",
+      "sources": [
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.569
+        }
+      },
+      "latency_ms": 1.711708027869463,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "r05",
+      "question": "build_parallel_chain 的定义在哪个源文件？",
+      "category": "symbol",
+      "answer": "build_parallel_chain 定义在 chains/simple_rag_style.py，无其他源文件证据。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "retrieval/pipeline_parallel.py",
+        "api/main.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.547
+        }
+      },
+      "latency_ms": 1535.9547089901753,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 962,
+          "generation_tokens": 20,
+          "finish_reason": "stop",
+          "model_ms": 1533.4542500204407,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "question": "Which module implements get_vectorstore?",
+      "category": "symbol",
+      "answer": "`get_vectorstore` 的定义位于 `retrieval/vectorstore.py` 第 104 行。",
+      "sources": [
+        "retrieval/vectorstore.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.472
+        }
+      },
+      "latency_ms": 1.5964159974828362,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "r07",
+      "question": "假设分析节点拿到 7 段检索结果并正常完成一轮新分析，实际有几段会进入分析提示词？返回的已分析片段数又会是多少？",
+      "category": "natural",
+      "answer": "证据未提供分析节点处理 7 段结果的具体逻辑，无法确定进入提示词的片段数及返回的已分析片段数。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "graph/nodes.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "config/settings.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 13.848
+        }
+      },
+      "latency_ms": 1965.7725000288337,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1045,
+          "generation_tokens": 30,
+          "finish_reason": "stop",
+          "model_ms": 1949.6506670257077,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "question": "In the non-parallel hybrid search pipeline, if I request 6 vector results, how many candidates are requested before MMR selection? What rule determines that number?",
+      "category": "natural",
+      "answer": "In the non-parallel pipeline, requesting 6 results triggers a fetch of 24 candidates (k=6, fetch_k=k*4) per `retrieval/pipeline.py`, determined by the `search_kwargs` rule.",
+      "sources": [
+        "retrieval/pipeline.py",
+        "retrieval/pipeline_parallel.py",
+        "tools/code_tools.py",
+        "retrieval/vectorstore.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.642
+        }
+      },
+      "latency_ms": 2593.6915000202134,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 957,
+          "generation_tokens": 54,
+          "finish_reason": "stop",
+          "model_ms": 2590.833082969766,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "question": "自定义的并行多查询检索类现在会额外生成几种问法？它靠整段文本还是哪一部分内容判断两段结果重复？",
+      "category": "natural",
+      "answer": "证据未提及自定义并行类生成额外问法或基于整段文本判断重复，仅显示三路并行处理不同字段。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "graph/nodes.py",
+        "chains/rag.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 9.465
+        }
+      },
+      "latency_ms": 1856.0536660370417,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1086,
+          "generation_tokens": 27,
+          "finish_reason": "stop",
+          "model_ms": 1844.2105000140145,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "question": "Can the Python symbol lookup tool find a plain variable assignment like limit = 5? If one source file has a syntax error, does that stop the search across other files?",
+      "category": "natural",
+      "answer": "No evidence confirms finding plain variable assignments or stopping search on syntax errors; tools/code_tools.py lacks specific logic for these conditions.",
+      "sources": [
+        "tools/code_tools.py",
+        "retrieval/loaders.py",
+        "config/prompts.py",
+        "graph/nodes.py",
+        "tools/git_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "bug_analysis",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.615
+        }
+      },
+      "latency_ms": 1697.8379999636672,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 928,
+          "generation_tokens": 26,
+          "finish_reason": "stop",
+          "model_ms": 1695.0022079981863,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "question": "从仓库根目录的启动脚本运行服务时，传给服务器的监听地址和端口是什么？有没有要求自动重载？",
+      "category": "natural",
+      "answer": "仓库根目录无启动脚本，证据未提供监听地址、端口及自动重载要求。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/rag.py",
+        "api/__init__.py",
+        "api/main.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.62
+        }
+      },
+      "latency_ms": 1575.2298329607584,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 989,
+          "generation_tokens": 20,
+          "finish_reason": "stop",
+          "model_ms": 1565.2011249912903,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "question": "At API startup, does the question-answering chain actually receive the full non-parallel hybrid retrieval pipeline? What retriever is passed in, and which two search methods would the hybrid pipeline combine?",
+      "category": "multi",
+      "answer": "No, the chain receives a generic `BaseRetriever` instead of the full hybrid pipeline. The `build_rag_chain` function accepts a `retriever` argument, while the hybrid logic resides in `retrieval/pipeline_parallel.py` using `ParallelEnsembleRetriever`. The hybrid pipeline combines vector search (via MMR) and BM25 search methods.",
+      "sources": [
+        "chains/rag.py",
+        "api/main.py",
+        "retrieval/pipeline.py",
+        "retrieval/pipeline_parallel.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.589
+        }
+      },
+      "latency_ms": 3814.3319999799132,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1281,
+          "generation_tokens": 80,
+          "finish_reason": "stop",
+          "model_ms": 3811.781125026755,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "question": "命令行导入仓库时加上 --no-parser，入口传给入库函数的解析开关会变成什么值？入库函数随后会选哪个加载器？",
+      "category": "multi",
+      "answer": "命令行传入 `--no-parser` 时，入口解析开关变为 `False`，入库函数将跳过 `StrOutputParser()` 并选 `SimpleLoader`。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "scripts/ingest.py",
+        "graph/nodes.py",
+        "chains/rag.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.657
+        }
+      },
+      "latency_ms": 2087.5024999841116,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1009,
+          "generation_tokens": 36,
+          "finish_reason": "stop",
+          "model_ms": 2077.525083965156,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "question": "If I leave the API base URL unset, what value does the settings model supply by default, and which base URL does the embeddings client actually receive?",
+      "category": "multi",
+      "answer": "If unset, the settings model defaults to None, causing the embeddings client to receive the hardcoded value \"https://api.openai.com/v1\" from retrieval/embeddings.py.",
+      "sources": [
+        "retrieval/embeddings.py",
+        "api/main.py",
+        "retrieval/vectorstore.py",
+        "graph/builder.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.504
+        }
+      },
+      "latency_ms": 1909.029542002827,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 803,
+          "generation_tokens": 36,
+          "finish_reason": "stop",
+          "model_ms": 1906.4312080154195,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "question": "refresh_repository_cache 函数在哪个模块定义的？",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.583
+        }
+      },
+      "latency_ms": 1.6754170064814389,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "r16",
+      "question": "Which file defines the CallGraphIndexer class?",
+      "category": "negative",
+      "answer": "No evidence defines the CallGraphIndexer class; `config/logging_config.py` defines LLMRequestLogger, `tools/code_tools.py` defines symbol_lookup, `graph/nodes.py` defines search_node and synthesizer_node, and `config/settings.py` defines Settings.",
+      "sources": [
+        "config/logging_config.py",
+        "tools/code_tools.py",
+        "graph/nodes.py",
+        "api/routes.py",
+        "config/settings.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.458
+        }
+      },
+      "latency_ms": 2644.4477919721976,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 873,
+          "generation_tokens": 56,
+          "finish_reason": "stop",
+          "model_ms": 2642.1015830128454,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}

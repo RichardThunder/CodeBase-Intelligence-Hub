@@ -1,44 +1,30 @@
-"""LangGraph state definition for multi-agent orchestration."""
+"""One invocation owns its evidence. The API owns conversation history."""
 
-from typing import Annotated, Optional, Any
+from typing import NotRequired
+
 from typing_extensions import TypedDict
-import operator
 
 
-class AgentState(TypedDict):
-    """State passed through the LangGraph workflow.
-
-    Tracks:
-    - User input and session context
-    - Intent classification and routing
-    - Results from each agent type (accumulated)
-    - Approval/error states
-    """
-
-    # Core input
+class QuestionState(TypedDict):
     user_query: str
-    session_id: str
+    session_id: NotRequired[str]
+    history: NotRequired[list[dict]]
 
-    # Conversation history
-    history: list[dict]  # [{"role": "user"/"assistant", "content": str}, ...]
 
-    # Intent routing
-    intent: str  # "code_lookup", "explanation", "bug_analysis", "general_qa"
-    intent_confidence: float
-    next_agent: str  # "retrieval", "analysis", "code", "search", "synthesizer"
-
-    # Agent outputs (accumulated)
-    retrieved_chunks: Annotated[list[dict], operator.add]
-    analysis_results: Annotated[list[dict], operator.add]
-    code_outputs: Annotated[list[dict], operator.add]
-    search_results: Annotated[list[dict], operator.add]
-
-    # Control flow
+class AgentState(QuestionState, total=False):
+    intent: str
+    intent_confidence: float | None
+    next_agent: str
+    retrieved_chunks: list[dict]
+    analysis_results: list[dict]
+    code_outputs: list[dict]
+    search_results: list[dict]
     final_answer: str
+    answer_mode: str
+    tool_trace: dict
+    lookup_symbol: str | None
     requires_human_approval: bool
-    human_approval_given: bool  # Set by external approval mechanism
-    error_message: Optional[str]
+    human_approval_given: bool
+    error_message: str | None
     iteration_count: int
-
-    # Metadata
-    timestamps: Annotated[list[dict], operator.add]  # {"node": str, "timestamp": float}
+    timestamps: list[dict]

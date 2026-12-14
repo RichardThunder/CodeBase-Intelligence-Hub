@@ -1,0 +1,14 @@
+<section class="rrf" aria-label="交互式倒数排名融合实验">
+  <div class="lab-head"><strong>动手试一试 · 两路排名融合</strong><button type="button">重置</button></div>
+  <p>同一个文件被两路同时召回，会赢过只在一路排第一的文件吗？拖动滑杆查看排名。</p>
+  <code>score = w₁ / (k + r₁) + w₂ / (k + r₂)</code>
+  <div class="sliders">
+    <label>平滑常数 <output></output><input type="range" min="1" max="100" value="60"></label>
+    <label>词法 / 向量权重 <output></output><input type="range" min="0" max="2" value="1" step="0.05"></label>
+  </div>
+    <table>
+      <thead><tr><th>示例文件</th><th>词法排名</th><th>向量排名</th><th>融合分数</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  <p class="lab-note">排名从 1 开始。横线表示这一路未召回，贡献记为零。表格按融合分数从高到低排列。</p>
+</section>

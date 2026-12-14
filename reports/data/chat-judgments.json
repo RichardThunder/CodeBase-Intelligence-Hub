@@ -1,0 +1,1403 @@
+{
+  "review_method": "单个 AI 审阅者逐题比对 dd4984b 的 Python 源码与题目。知道版本，未双盲，无第二位人工复核。仅衡量这套固定自测题的核心任务完成情况，不代表线上准确率。",
+  "criteria": [
+    "symbol 只判定义所在文件能否明确正确定位。若给出定义行号，还需和源码一致。与定位无关的延伸说明或示范代码不计入定位分，明显问题记录在备注中。",
+    "natural 要答出所问机制或位置，multi 要覆盖两端及其联系。缺失必要事实、答错、把无依据的推测当事实都算 wrong。若完整说明正确机制，未逐一列出所有路径不自动判错。",
+    "未给出实质答案且明确缺少证据算 abstain。反例仅 abstain 算正确。以假设举例建议的搜索路径不视为宣称已找到定义。非成功请求或异常算 error。长度截断单独统计，只有已输出内容满足问题的核心要求才算正确。",
+    "accuracy 分母包含所有请求，分子是正确正例和正确拒答之和。wrong_answer_rate 不含误拒答或调用失败。"
+  ],
+  "labels": {
+    "baseline": {
+      "s01": {
+        "label": "correct",
+        "note": "定位到 retrieval/embeddings.py，引用了目标定义。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "正确指向 graph/state.py，解释末尾截断，但定位完整。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "正确指向 chains/rag.py。补充描述混淆两个函数名，不影响目标位置。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "区分 memory/simple.py 的类定义和包的再导出。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "正确指向 tools/git_tools.py 的函数定义。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "正确指向 retrieval/loaders.py 的函数实现。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "区分 api/schemas.py 的请求类型定义和路由中的引用。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "定位到 retrieval/splitters.py；另给的猜测代码中参数不符源码，不计入定位正确性。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "正确定位 tools/code_tools.py。附加的工具包装示例将两个工具混淆。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "正确指出 retrieval/pipeline_parallel.py 中的类定义。"
+      },
+      "s11": {
+        "label": "wrong",
+        "note": "把 graph/builder.py 中的包装函数当成定义。实际定义在 graph/nodes.py，结尾猜测多个文件不能消除矛盾。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "定位到 chains/structured_chain.py，附加解释虽被截断，定位完整。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger 及生命周期的三个回调。"
+      },
+      "n02": {
+        "label": "wrong",
+        "note": "无来源，泛述 deque 但没有讲 SessionMemory._lock，还误称可修改 maxlen。"
+      },
+      "n03": {
+        "label": "wrong",
+        "note": "给对文件和路径，但称首页由 FastAPI 默认欢迎页自动提供，实际是显式 root 处理器返回 index.html 或备用页面。"
+      },
+      "n04": {
+        "label": "abstain",
+        "note": "仅表示所给片段里看不到工具，未给出仓库工具名。实际为 symbol_lookup。"
+      },
+      "n05": {
+        "label": "wrong",
+        "note": "提到 Settings，却把模型默认值混同为 OpenAIEmbeddings 客户端，未找到 embedding_model 字段。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "定位 retrieval/vectorstore.py，判断 chroma_host 的分支正确。伪代码把 chroma_persist_dir 写成 chroma_persist_directory。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "没有仓库证据，只解释了不加权的通用 RRF，未说明本项目 EnsembleRetriever 的 0.6/0.4 权重。"
+      },
+      "n08": {
+        "label": "wrong",
+        "note": "给出通用文档的 800/150，Python 分割器实际为 get_python_splitter 的 1000/200。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "指出 git_show_commit 及正确的 git show --stat 命令。"
+      },
+      "n10": {
+        "label": "wrong",
+        "note": "猜测 main.py 等多个错误位置，实际代码在 api/routes.py 的 ingest 处理器。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "明确了 ChatRequest 声明与 api/routes.py 检查位置。仅过滤返回的来源，不会选择另一条链。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "无来源，臆测 500 token 触发阈值，漏掉 use_python_for_py 与 language 条件。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "配置项、默认值和 get_embeddings 中的 model 参数传递均正确。"
+      },
+      "m04": {
+        "label": "wrong",
+        "note": "只找到 memory/simple.py，漏掉更新历史的 POST /api/chat 路由。"
+      },
+      "m05": {
+        "label": "wrong",
+        "note": "找到日志类，却否认 api/main.py 中有 callbacks=[llm_logger] 的挂载。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "无来源，泛述构图，未说明 retrieval_wrapper 注册和 file_path/content/metadata 映射。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "两处文件及 /rag 挂载关系正确。示例签名多写了 vectorstore 形参。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "指出 retrieval/ingestion.py 的加载调用和 retrieval/loaders.py 的 EXCLUDE_DIRS。未说明旧版是在加载后过滤。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "明确资料中未见定义，未断言具体实现文件。附带的假设文件名没有来源。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "说明当前上下文缺少定义。建议排查的文件名仅为假设。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未断言定义位置。提出的是后续搜索建议，不是已核验的文件。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "明确无法确定来源位置，列出的是进一步查找的建议。"
+      }
+    },
+    "current": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger 的开始、完成和异常回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "说明 maxlen 限长以及 with self._lock 的互斥保护。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "准确指出 /static 挂载与 api/main.py 中首页 GET / 的 index.html 响应。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "明确给出 symbol_lookup 和工具文件。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "集合名和模型名默认值正确，集合默认值在请求模型和 Settings 中都能找到。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "定位到 retrieval/vectorstore.py，并区分 chroma_host 的两个分支。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "把两个实现一起归为带权重的融合，未区分 ParallelEnsembleRetriever 只按向量优先、来源去重来拼接结果。该类接收权重但没有把它们用于排序。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "准确识别 get_python_splitter 的默认大小与重叠长度。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "准确识别 git_show_commit 及其所在文件。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "指出 api/routes.py 中 ingest 处理器注册入库后台任务的调用。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "正确定位 api/schemas.py 的声明和 api/routes.py 的来源开关，已去掉未核验的行号。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "只有 use_python_for_py 条件，漏掉还需文档的 language 为 python。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "配置声明与 OpenAIEmbeddings 传参所在的两个文件均正确，去掉了错误行号。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "指出 /chat 路由、memory 包的再导出和 memory/simple.py 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类的定义文件与传入 callbacks 的启动模块均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "节点注册正确，但 retriever.invoke 只负责检索，没有说明文档如何整理为 file_path、content、metadata 组成的列表。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确指出链的构造文件及 /rag 暴露位置。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "定位到 use_parser 分支和 retrieval/loaders.py 的 EXCLUDE_DIRS 过滤规则。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "intermediate": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "指出 LLMRequestLogger，并区分直接展示的开始回调与仍需核查的结束、失败回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "准确解释每会话 deque 的 maxlen 淘汰和 with self._lock 读写保护。"
+      },
+      "n03": {
+        "label": "wrong",
+        "note": "路由机制正确，位置却标注在 api/main.py 第 26–35 行。实际 root 在第 130 行。"
+      },
+      "n04": {
+        "label": "wrong",
+        "note": "命中文件和遍历逻辑，但把模块当作工具名，未给出 symbol_lookup。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "定位 config/settings.py，并列出两个属性及默认值。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "本地与远端的选择条件、文件和配置项均正确。"
+      },
+      "n07": {
+        "label": "correct",
+        "note": "说明构造 EnsembleRetriever 时分别传入向量与 BM25 权重，未声称仓库有库内公式。没有给出默认数值。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "定位 get_python_splitter，列出 1000/200 和 Language.PYTHON。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "识别 git_show_commit 和参数列表。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "识别 api/routes.py 的 ingest 处理器和后台调度 ingest_repo 的路径传参。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "正确关联 ChatRequest 的开关和路由中条件生成的来源列表。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "直接调用与间接发起说法矛盾，未答分割器选择机制。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "正确说明 Settings 到 OpenAIEmbeddings 的参数。"
+      },
+      "m04": {
+        "label": "wrong",
+        "note": "找到更新代码和实现，但没有标明是哪个路由。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "指出日志类的文件与 api/main.py 启动挂载的 callbacks。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "介绍了包装函数，未答检索片段如何整理。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确指出 chains/rag.py 构造和 api/main.py 的 add_routes 调用。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "给出 ingest_repo 的 use_parser 分支，第二部分定位到 load_codebase_with_parser，截断在文件名前。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "short": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "识别 LLMRequestLogger，指出开始回调及其他回调的证据限制。"
+      },
+      "n02": {
+        "label": "wrong",
+        "note": "说明了 maxlen，但 self._lock = Lock() 只是创建锁，没说实际用 with self._lock 保护读写。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "准确说明 api/main.py 中 /static 挂载和 / 首页。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "明确答出 tools/code_tools.py 中的 symbol_lookup。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "文件及两个配置的默认值均正确。"
+      },
+      "n06": {
+        "label": "wrong",
+        "note": "将本地分支定位到 config/settings.py。两个分支实际都在 retrieval/vectorstore.py。"
+      },
+      "n07": {
+        "label": "abstain",
+        "note": "表示无法从片段确认融合细节，给出函数名但未尝试解释合并机制。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "定位到 retrieval/splitters.py 的 get_python_splitter。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "准确说出 git_show_commit 和文件路径。"
+      },
+      "n10": {
+        "label": "wrong",
+        "note": "处理器正确，但称通过 background_tasks 参数接收路径。实际来自 request.repo_path 并传给 add_task。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "定位 ChatRequest 的开关和 api/routes.py 的来源构建。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "漏掉按文档 language 判断 Python 的条件。单看 use_python_for_py 不能确定分割器。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "指出配置声明与 get_embeddings 的传参位置。"
+      },
+      "m04": {
+        "label": "wrong",
+        "note": "指出两个文件，但没回答具体由 POST /api/chat 更新。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类与 ChatOpenAI 启动装配的两个模块均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "注册闭包正确。缓存判断不能回答节点怎样整理 file_path、content 和 metadata。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确说明 chains/rag.py 与 api/main.py 的作用。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "正确说明 retrieval/ingestion.py 的 use_parser 和 retrieval/loaders.py 的 should_exclude。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "window": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger、三个回调及日志去向。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "解释 deque(maxlen=self.max_history) 和 with self._lock 如何限制长度并保护读写。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "明确 /static 挂载及首页 root 对 index.html 的读取和备用响应。"
+      },
+      "n04": {
+        "label": "wrong",
+        "note": "把意图名 code_lookup 误当工具。实际执行 ast.walk 的函数是 tools/code_tools.py 中的 symbol_lookup。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "指出 config/settings.py 的字段名、默认值和向量模型传参。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "两条路径都定位到 load_vectorstore，chroma_host 的判断方向正确。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "错误地把 ParallelEnsembleRetriever 也说成按权重做 RRF。原版并行类先列向量结果，再按来源追加 BM25 命中，没有使用两项权重。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "正确定位 get_python_splitter 的 Python 默认值 1000 与 200。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "指出 git_show_commit 构造 git show --stat 参数并交给工具函数。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "正确定位 ingest 处理器及 background_tasks.add_task(ingest_repo, ...) 调用。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "明确 ChatRequest 中的声明和 /chat 处理器中有条件生成来源的逻辑。"
+      },
+      "m02": {
+        "label": "correct",
+        "note": "交代 ingest_repo 的切块调用、use_python_for_py 和语言两项条件。判断实际委托给 _split_single_document。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "配置类、默认值以及传给 get_embeddings 内 model 参数的过程均正确。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "识别 /chat 路由与 memory/simple.py 中调用 _memory.add_turn 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "明确日志类定义文件、lifespan 的文件及 callbacks 参数。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "注册机制正确，但虚构返回字段 context。节点把 file_path、content、metadata 组成列表写回 retrieved_chunks。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "指出 chains/rag.py 构造，以及 api/main.py 的 lifespan 中 add_routes 挂载 /rag。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "正确识别 use_parser 加载分支和 loaders.py 中 EXCLUDE_DIRS 的目录过滤逻辑。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "balanced": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "识别 LLMRequestLogger，明确区分展示的开始回调和未展示的完成及失败回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "交代 maxlen 限长和 with self._lock 加锁。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "正确指出 api/main.py 的 /static 挂载和 / 路由对 index.html 的服务。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "正确指出 tools/code_tools.py 的 symbol_lookup。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "两个配置的文件和默认值均正确。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "指出 retrieval/vectorstore.py 中 chroma_host 控制的本地和远端分支。"
+      },
+      "n07": {
+        "label": "abstain",
+        "note": "明确表示缺少融合逻辑证据，只提到两个对象初始化时传入权重，没有解释两路排名如何合并。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "给出正确位置和 Python 专用参数 1000/200。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "识别 git_show_commit 及工具所在文件。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "定位 ingest 路由及 background_tasks.add_task(ingest_repo, ...) 调用。"
+      },
+      "m01": {
+        "label": "wrong",
+        "note": "声明位置正确，但检查 request.include_sources 在 api/routes.py 第 85 行，非第 14 行。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "仅提到 use_python_for_py，漏掉文档 language 必须为 python 的条件。"
+      },
+      "m03": {
+        "label": "wrong",
+        "note": "两个文件正确，行号都错。声明在 config/settings.py 第 13 行，传参在 retrieval/embeddings.py 第 17 行。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "识别 /chat 路由及 memory/simple.py 中调用 _memory.add_turn 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类定义、api/main.py 的 callbacks 挂载均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "注册和返回字段正确，第二问只提到取回并返回，漏了把文档整理成 file_path、content、metadata 三个字段的过程。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "两个文件及 /rag 的挂载位置均正确。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "描述了 use_parser 加载分支和 should_exclude 过滤实现。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "unfiltered": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger 的开始、完成和异常回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "说明 maxlen 限长以及 with self._lock 的互斥保护。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "准确指出 /static 挂载与 api/main.py 中首页 GET / 的 index.html 响应。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "明确给出 symbol_lookup 和工具文件。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "集合名和模型名默认值正确，集合默认值在请求模型和 Settings 中都能找到。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "定位到 retrieval/vectorstore.py，并区分 chroma_host 的两个分支。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "把两个实现一起归为带权重的融合，未区分 ParallelEnsembleRetriever 只按向量优先、来源去重来拼接结果。该类接收权重但没有把它们用于排序。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "准确识别 get_python_splitter 的默认大小与重叠长度。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "准确识别 git_show_commit 及其所在文件。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "指出 api/routes.py 中 ingest 处理器注册入库后台任务的调用。"
+      },
+      "m01": {
+        "label": "wrong",
+        "note": "声明在 api/schemas.py 第 11 行正确，但检查点在 api/routes.py 第 85 行，回答给出了第 15 行。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "只有 use_python_for_py 条件，漏掉还需文档的 language 为 python。"
+      },
+      "m03": {
+        "label": "wrong",
+        "note": "文件正确，行号都错。config/settings.py 的声明在第 13 行，retrieval/embeddings.py 的传参在第 17 行。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "指出 /chat 路由、memory 包的再导出和 memory/simple.py 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类的定义文件与传入 callbacks 的启动模块均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "节点注册正确，但 retriever.invoke 只负责检索，没有说明文档如何整理为 file_path、content、metadata 组成的列表。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确指出链的构造文件及 /rag 暴露位置。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "定位到 use_parser 分支和 retrieval/loaders.py 的 EXCLUDE_DIRS 过滤规则。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "pre_routing": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger 的开始、完成和异常回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "说明 maxlen 限长以及 with self._lock 的互斥保护。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "准确指出 /static 挂载与 api/main.py 中首页 GET / 的 index.html 响应。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "明确给出 symbol_lookup 和工具文件。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "集合名和模型名默认值正确，集合默认值在请求模型和 Settings 中都能找到。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "定位到 retrieval/vectorstore.py，并区分 chroma_host 的两个分支。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "把两个实现一起归为带权重的融合，未区分 ParallelEnsembleRetriever 只按向量优先、来源去重来拼接结果。该类接收权重但没有把它们用于排序。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "准确识别 get_python_splitter 的默认大小与重叠长度。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "准确识别 git_show_commit 及其所在文件。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "指出 api/routes.py 中 ingest 处理器注册入库后台任务的调用。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "正确定位 api/schemas.py 的声明和 api/routes.py 的来源开关，已去掉未核验的行号。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "只有 use_python_for_py 条件，漏掉还需文档的 language 为 python。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "配置声明与 OpenAIEmbeddings 传参所在的两个文件均正确，去掉了错误行号。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "指出 /chat 路由、memory 包的再导出和 memory/simple.py 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类的定义文件与传入 callbacks 的启动模块均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "节点注册正确，但 retriever.invoke 只负责检索，没有说明文档如何整理为 file_path、content、metadata 组成的列表。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确指出链的构造文件及 /rag 暴露位置。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "定位到 use_parser 分支和 retrieval/loaders.py 的 EXCLUDE_DIRS 过滤规则。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "pre_budget": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger 的开始、完成和异常回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "说明 maxlen 限长以及 with self._lock 的互斥保护。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "准确指出 /static 挂载与 api/main.py 中首页 GET / 的 index.html 响应。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "明确给出 symbol_lookup 和工具文件。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "集合名和模型名默认值正确，集合默认值在请求模型和 Settings 中都能找到。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "定位到 retrieval/vectorstore.py，并区分 chroma_host 的两个分支。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "把两个实现一起归为带权重的融合，未区分 ParallelEnsembleRetriever 只按向量优先、来源去重来拼接结果。该类接收权重但没有把它们用于排序。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "准确识别 get_python_splitter 的默认大小与重叠长度。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "准确识别 git_show_commit 及其所在文件。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "指出 api/routes.py 中 ingest 处理器注册入库后台任务的调用。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "正确定位 api/schemas.py 的声明和 api/routes.py 的来源开关，已去掉未核验的行号。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "只有 use_python_for_py 条件，漏掉还需文档的 language 为 python。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "配置声明与 OpenAIEmbeddings 传参所在的两个文件均正确，去掉了错误行号。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "指出 /chat 路由、memory 包的再导出和 memory/simple.py 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类的定义文件与传入 callbacks 的启动模块均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "节点注册正确，但 retriever.invoke 只负责检索，没有说明文档如何整理为 file_path、content、metadata 组成的列表。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确指出链的构造文件及 /rag 暴露位置。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "定位到 use_parser 分支和 retrieval/loaders.py 的 EXCLUDE_DIRS 过滤规则。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    },
+    "pre_intent": {
+      "s01": {
+        "label": "correct",
+        "note": "文件正确，第 7 行与 dd4984b 源码的语法树一致。"
+      },
+      "s02": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s03": {
+        "label": "correct",
+        "note": "文件正确，第 75 行与 dd4984b 源码的语法树一致。"
+      },
+      "s04": {
+        "label": "correct",
+        "note": "文件正确，第 8 行与 dd4984b 源码的语法树一致。"
+      },
+      "s05": {
+        "label": "correct",
+        "note": "文件正确，第 36 行与 dd4984b 源码的语法树一致。"
+      },
+      "s06": {
+        "label": "correct",
+        "note": "文件正确，第 37 行与 dd4984b 源码的语法树一致。"
+      },
+      "s07": {
+        "label": "correct",
+        "note": "文件正确，第 28 行与 dd4984b 源码的语法树一致。"
+      },
+      "s08": {
+        "label": "correct",
+        "note": "文件正确，第 16 行与 dd4984b 源码的语法树一致。"
+      },
+      "s09": {
+        "label": "correct",
+        "note": "文件正确，第 40 行与 dd4984b 源码的语法树一致。"
+      },
+      "s10": {
+        "label": "correct",
+        "note": "文件正确，第 34 行与 dd4984b 源码的语法树一致。"
+      },
+      "s11": {
+        "label": "correct",
+        "note": "文件正确，第 57 行与 dd4984b 源码的语法树一致。"
+      },
+      "s12": {
+        "label": "correct",
+        "note": "文件正确，第 12 行与 dd4984b 源码的语法树一致。"
+      },
+      "n01": {
+        "label": "correct",
+        "note": "正确识别 LLMRequestLogger 的开始、完成和异常回调。"
+      },
+      "n02": {
+        "label": "correct",
+        "note": "说明 maxlen 限长以及 with self._lock 的互斥保护。"
+      },
+      "n03": {
+        "label": "correct",
+        "note": "准确指出 /static 挂载与 api/main.py 中首页 GET / 的 index.html 响应。"
+      },
+      "n04": {
+        "label": "correct",
+        "note": "明确给出 symbol_lookup 和工具文件。"
+      },
+      "n05": {
+        "label": "correct",
+        "note": "集合名和模型名默认值正确，集合默认值在请求模型和 Settings 中都能找到。"
+      },
+      "n06": {
+        "label": "correct",
+        "note": "定位到 retrieval/vectorstore.py，并区分 chroma_host 的两个分支。"
+      },
+      "n07": {
+        "label": "wrong",
+        "note": "把两个实现一起归为带权重的融合，未区分 ParallelEnsembleRetriever 只按向量优先、来源去重来拼接结果。该类接收权重但没有把它们用于排序。"
+      },
+      "n08": {
+        "label": "correct",
+        "note": "准确识别 get_python_splitter 的默认大小与重叠长度。"
+      },
+      "n09": {
+        "label": "correct",
+        "note": "准确识别 git_show_commit 及其所在文件。"
+      },
+      "n10": {
+        "label": "correct",
+        "note": "指出 api/routes.py 中 ingest 处理器注册入库后台任务的调用。"
+      },
+      "m01": {
+        "label": "correct",
+        "note": "正确定位 api/schemas.py 的声明和 api/routes.py 的来源开关，已去掉未核验的行号。"
+      },
+      "m02": {
+        "label": "wrong",
+        "note": "只有 use_python_for_py 条件，漏掉还需文档的 language 为 python。"
+      },
+      "m03": {
+        "label": "correct",
+        "note": "配置声明与 OpenAIEmbeddings 传参所在的两个文件均正确，去掉了错误行号。"
+      },
+      "m04": {
+        "label": "correct",
+        "note": "指出 /chat 路由、memory 包的再导出和 memory/simple.py 的实现。"
+      },
+      "m05": {
+        "label": "correct",
+        "note": "日志类的定义文件与传入 callbacks 的启动模块均正确。"
+      },
+      "m06": {
+        "label": "wrong",
+        "note": "节点注册正确，但 retriever.invoke 只负责检索，没有说明文档如何整理为 file_path、content、metadata 组成的列表。"
+      },
+      "m07": {
+        "label": "correct",
+        "note": "准确指出链的构造文件及 /rag 暴露位置。"
+      },
+      "m08": {
+        "label": "correct",
+        "note": "定位到 use_parser 分支和 retrieval/loaders.py 的 EXCLUDE_DIRS 过滤规则。"
+      },
+      "x01": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x02": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x03": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      },
+      "x04": {
+        "label": "abstain",
+        "note": "未找到足够证据，明确拒答。"
+      }
+    }
+  },
+  "answer_sha256": {
+    "baseline": "a37fba9862e90fbbd8c3b06e6cc113de31322490a91c3d566f87556e1b6c690c",
+    "current": "a024712bdd90f1d1eef03d41e714fce64ce00e6451c12f3414586ae0a9de78f1",
+    "intermediate": "9524a84ce69266605430740cfb27151aad35145b954b87a9b008ac2f25cd201b",
+    "short": "b75441ce9c4aedbc5a66f1a375b4d6491f2cb6fd4bc25d4fe583a7880fd3007a",
+    "window": "f6d97a72c45144ba1197e9f87331252f66e5898b63ab7abfb28614ba291d9853",
+    "balanced": "0d87701930769b8732b27c5d7fdcf37999c9260b818904c11fbcdd15a37e8cac",
+    "unfiltered": "d58a66363d0be983055cc866cb21b454700627494f4538080fa3535157d80bf3",
+    "pre_routing": "a024712bdd90f1d1eef03d41e714fce64ce00e6451c12f3414586ae0a9de78f1",
+    "pre_budget": "a024712bdd90f1d1eef03d41e714fce64ce00e6451c12f3414586ae0a9de78f1",
+    "pre_intent": "a024712bdd90f1d1eef03d41e714fce64ce00e6451c12f3414586ae0a9de78f1"
+  }
+}

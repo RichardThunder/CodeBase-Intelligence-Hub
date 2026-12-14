@@ -1,0 +1,527 @@
+{
+  "arm": "current",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "adaptive k=5 cache=0",
+  "started_at": "2026-12-13T21:33:30.323574+00:00",
+  "planned": 16,
+  "rows": [
+    {
+      "id": "a01",
+      "question": "ChatResponse 这个类定义在哪个文件？",
+      "category": "symbol",
+      "answer": "`ChatResponse` 的定义位于 `api/schemas.py` 第 14 行。",
+      "sources": [
+        "api/schemas.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.677
+        }
+      },
+      "latency_ms": 3.9615409914404154,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a02",
+      "question": "Where is build_ensemble_retriever_parallel defined?",
+      "category": "symbol",
+      "answer": "`build_ensemble_retriever_parallel` 的定义位于 `retrieval/pipeline_parallel.py` 第 83 行。",
+      "sources": [
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.512
+        }
+      },
+      "latency_ms": 1.66637497022748,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a03",
+      "question": "get_code_tools 函数是在哪个模块里定义的？",
+      "category": "symbol",
+      "answer": "`get_code_tools` 的定义位于 `tools/code_tools.py` 第 151 行。",
+      "sources": [
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.388
+        }
+      },
+      "latency_ms": 1.3810420059598982,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a04",
+      "question": "Which file contains the definition of build_simple_rag_chain?",
+      "category": "symbol",
+      "answer": "`build_simple_rag_chain` 的定义位于 `chains/simple_rag_style.py` 第 11 行。",
+      "sources": [
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.468
+        }
+      },
+      "latency_ms": 1.4009170117788017,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a05",
+      "question": "我想看 IntentClassification 类的定义，应该打开哪个源文件？",
+      "category": "symbol",
+      "answer": "`IntentClassification` 的定义位于 `graph/nodes.py` 第 36 行。",
+      "sources": [
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.49
+        }
+      },
+      "latency_ms": 1.5074589755386114,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a06",
+      "question": "Which module defines get_session_history?",
+      "category": "symbol",
+      "answer": "`get_session_history` 的定义位于 `memory/simple.py` 第 88 行。",
+      "sources": [
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.326
+        }
+      },
+      "latency_ms": 1.191458955872804,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a07",
+      "question": "多线程切分多个文档时，返回的片段一定按输入文档的顺序排列吗？某个切分任务抛异常后，其他文档的结果还能拿到吗？",
+      "category": "natural",
+      "answer": "否，证据未保证多线程顺序；异常后其他文档结果可能丢失，因证据仅展示串行处理逻辑。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/rag.py",
+        "chains/structured_chain.py",
+        "graph/nodes.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "bug_analysis",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 10.176
+        }
+      },
+      "latency_ms": 1707.7178750187159,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1023,
+          "generation_tokens": 25,
+          "finish_reason": "stop",
+          "model_ms": 1694.112249999307,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a08",
+      "question": "How many retrieved code snippets can the final answer synthesizer include, how many characters of each snippet does it keep, and how much of the first analysis does it use?",
+      "category": "natural",
+      "answer": "The synthesizer includes up to 5 retrieved code snippets, keeps 300 characters per snippet, and uses the first 300 characters of the first analysis result, per `graph/nodes.py`.",
+      "sources": [
+        "config/prompts.py",
+        "graph/nodes.py",
+        "api/routes.py",
+        "graph/state.py",
+        "graph/builder.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.526
+        }
+      },
+      "latency_ms": 2169.556958018802,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 871,
+          "generation_tokens": 44,
+          "finish_reason": "stop",
+          "model_ms": 2166.568374959752,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a09",
+      "question": "手动清理过多的聊天会话时，默认最多保留多少个？一个创建得很早但刚刚用过的会话，会因为最近被访问而优先保留吗？",
+      "category": "natural",
+      "answer": "提供的证据中未包含关于默认保留会话数量及最近访问优先保留策略的信息。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "graph/nodes.py",
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 9.998
+        }
+      },
+      "latency_ms": 1458.5644580074586,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 925,
+          "generation_tokens": 19,
+          "finish_reason": "stop",
+          "model_ms": 1446.1133750155568,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a10",
+      "question": "By default, how many excerpts does the codebase search tool display, and how many characters of each excerpt can appear before the ellipsis?",
+      "category": "natural",
+      "answer": "The provided evidence does not contain information regarding the default number of excerpts or the character limit before ellipsis for the codebase search tool.",
+      "sources": [
+        "tools/code_tools.py",
+        "scripts/ingest.py",
+        "retrieval/pipeline.py",
+        "tools/git_tools.py",
+        "api/schemas.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.579
+        }
+      },
+      "latency_ms": 1718.091957969591,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 903,
+          "generation_tokens": 28,
+          "finish_reason": "stop",
+          "model_ms": 1715.4597499757074,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a11",
+      "question": "模型请求开始时，日志回调会把完整提示词也记下来，还是只记数量？它从序列化参数里显式排除了哪个键？",
+      "category": "natural",
+      "answer": "证据未包含日志回调行为或序列化参数排除键的信息，无法回答该问题。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "api/main.py",
+        "scripts/test_ingest_multithread.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.482
+        }
+      },
+      "latency_ms": 1309.0967079624534,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 789,
+          "generation_tokens": 19,
+          "finish_reason": "stop",
+          "model_ms": 1299.2744999937713,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a12",
+      "question": "I want to share intent results between the structured-output demo and the workflow classifier. What is the field for the classification rationale called in each model, and do both allow confidence values of exactly 0 and 1?",
+      "category": "multi",
+      "answer": "The classification rationale field is named `reasoning` in the structured-output demo (`chains/structured_chain.py`) and `intent_confidence` in the workflow classifier (`graph/state.py`). Both models allow confidence values of exactly 0 and 1, as indicated by the `ge=0, le=1` constraints in their respective definitions.",
+      "sources": [
+        "graph/nodes.py",
+        "chains/structured_chain.py",
+        "config/prompts.py",
+        "graph/state.py",
+        "api/main.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.53
+        }
+      },
+      "latency_ms": 3197.5459170062095,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1076,
+          "generation_tokens": 70,
+          "finish_reason": "stop",
+          "model_ms": 3195.083500002511,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a13",
+      "question": "工作流状态里给时间戳写的注释和节点实际写入的值类型一致吗？多个节点各写一次时间记录，后写的会覆盖前面的吗？",
+      "category": "multi",
+      "answer": "证据未提及工作流状态时间戳注释与节点值的类型一致性或覆盖机制，无法回答。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "api/main.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.609
+        }
+      },
+      "latency_ms": 1534.3171249842271,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 920,
+          "generation_tokens": 22,
+          "finish_reason": "stop",
+          "model_ms": 1524.053625005763,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a14",
+      "question": "During a successful API startup through chat route registration, how many times is build_graph called? Does the chat handler use the graph stored in the startup module's global variable?",
+      "category": "multi",
+      "answer": "The provided evidence does not contain information regarding the call frequency of `build_graph` during chat route registration or whether the chat handler uses the startup module's global graph variable. The code shows `build_graph` is imported in `api/routes.py` but does not demonstrate its invocation count or usage of the `_graph` global variable defined in `api/main.py`.",
+      "sources": [
+        "graph/builder.py",
+        "api/main.py",
+        "api/routes.py",
+        "config/logging_config.py",
+        "agents/__init__.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.545
+        }
+      },
+      "latency_ms": 3152.9801249853335,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 938,
+          "generation_tokens": 73,
+          "finish_reason": "stop",
+          "model_ms": 3150.4891669610515,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "a15",
+      "question": "build_call_hierarchy 函数在哪个文件定义的？",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.418
+        }
+      },
+      "latency_ms": 1.5559169696643949,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "a16",
+      "question": "Where is the RepositorySyncScheduler class defined?",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.491
+        }
+      },
+      "latency_ms": 1.5266669797711074,
+      "llm_calls": 0,
+      "calls": []
+    }
+  ]
+}

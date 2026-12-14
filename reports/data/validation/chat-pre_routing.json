@@ -1,0 +1,425 @@
+{
+  "arm": "pre_routing",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "adaptive k=5 cache=0",
+  "started_at": "2026-12-13T21:15:28.379747+00:00",
+  "planned": 12,
+  "rows": [
+    {
+      "id": "v01",
+      "question": "Where is the StreamToken class defined?",
+      "category": "symbol",
+      "answer": "The StreamToken class is defined in `api/schemas.py` as a Pydantic BaseModel.",
+      "sources": [
+        "api/schemas.py",
+        "agents/__init__.py",
+        "api/routes.py",
+        "config/logging_config.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.712
+        }
+      },
+      "latency_ms": 1273.5525000025518,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 694,
+          "generation_tokens": 21,
+          "finish_reason": "stop",
+          "model_ms": 1264.0463329735212,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v02",
+      "question": "extract_git_metadata 函数定义在哪个文件？",
+      "category": "symbol",
+      "answer": "`extract_git_metadata` 的定义位于 `retrieval/ingestion.py` 第 13 行。",
+      "sources": [
+        "retrieval/ingestion.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.614
+        }
+      },
+      "latency_ms": 2.102708036545664,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "v03",
+      "question": "Which module defines timestamp_node_entry?",
+      "category": "symbol",
+      "answer": "`timestamp_node_entry` 的定义位于 `graph/nodes.py` 第 45 行。",
+      "sources": [
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.609
+        }
+      },
+      "latency_ms": 1.9380840240046382,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "v04",
+      "question": "build_parallel_graph 在哪里定义？",
+      "category": "symbol",
+      "answer": "`build_parallel_graph` 的定义位于 `graph/builder_parallel.py` 第 28 行。",
+      "sources": [
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "definition",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 1,
+          "latency_ms": 0.433
+        }
+      },
+      "latency_ms": 1.7637499840930104,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "v05",
+      "question": "教学示例里那条分三路并行准备输入的问答链，如果只给问题，上下文和额外信息各会填什么？",
+      "category": "natural",
+      "answer": "基于提供的仓库证据，针对“教学示例里那条分三路并行准备输入的问答链”（即 `chains/rag.py` 中定义的 `build_rag_chain`），如果只给问题（即输入中缺少 `context` 和 `extra`），各字段的填充逻辑如下：\n\n### 1. 观察与推理 (Observation & Reasoning)\n\n*   **输入结构**：证据 `chains/rag.py` 显示该链的输入定义为 `{\"question\": \"user query\", ...}`，且 `RunnableParallel` 组件接收的输入字典包含 `context`、`question` 和 `extra` 三个键（参考 `chains/simple_rag_style.py` 中的通用设计模式 `Input dict: { context, question, extra }`）。\n*   **并行处理逻辑**：\n    *   **`context` 支路**：定义为 `retriever | format_docs`。这意味着 `context` 的值不是直接来自输入，而是由 `retriever` 根据输入中的 `question` 检索并格式化生成的。\n    *   **`question` 支路**：定义为 `RunnablePassthrough()`。这意味着 `question` 的值直接透传自输入，不做任何修改。\n    *   **`extra` 支路**：在 `chains/simple_rag_style.py` 的通用设计中被定义为 `lambda` 取 `extra` 字段。但在 `chains/rag.py` 的具体实现中，`RunnableParallel` 仅显式定义了 `context` 和 `question` 两个支路，**没有定义 `extra` 支路**。\n*   **合并逻辑**：`RunnableParallel` 的输出会经过 `merge()` 函数。证据 `chains/simple_rag_style.py` 指出 `merge()`",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "scripts/test_ingest_multithread.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 9.912
+        }
+      },
+      "latency_ms": 13724.045874958392,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1273,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13711.695750011131,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v06",
+      "question": "When a version control command hangs, how long does the wrapper wait and what message does it return on timeout?",
+      "category": "natural",
+      "answer": "Based on the provided repository evidence, here is the analysis regarding the timeout behavior of the version control command wrapper:\n\n**Observation:**\nThe file `tools/git_tools.py` defines a function `run_git_command` which executes git commands using Python's `subprocess` module. Inside this function, the `subprocess.run` call includes a specific argument: `timeout=10`.\n\n**Reasoning:**\n1.  **Wrapper Identification:** The function `run_git_command` in `tools/git_tools.py` acts as the wrapper for executing git commands.\n2.  **Timeout Duration:** The argument `timeout=10` passed to `subprocess.run` indicates that the subprocess (and thus the wrapper) will wait for a maximum of 10 seconds before considering the command timed out.\n3.  **Return Message:** The code includes an `except subprocess.TimeoutExpired:` block. If the timeout occurs, the code executes `return \"Git command timed out\"`.\n\n**Verification Step:**\n*   Locate `tools/git_tools.py`.\n*   Verify the `subprocess.run` call contains `timeout=10`.\n*   Verify the `except subprocess.TimeoutExpired` block returns the string `\"Git command timed out\"`.\n\n**Conclusion:**\n*   **Wait Time:** 10 seconds.\n*   **Return Message:** \"Git command timed out\".\n\n**Source Paths:**\n*   `tools/git_tools.py`",
+      "sources": [
+        "tools/git_tools.py",
+        "graph/state.py",
+        "graph/builder_parallel.py",
+        "graph/builder.py",
+        "graph/nodes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "bug_analysis",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.482
+        }
+      },
+      "latency_ms": 10692.668041971046,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 922,
+          "generation_tokens": 301,
+          "finish_reason": "stop",
+          "model_ms": 10690.145750006195,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v07",
+      "question": "应用刚启动时，普通运行日志默认从什么级别开始记录？同一条日志会发到哪两个地方？",
+      "category": "natural",
+      "answer": "Evidence does not contain information about default log levels or log destinations upon application startup.",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "api/main.py",
+        "graph/nodes.py",
+        "api/routes.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.861
+        }
+      },
+      "latency_ms": 1447.6758749806322,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 965,
+          "generation_tokens": 17,
+          "finish_reason": "stop",
+          "model_ms": 1437.3285829788074,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v08",
+      "question": "In the workflow state, which four lists accumulate results from specialist agents, and how are successive updates merged?",
+      "category": "natural",
+      "answer": "The four lists are `retrieved_chunks`, `analysis_results`, `code_outputs`, and `search_results` (from `graph/state.py`), merged via `operator.add` (from `graph/state.py`).",
+      "sources": [
+        "agents/__init__.py",
+        "graph/nodes.py",
+        "graph/state.py",
+        "graph/builder.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.475
+        }
+      },
+      "latency_ms": 2086.687792034354,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 739,
+          "generation_tokens": 45,
+          "finish_reason": "stop",
+          "model_ms": 2083.9413329958916,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v09",
+      "question": "假设主工作流已经进入代码生成分支，并且标记了需要人工同意。结合路由和审批节点的实际实现，流程会暂停等人确认吗？接下来会去哪？",
+      "category": "multi",
+      "answer": "证据未包含人工同意或路由暂停逻辑，无法确认流程暂停或后续路径。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "graph/nodes.py",
+        "chains/rag.py",
+        "scripts/test_ingest_multithread.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 10.329
+        }
+      },
+      "latency_ms": 1596.6020409832709,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 1043,
+          "generation_tokens": 19,
+          "finish_reason": "stop",
+          "model_ms": 1583.849749993533,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v10",
+      "question": "Which fields are required by the health response schema, and which four services does the handler report as ready? Does it actually probe them?",
+      "category": "multi",
+      "answer": "Required fields are `status` and `services`; the handler reports `graph`, `retriever`, `llm`, and `memory` as ready without probing them.",
+      "sources": [
+        "api/routes.py",
+        "api/schemas.py",
+        "config/logging_config.py",
+        "tools/code_tools.py",
+        "api/main.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 0.479
+        }
+      },
+      "latency_ms": 1911.9700840092264,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 865,
+          "generation_tokens": 36,
+          "finish_reason": "stop",
+          "model_ms": 1909.4592920155264,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "v11",
+      "question": "Where is resolve_dependency_cycles defined?",
+      "category": "negative",
+      "answer": "当前索引中没有找到足够的代码证据，无法确认。",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "abstain",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "empty",
+          "count": 0,
+          "latency_ms": 0.471
+        }
+      },
+      "latency_ms": 1.6047499957494438,
+      "llm_calls": 0,
+      "calls": []
+    },
+    {
+      "id": "v12",
+      "question": "RepositorySnapshotExporter 这个类在哪个文件里定义的？",
+      "category": "negative",
+      "answer": "RepositorySnapshotExporter 未在提供的证据中定义，相关类名未出现。",
+      "sources": [
+        "scripts/ingest.py",
+        "retrieval/ingestion.py",
+        "chains/structured_chain.py",
+        "chains/rag.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": null,
+        "iterations": 1,
+        "answer_mode": "generation",
+        "tool_trace": {
+          "tool": "search_code",
+          "status": "ok",
+          "count": 5,
+          "latency_ms": 7.66
+        }
+      },
+      "latency_ms": 1440.2763749822043,
+      "llm_calls": 1,
+      "calls": [
+        {
+          "prompt_tokens": 996,
+          "generation_tokens": 17,
+          "finish_reason": "stop",
+          "model_ms": 1430.4629169637337,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}

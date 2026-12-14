@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5">
+<title>代码库问答系统实战</title>
+<style>
+$style
+</style>
+</head>
+<body>
+<a class="skip" href="#reading">跳到正文</a>
+<header class="masthead">
+  <button id="menu" class="icon" aria-label="打开目录" aria-controls="contents" aria-expanded="false">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+  </button>
+  <a class="brand" href="#$first">
+    <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="#075d50" d="m2 10 16-8 16 8-16 8z"/>
+      <path fill="#20796a" d="m2 15 16 8 16-8v5l-16 8-16-8z"/>
+      <path fill="#c8562e" d="m2 25 16 8 16-8v3l-16 8-16-8z"/>
+      <path fill="#faf9f5" d="m16 7-6 3 6 3v-2l-2-1 2-1zm4 0 6 3-6 3v-2l2-1-2-1z"/>
+    </svg>
+    代码库问答系统实战
+  </a>
+  <div class="mast-right">
+    <span id="status" aria-label="全书阅读位置"></span>
+    <button id="print" class="icon" title="打印全书" aria-label="打印全书">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+    </button>
+  </div>
+  <div id="track"><div></div></div>
+</header>
+<div class="layout">
+  <div id="shade" hidden></div>
+  <aside id="contents" aria-label="全书目录与搜索">
+    <div class="side-top"><span>全书目录</span><span>$count 章</span><button id="close" class="icon" aria-label="关闭目录">×</button></div>
+    <label class="search">
+      <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="search" placeholder="搜索章节与正文" aria-label="搜索章节与正文" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <a id="resume" hidden></a>
+    <nav aria-label="章目录"><ol id="chapters">$chapters</ol></nav>
+    <output id="found" aria-live="polite"></output>
+    <ul id="results"></ul>
+  </aside>
+  <main id="reading" tabindex="-1">
+    $book
+    <noscript id="source-help">源码链接需启用 JavaScript，并从项目目录打开本地 HTML。</noscript>
+  </main>
+  <aside id="rail">
+    <div class="side-top">本章导览</div>
+    <nav id="outline" aria-label="本章导览"></nav>
+    <a id="up" href="#$first">↑ 回到章首</a>
+  </aside>
+</div>
+<dialog id="source-dialog" aria-labelledby="source-title">
+  <h2 id="source-title">在仓库中查看</h2>
+  <p>请从项目根目录打开下方文件。用本地浏览器打开书页时，源码链接可直接跳转。</p>
+  <code></code>
+  <div><button id="copy-path">复制路径</button><button id="dismiss">关闭</button></div>
+</dialog>
+<script>
+$script
+</script>
+</body>
+</html>

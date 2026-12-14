@@ -1,15 +1,19 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_text_splitters import Language
+"""Split in stable source order and preserve original source positions."""
+
+import json
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+
 from langchain_core.documents import Document
+from langchain_text_splitters import Language, RecursiveCharacterTextSplitter
 
 
 def get_doc_splitter(chund_size: int = 800, chunk_overlap: int = 150):
     return RecursiveCharacterTextSplitter(
         chunk_size=chund_size,
         chunk_overlap=chunk_overlap,
-        length_function=len,
         separators=["\n\n", "\n", " ", ""],
+        add_start_index=True,
     )
 
 
@@ -18,6 +22,7 @@ def get_python_splitter(chunk_size: int = 1000, chunk_overlap: int = 200):
         language=Language.PYTHON,
         chunk_size=chunk_size,
         chunk_overlap=chunk_overlap,
+        add_start_index=True,
     )
 
 
@@ -27,12 +32,40 @@ def _split_single_document(
     doc_splitter: RecursiveCharacterTextSplitter,
     use_python_for_py: bool = True,
 ) -> list[Document]:
-    """Split a single document using appropriate splitter."""
-    lang = doc.metadata.get("language", "")
-    if use_python_for_py and lang == "python":
-        return py_splitter.split_documents([doc])
-    else:
-        return doc_splitter.split_documents([doc])
+    python = use_python_for_py and doc.metadata.get("language") == "python"
+    splitter = py_splitter if python else doc_splitter
+    chunks = splitter.split_documents([doc])
+    symbols = json.loads(doc.metadata["symbols"]) if "symbols" in doc.metadata else None
+    # Count newlines between successive offsets, not from the beginning each time.
+    start_line = doc.metadata.get("start_line", 1)
+    offset = 0
+    for chunk in chunks:
+        meta = chunk.metadata
+        pos = meta.pop("start_index")
+        if symbols is not None:
+            meta["symbols"] = "{}"
+        if pos < offset:
+            # A repeated or unlocatable substring must not acquire bogus citations.
+            meta.pop("start_line", None)
+            continue
+        start_line += doc.page_content.count("\n", offset, pos)
+        offset = pos
+        meta["start_line"] = start_line
+        if not symbols:
+            continue
+        # A long declaration can be split in the middle of a line. Only
+        # advertise the symbol on a chunk containing its actual declaration.
+        first = start_line + int(pos > 0 and doc.page_content[pos - 1] != "\n")
+        end_line = start_line + chunk.page_content.count("\n")
+        last = chunk.page_content.rsplit("\n", 1)[-1]
+        here = {
+            name: line
+            for name, line in symbols.items()
+            if first <= line <= end_line and (line < end_line or name in last)
+        }
+        if here:
+            meta["symbols"] = json.dumps(here)
+    return chunks
 
 
 def split_document(
@@ -40,49 +73,18 @@ def split_document(
     use_python_for_py: bool = True,
     num_threads: int = 4,
 ) -> list[Document]:
-    """Split documents into chunks using multi-threading.
-
-    Args:
-        docs: List of documents to split
-        use_python_for_py: Use Python-aware splitter for Python files
-        num_threads: Number of threads for parallel processing
-
-    Returns:
-        List of split documents
-    """
+    """Return chunks ordered by input and propagate any worker exception."""
+    if num_threads < 1:
+        raise ValueError("num_threads must be positive")
     if not docs:
         return []
-
-    # Initialize splitters
-    py_splitter = get_python_splitter()
-    doc_splitter = get_doc_splitter()
-
-    # Single document - no threading overhead
-    if len(docs) == 1:
-        return _split_single_document(docs[0], py_splitter, doc_splitter, use_python_for_py)
-
-    # Multi-threaded processing for multiple documents
-    out = []
-    with ThreadPoolExecutor(max_workers=min(num_threads, len(docs))) as executor:
-        # Submit all tasks
-        future_to_doc = {
-            executor.submit(
-                _split_single_document,
-                doc,
-                py_splitter,
-                doc_splitter,
-                use_python_for_py,
-            ): doc
-            for doc in docs
-        }
-
-        # Collect results as they complete
-        for future in as_completed(future_to_doc):
-            try:
-                split_docs = future.result()
-                out.extend(split_docs)
-            except Exception as e:
-                doc = future_to_doc[future]
-                print(f"⚠️  Error splitting document {doc.metadata.get('source', 'unknown')}: {e}")
-
-    return out
+    split = partial(
+        _split_single_document,
+        py_splitter=get_python_splitter(),
+        doc_splitter=get_doc_splitter(),
+        use_python_for_py=use_python_for_py,
+    )
+    if len(docs) == 1 or num_threads == 1:
+        return [chunk for doc in docs for chunk in split(doc)]
+    with ThreadPoolExecutor(max_workers=min(num_threads, len(docs))) as pool:
+        return [chunk for chunks in pool.map(split, docs) for chunk in chunks]

@@ -1,0 +1,15 @@
+[
+  {"id":"p01","category":"paraphrase_en","question":"After a long chat, why do my earliest messages disappear? How many individual messages does the app keep by default?","relevant_files":["memory/simple.py"],"symbols":["SessionMemory"]},
+  {"id":"p02","category":"paraphrase_en","question":"I need to ask someone about a line of code. How can I find out who last changed just that line?","relevant_files":["tools/git_tools.py"],"symbols":["git_blame"]},
+  {"id":"p03","category":"paraphrase_en","question":"Even after a big import is divided among workers, why does each worker break up its share again? How many pieces go into one write?","relevant_files":["retrieval/ingestion.py"],"symbols":["_add_documents_batch"]},
+  {"id":"p04","category":"paraphrase_en","question":"When I ask for a tree of the project folders, how deep does it go by default and what gets left out?","relevant_files":["tools/code_tools.py"],"symbols":["file_tree_view"]},
+  {"id":"p05","category":"paraphrase_en","question":"The model sometimes puts triple backticks around its reply. How does the router strip those off before reading the decision?","relevant_files":["graph/nodes.py"],"symbols":["clean_json_output"]},
+  {"id":"p06","category":"paraphrase_en","question":"Two searches running side by side found different passages in the same file. Which one survives when their results are combined?","relevant_files":["retrieval/pipeline_parallel.py"],"symbols":["ParallelEnsembleRetriever"]},
+
+  {"id":"p07","category":"paraphrase_zh","question":"聊久了怎么最早的几条消息就看不到了？默认能留多少条，提问和回答是分开算的吗？","relevant_files":["memory/simple.py"],"symbols":["SessionMemory"]},
+  {"id":"p08","category":"paraphrase_zh","question":"我想找人问问某一行代码为什么这么写，怎么只查这一行最后是谁改的？","relevant_files":["tools/git_tools.py"],"symbols":["git_blame"]},
+  {"id":"p09","category":"paraphrase_zh","question":"大批量导入的时候，明明已经把任务分给好几个线程了，为什么每个线程还要再分批？一次最多写多少个片段？","relevant_files":["retrieval/ingestion.py"],"symbols":["_add_documents_batch"]},
+  {"id":"p10","category":"paraphrase_zh","question":"让助手画出项目的目录树，默认会往下展开几层？哪些文件夹不会显示？","relevant_files":["tools/code_tools.py"],"symbols":["file_tree_view"]},
+  {"id":"p11","category":"paraphrase_zh","question":"模型有时在回复前后各加三个反引号，系统在读出分流结果之前怎么去掉这层包装？","relevant_files":["graph/nodes.py"],"symbols":["clean_json_output"]},
+  {"id":"p12","category":"paraphrase_zh","question":"两路搜索同时跑，在同一个文件里各找到一段不同的内容，合并结果时最后会留下哪一段？","relevant_files":["retrieval/pipeline_parallel.py"],"symbols":["ParallelEnsembleRetriever"]}
+]

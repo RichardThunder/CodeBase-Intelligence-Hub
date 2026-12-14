@@ -1,21 +1,38 @@
-"""API route handlers."""
+"""HTTP and SSE adapters for the same request-scoped graph."""
 
-from datetime import datetime
-from typing import AsyncGenerator
+import logging
+from collections import OrderedDict
+from datetime import UTC, datetime
+from pathlib import Path
+from threading import Lock
+from uuid import uuid4
+
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+from fastapi.responses import StreamingResponse
 from langchain_core.language_models import BaseLanguageModel
 from langchain_core.retrievers import BaseRetriever
+
 from api.schemas import (
     ChatRequest,
     ChatResponse,
+    HealthResponse,
     IngestRequest,
     IngestResponse,
-    HealthResponse,
 )
-from graph.builder import build_graph
+from chains.citations import CitationStream
 from config.settings import Settings
-from memory import update_session_history, get_session_history
+from graph.builder import build_graph
+from memory import get_session_history, update_session_history
 from retrieval.ingestion import ingest_repo
+from retrieval.runtime import RuntimeRetriever
+
+logger = logging.getLogger(__name__)
+
+
+def _sse(text: str) -> str:
+    """Each line in a multiline SSE event must have its own data field."""
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    return "".join(f"data: {line}\n" for line in lines) + "\n"
 
 
 def create_routes(
@@ -23,197 +40,165 @@ def create_routes(
     llm: BaseLanguageModel,
     settings: Settings,
 ) -> APIRouter:
-    """Create API routes with dependencies injected.
-
-    Args:
-        retriever: Retriever for code search
-        llm: Language model for reasoning
-        settings: Configuration settings
-
-    Returns:
-        APIRouter with all routes registered
-    """
     router = APIRouter(prefix="/api", tags=["chat"])
-
-    # Build graph once
     graph = build_graph(retriever, llm, settings)
+    jobs = OrderedDict()
+    job_lock = Lock()
+
+    def remember(session: str, query: str, answer: str) -> None:
+        update_session_history(session, "user", query)
+        update_session_history(session, "assistant", answer)
 
     @router.post("/chat", response_model=ChatResponse)
     async def chat(request: ChatRequest) -> ChatResponse:
-        """Chat endpoint - invoke graph with query.
-
-        Args:
-            request: ChatRequest with query and session_id
-
-        Returns:
-            ChatResponse with answer and optional sources
-        """
         try:
-            # Build input state
-            history = get_session_history(request.session_id)
-
-            state_input = {
-                "user_query": request.query,
-                "session_id": request.session_id,
-                "history": history,
-                "intent": "",
-                "next_agent": "",
-                "retrieved_chunks": [],
-                "analysis_results": [],
-                "code_outputs": [],
-                "search_results": [],
-                "final_answer": "",
-                "requires_human_approval": False,
-                "human_approval_given": False,
-                "error_message": None,
-                "iteration_count": 0,
-                "timestamps": [],
-            }
-
-            # Invoke graph with checkpointer config
-            config = {"configurable": {"thread_id": request.session_id}}
-            result = graph.invoke(state_input, config=config)
-
-            answer = result.get("final_answer", "No answer generated")
-
-            # Update history
-            update_session_history(request.session_id, "user", request.query)
-            update_session_history(request.session_id, "assistant", answer)
-
-            # Extract sources if requested
-            sources = []
-            if request.include_sources:
-                sources = [
-                    {
-                        "file_path": chunk.get("file_path"),
-                        "preview": chunk.get("content", "")[:200],
-                    }
-                    for chunk in result.get("retrieved_chunks", [])
-                ]
-
-            return ChatResponse(
-                answer=answer,
-                session_id=request.session_id,
-                sources=sources,
-                metadata={
-                    "intent": result.get("intent"),
-                    "confidence": result.get("intent_confidence", 0),
-                    "iterations": result.get("iteration_count", 0),
-                },
+            result = await graph.ainvoke(
+                {"user_query": request.query, "session_id": request.session_id}
             )
-
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Chat error: {str(e)}")
+        except Exception as exc:
+            logger.error("Chat failed (%s)", type(exc).__name__)
+            raise HTTPException(502, "Answer generation failed") from exc
+        if result.get("error_message"):
+            raise HTTPException(503, result["final_answer"])
+        answer = result["final_answer"]
+        remember(request.session_id, request.query, answer)
+        return ChatResponse(
+            answer=answer,
+            session_id=request.session_id,
+            sources=[
+                {
+                    "file_path": chunk["file_path"],
+                    "preview": chunk["content"][:200],
+                    "line": chunk.get("definition_line")
+                    or chunk["metadata"].get("start_line"),
+                    "repository": chunk["metadata"].get("repository"),
+                }
+                for chunk in result["retrieved_chunks"]
+            ]
+            if request.include_sources
+            else [],
+            metadata={
+                "intent": result["intent"],
+                "confidence": result.get("intent_confidence"),
+                "iterations": result["iteration_count"],
+                "answer_mode": result["answer_mode"],
+                "tool_trace": result["tool_trace"],
+            },
+        )
 
     @router.get("/chat/stream")
     async def stream_chat(
-        query: str = Query(..., description="User query"),
-        session_id: str = Query(default="default", description="Session ID"),
-    ) -> AsyncGenerator[str, None]:
-        """Stream chat response as Server-Sent Events.
+        query: str = Query(..., min_length=1, max_length=4096, pattern=r"\S"),
+        session_id: str = Query(default="default", min_length=1, max_length=128),
+    ) -> StreamingResponse:
+        async def events():
+            locations = CitationStream()
+            emitted = False
+            answer = ""
+            failed = False
+            try:
+                async for mode, event in graph.astream(
+                    {"user_query": query.strip(), "session_id": session_id},
+                    stream_mode=["messages", "updates"],
+                ):
+                    if mode == "messages":
+                        chunk, meta = event
+                        if meta.get("langgraph_node") == "synthesizer" and chunk.text:
+                            emitted = True
+                            if text := locations.feed(chunk.text):
+                                yield _sse(text)
+                    elif "synthesizer" in event:
+                        final = event["synthesizer"]
+                        answer = final["final_answer"]
+                        failed = final["answer_mode"] == "error"
+                if tail := locations.finish():
+                    yield _sse(tail)
+                if not emitted:
+                    yield _sse(answer)
+                if not failed:
+                    remember(session_id, query.strip(), answer)
+            except Exception as exc:  # noqa: BLE001 - sanitize errors at the service boundary
+                logger.error("Stream failed (%s)", type(exc).__name__)
+                yield _sse("Error: Answer generation failed")
+            yield _sse("[DONE]")
 
-        Args:
-            query: User query
-            session_id: Session ID for history
+        return StreamingResponse(
+            events(),
+            media_type="text/event-stream",
+            headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+        )
 
-        Yields:
-            Token strings as SSE format
-        """
+    def run_ingest(job_id: str, path: str, use_parser: bool) -> None:
+        runtime = retriever if isinstance(retriever, RuntimeRetriever) else None
         try:
-            # Build input state
-            history = get_session_history(session_id)
-
-            state_input = {
-                "user_query": query,
-                "session_id": session_id,
-                "history": history,
-                "intent": "",
-                "next_agent": "",
-                "retrieved_chunks": [],
-                "analysis_results": [],
-                "code_outputs": [],
-                "search_results": [],
-                "final_answer": "",
-                "requires_human_approval": False,
-                "human_approval_given": False,
-                "error_message": None,
-                "iteration_count": 0,
-                "timestamps": [],
-            }
-
-            # Stream graph execution with checkpointer config
-            config = {"configurable": {"thread_id": session_id}}
-            for chunk in graph.stream(state_input, config=config, stream_mode="values"):
-                if "final_answer" in chunk and chunk["final_answer"]:
-                    yield f"data: {chunk['final_answer']}\n\n"
-
-            yield "data: [DONE]\n\n"
-
-        except Exception as e:
-            yield f"data: Error: {str(e)}\n\n"
-
-    @router.post("/ingest", response_model=IngestResponse)
-    async def ingest(
-        request: IngestRequest,
-        background_tasks: BackgroundTasks,
-    ) -> IngestResponse:
-        """Ingest repository in background.
-
-        Args:
-            request: IngestRequest with repo path
-            background_tasks: FastAPI background task queue
-
-        Returns:
-            IngestResponse confirming ingestion started
-        """
-        try:
-            # Run ingestion in background
-            background_tasks.add_task(
-                ingest_repo,
-                request.repo_path,
+            count = ingest_repo(
+                path,
                 settings,
-                request.use_parser,
+                use_parser,
+                vectorstore=runtime.vectorstore if runtime else None,
             )
+            if runtime:
+                runtime.refresh()  # Deletion-only changes also invalidate cached hits.
+            result = {"status": "complete", "chunks_created": count}
+        except Exception as exc:  # noqa: BLE001 - sanitize errors at the service boundary
+            logger.error("Ingestion %s failed (%s)", job_id, type(exc).__name__)
+            result = {"status": "failed", "error": type(exc).__name__}
+        with job_lock:
+            jobs[job_id] = result
 
-            return IngestResponse(
-                success=True,
-                chunks_created=0,  # Will update after background task completes
-                collection=request.collection,
-                message=f"Ingestion started for {request.repo_path}",
-            )
+    @router.post("/ingest", response_model=IngestResponse, status_code=202)
+    async def ingest(
+        request: IngestRequest, background_tasks: BackgroundTasks
+    ) -> IngestResponse:
+        if (
+            request.collection is not None
+            and request.collection != settings.chroma_collection
+        ):
+            raise HTTPException(400, "Collection must match the active retriever")
+        if not Path(request.repo_path).is_dir():
+            raise HTTPException(400, "Repository directory does not exist")
+        job_id = uuid4().hex
+        with job_lock:
+            if any(job["status"] == "running" for job in jobs.values()):
+                raise HTTPException(409, "An ingestion is already running")
+            if len(jobs) >= 100:
+                jobs.popitem(last=False)
+            jobs[job_id] = {"status": "running"}
+        background_tasks.add_task(
+            run_ingest, job_id, request.repo_path, request.use_parser
+        )
+        return IngestResponse(
+            success=True,
+            collection=settings.chroma_collection,
+            job_id=job_id,
+            message="Ingestion accepted",
+        )
 
-        except Exception as e:
-            raise HTTPException(status_code=400, detail=f"Ingest error: {str(e)}")
+    @router.get("/ingest/{job_id}")
+    async def ingest_status(job_id: str) -> dict:
+        with job_lock:
+            if job_id not in jobs:
+                raise HTTPException(404, "Unknown or expired ingestion job")
+            return dict(jobs[job_id])
 
     @router.get("/health", response_model=HealthResponse)
     async def health() -> HealthResponse:
-        """Health check endpoint.
-
-        Returns:
-            HealthResponse with service status
-        """
         return HealthResponse(
             status="ok",
-            timestamp=datetime.now().isoformat(),
+            timestamp=datetime.now(UTC).isoformat(),
             services={
                 "graph": "ready",
                 "retriever": "ready",
-                "llm": "ready",
+                "llm": "configured",
                 "memory": "ready",
             },
+            retrieval=retriever.stats()
+            if isinstance(retriever, RuntimeRetriever)
+            else {},
         )
 
     @router.get("/sessions/{session_id}/history")
     async def get_history(session_id: str) -> dict:
-        """Get conversation history for session.
-
-        Args:
-            session_id: Session ID
-
-        Returns:
-            Dictionary with history list
-        """
-        history = get_session_history(session_id)
-        return {"session_id": session_id, "history": history}
+        return {"session_id": session_id, "history": get_session_history(session_id)}
 
     return router

@@ -1,0 +1,744 @@
+{
+  "arm": "baseline",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "Chroma similarity k=4",
+  "started_at": "2026-12-13T21:18:48.072515+00:00",
+  "planned": 20,
+  "rows": [
+    {
+      "id": "b01",
+      "question": "Where is build_multiquery_retriever defined?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the function `build_multiquery_retriever` is defined in the file **`retrieval/pipeline.py`**.\n\n**Key Details:**\n*   **File Location:** `retrieval/pipeline.py`\n*   **Function Signature:**\n    ```python\n    def build_multiquery_retriever(\n        base_retriever: BaseRetriever,\n        llm: BaseLanguageModel,\n    ) -> MultiQueryRetriever:\n    ```\n*   **Purpose:** It wraps a base retriever with multi-query expansion logic, generating multiple query variations using an LLM and deduplicating the results before returning a `MultiQueryRetriever` instance.\n\n*Note: The provided snippet for `retrieval/pipeline.py` appears to be incomplete (it ends with `return `), but the definition itself is clearly located in that file.*",
+      "sources": [
+        "retrieval/pipeline.py",
+        "retrieval/pipeline.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 8868.787041050382,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 63,
+          "finish_reason": "stop",
+          "model_ms": 2174.298874975648,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 646,
+          "generation_tokens": 191,
+          "finish_reason": "stop",
+          "model_ms": 6679.928416037001,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "question": "IntentResult 这个类定义在哪个文件？",
+      "category": "symbol",
+      "answer": "`IntentResult` 这个类定义在文件 **`chains/structured_chain.py`** 中。\n\n**依据：**\n提供的代码片段中明确显示了该类的定义：\n```python\n# 文件：chains/structured_chain.py\nclass IntentResult(BaseModel):\n    intent: str = Field(description=\"如：code_lookup, explanation, bug_analysis\")\n    confidence: float = Field(ge=0, le=1, description=\"置信度0-1\")\n    reason: str = Field(description=\"简短理由\")\n```\n\n**补充说明：**\n该类继承自 `BaseModel`（Pydantic 模型），用于结构化地定义意图识别的结果，包含以下字段：\n- `intent`: 意图类型（字符串）\n- `confidence`: 置信度（0 到 1 之间的浮点数）\n- `reason`: 分类理由（字符串）",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 8514.621416979935,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 56,
+          "finish_reason": "stop",
+          "model_ms": 1960.5605830438435,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 659,
+          "generation_tokens": 188,
+          "finish_reason": "stop",
+          "model_ms": 6543.54612500174,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "question": "Which module defines get_git_tools?",
+      "category": "symbol",
+      "answer": "The `get_git_tools` function is defined in the **`tools/git_tools.py`** module.\n\n### Evidence from the Code:\n1.  **Definition Location**: The function `get_git_tools` is explicitly defined at the top of `tools/git_tools.py`:\n    ```python\n    # From tools/git_tools.py\n    def get_git_tools(repo_path: str = \".\") -> list:\n        \"\"\"Create and return all git tools...\"\"\"\n        tools = []\n        # ... (logic to build the list of tools)\n        return tools\n    ```\n\n2.  **Export Location**: The function is imported and exposed via the package's `__init__.py` file:\n    ```python\n    # From tools/__init__.py\n    from tools.git_tools import get_git_tools\n    __all__ = [\"get_code_tools\", \"get_git_tools\"]\n    ```\n\n### Summary\n*   **Module**: `tools.git_tools` (file: `tools/git_tools.py`)\n*   **Usage**: You can import it directly from the package using `from tools import get_git_tools`.",
+      "sources": [
+        "tools/__init__.py",
+        "tools/git_tools.py",
+        "tools/git_tools.py",
+        "tools/git_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 9977.401959011331,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 164,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2106.164666998666,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 483,
+          "generation_tokens": 235,
+          "finish_reason": "stop",
+          "model_ms": 7860.927957983222,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "question": "ParallelMultiQueryRetriever 类在哪儿定义？",
+      "category": "symbol",
+      "answer": "根据提供的检索信息，`ParallelMultiQueryRetriever` 类定义在 **`retrieval/pipeline_parallel.py`** 文件中。\n\n具体代码片段如下：\n\n```python\n# 文件: retrieval/pipeline_parallel.py\nclass ParallelMultiQueryRetriever(MultiQueryRetriever):\n    \"\"\"Enhanced MultiQueryRetriever with parallel query generation.\"\"\"\n\n    def _get_relevant_documents(self, query: str) -> list[Document]:\n        \"\"\"Get documents using parallel query generation.\n\n        Args:\n            query: Original query\n\n        Returns:\n            Combined and deduplicated documents from all query variants\n        \"\"\"\n        # Generate multiple query variants in parallel\n        with ThreadPoolExecutor(max_wor...\n```\n\n**关键信息总结：**\n*   **类名**：`ParallelMultiQueryRetriever`\n*   **继承关系**：继承自 `MultiQueryRetriever`\n*   **功能描述**：这是一个增强的多查询检索器，支持**并行查询生成**（parallel query generation）。\n*   **实现机制**：它使用 `ThreadPoolExecutor` 来并行生成多个查询变体，以加速检索过程。\n\n**注意**：\n虽然 `retrieval/pipeline_parallel.py` 文件中还定义了 `ParallelEnsembleRetriever` 类，但 `ParallelMultiQueryRetriever` 是该文件中的另一个独立类。其他文件（如 `graph/builder_parallel.py` 和 `chains/simple_rag_style.py`）中并未定义此特定类。",
+      "sources": [
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py",
+        "graph/builder_parallel.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 12826.511207967997,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 168,
+          "generation_tokens": 51,
+          "finish_reason": "stop",
+          "model_ms": 1787.8240420250222,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 669,
+          "generation_tokens": 329,
+          "finish_reason": "stop",
+          "model_ms": 11028.706208977383,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b05",
+      "question": "Where can I find the definition of ingest_single_document?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the definition for `ingest_single_document` can be found in the file **`retrieval/ingestion.py`**.\n\nHere is the specific code block:\n\n```python\n# File: retrieval/ingestion.py\n\ndef ingest_single_document(\n    doc_path: str,\n    settings: Settings,\n    collection_name: str = None,\n) -> int:\n    \"\"\"Ingest a single document and add to vector store.\n\n    Args:\n        doc_path: Path to single file\n        settings: Configuration\n        collection_name: Override collection name if provided\n\n    Returns:\n        Number of chunks created from document\n    \"\"\"\n    from langchain_community.document_loaders import TextLoader\n\n    loader = TextLoader(doc_path, encoding=\"utf-8\")\n    # ... (rest of the function implementation)\n```\n\n**Key Details:**\n*   **Location:** `retrieval/ingestion.py`\n*   **Parameters:**\n    *   `doc_path`: Path to the single file.\n    *   `settings`: Configuration object.\n    *   `collection_name`: Optional override for the collection name.\n*   **Return Value:** An integer representing the number of chunks created from the document.\n*   **Functionality:** It initializes a `TextLoader` to load the document at the specified path.\n\n*Note: The provided snippet for `retrieval/ingestion.py` appears to be incomplete (it stops after initializing the loader), but this is where the function definition resides.*",
+      "sources": [
+        "retrieval/ingestion.py",
+        "retrieval/splitters.py",
+        "chains/rag.py",
+        "scripts/test_ingest_multithread.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 12980.505375016946,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 168,
+          "generation_tokens": 59,
+          "finish_reason": "stop",
+          "model_ms": 2036.9687079801224,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 582,
+          "generation_tokens": 329,
+          "finish_reason": "stop",
+          "model_ms": 10933.501666993834,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "question": "模块顶层的 clear_session 函数定义在哪个文件？",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the `clear_session` function is **not defined** in any of the retrieved files.\n\nHere is the analysis of the available information:\n\n1.  **`memory/__init__.py`**: This file exports `SessionMemory`, `get_session_history`, and `update_session_history`. It does not define `clear_session`.\n2.  **`memory/simple.py`**: The retrieved snippets show the definitions for:\n    *   `get_session_history`\n    *   `update_session_history`\n    *   `add_turn`\n    *   `cleanup_old_sessions`\n    \n    The `clear_session` function is **absent** from these specific code blocks.\n\n**Conclusion:**\nThe `clear_session` function is likely defined in a part of `memory/simple.py` that was **not included** in the retrieved snippets, or it might be defined in a different file within the `memory` package (e.g., `memory/other.py` or similar) that was not retrieved.\n\n**Next Steps:**\nTo locate the definition, you should:\n*   Search the entire `memory` directory for `clear_session`.\n*   Check if `clear_session` is a method of the `SessionMemory` class (which would be defined inside `memory/simple.py` but outside the provided snippets).\n*   Look for other files in the `memory` package if `simple.py` is not the only implementation file.",
+      "sources": [
+        "memory/__init__.py",
+        "memory/simple.py",
+        "memory/simple.py",
+        "memory/simple.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 12336.298540991265,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 169,
+          "generation_tokens": 62,
+          "finish_reason": "stop",
+          "model_ms": 2133.4704579785466,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 548,
+          "generation_tokens": 306,
+          "finish_reason": "stop",
+          "model_ms": 10191.008499998134,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "question": "Where is the codebase_search function defined?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the `codebase_search` function is defined in the file **`tools/code_tools.py`**.\n\nHere is the specific definition found in the retrieved information:\n\n```python\ndef codebase_search(query: str, retriever: BaseRetriever, top_k: int = 5) -> str:\n    \"\"\"Search the codebase for code snippets matching the query.\n\n    Args:\n        query: Natural language search query\n        retriever: Retriever instance (passed by closure)\n        top_k: Number of results to return\n\n    Returns:\n        Formatted search results with file paths and code snippets\n    \"\"\"\n    try:\n        docs = retriever.invoke(query)[:top_k]\n        if not docs:\n            return \"No relevant results found.\"\n        \n        # Logic to format and return the results would follow here\n        return \"\\n\".join([f\"File: {doc.metadata.get('file_path')}\\n{doc.page_content}\" for doc in docs])\n    except Exception as e:\n        return f\"Error searching codebase: {str(e)}\"\n```\n\n**Key Details:**\n*   **Location:** `tools/code_tools.py`\n*   **Parameters:**\n    *   `query`: The search string.\n    *   `retriever`: An instance of `BaseRetriever` (used to fetch documents).\n    *   `top_k`: The number of results to return (default is 5).\n*   **Return Type:** `str` (formatted search results).\n*   **Usage Context:** This function is used inside the `get_code_tools` function (also in `tools/code_tools.py`) where it is wrapped in a `@tool` decorator to create a `Tool` object named `codebase_search",
+      "sources": [
+        "tools/code_tools.py",
+        "tools/code_tools.py",
+        "tools/code_tools.py",
+        "tools/code_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 14641.604083008133,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 166,
+          "generation_tokens": 52,
+          "finish_reason": "stop",
+          "model_ms": 1864.7573330090381,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 556,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12764.827084029093,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b08",
+      "question": "聊天的流式接口里，如果我没传会话编号，会用哪个默认值？客户端收到什么标记才算正常结束？",
+      "category": "natural",
+      "answer": "基于您提供的代码片段，**无法直接回答**关于“未传会话编号时的默认值”以及“客户端收到什么标记才算正常结束”这两个具体问题。\n\n**原因分析：**\n您提供的代码片段主要涉及 **LangChain 的链式调用逻辑**（意图识别、RAG 检索、代码生成），属于后端业务逻辑层，**不包含**以下关键信息：\n1.  **会话管理逻辑**：代码中未定义 `session_id` 的初始化、默认值生成或传递机制。\n2.  **流式传输协议**：代码中未定义 WebSocket 或 SSE（Server-Sent Events）的响应头、结束标记（如 `data: [DONE]`）或流结束的判断条件。\n3.  **客户端交互层**：代码仅展示了后端如何处理输入和输出，未展示客户端如何解析流或判断结束。\n\n---\n\n### 通用解决方案与建议\n\n虽然无法从现有代码中找到答案，但在开发基于 LangChain 的流式聊天接口时，通常遵循以下行业标准和实现模式：\n\n#### 1. 会话编号（Session ID）的默认值\n如果前端请求时未携带 `session_id`，后端通常有以下几种处理策略：\n\n*   **策略 A：生成唯一临时 ID（推荐）**\n    *   **实现方式**：在接收到请求时，后端自动生成一个 UUID 或时间戳作为会话 ID。\n    *   **代码逻辑示例**：\n        ```python\n        import uuid\n        session_id = request.headers.get(\"session_id\") or str(uuid.uuid4())\n        # 将 session_id 存入内存或 Redis 用于后续消息的关联\n        ```\n    *   **结果**：默认值为 **动态生成的 UUID**（如 `550e8400-e29",
+      "sources": [
+        "chains/structured_chain.py",
+        "graph/nodes.py",
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15698.565708007663,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 183,
+          "generation_tokens": 84,
+          "finish_reason": "stop",
+          "model_ms": 2844.110209029168,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 767,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12844.188999966718,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b09",
+      "question": "While building a vector store from documents, what happens if the bulk write raises a ValueError mentioning “non-empty list”? Will a failed retry batch stop the remaining writes?",
+      "category": "natural",
+      "answer": "Based on the available information (which is currently empty), I cannot provide specific details regarding the behavior of the vector store's bulk write mechanism when a `ValueError` mentioning \"non-empty list\" is raised.\n\nHowever, I can provide the **general expected behavior** for vector database bulk write operations in this scenario, as this is a common pattern in systems like Pinecone, Weaviate, Milvus, or Qdrant:\n\n### General Behavior Analysis\n\n1.  **The Error Cause**: A `ValueError` with the message \"non-empty list\" typically indicates that the input data structure was invalid for the specific operation (e.g., the system expected an empty list to start a transaction, or conversely, it received a list where an array/vector was expected, or the list of vectors was empty when a non-empty list was required).\n2.  **Retry Logic**:\n    *   **Standard Pattern**: Most robust bulk write implementations use a **chunking and retry** strategy. If a specific batch fails, the system usually **stops processing that specific failed batch** and retries it later (or marks it for manual retry).\n    *   **Impact on Remaining Writes**:\n        *   **Scenario A (Isolation)**: The system **does NOT stop** the remaining writes. It isolates the error, logs the failure, and continues processing the subsequent batches. This is the preferred behavior for high availability.\n        *   **Scenario B (Transaction/Atomicity)**: If the bulk write is configured as a single atomic transaction (less common for large-scale vector stores), the entire operation might be rolled back, stopping all remaining writes.\n\n### Conclusion & Next Steps\n\n**Will a failed retry batch stop the remaining writes?**\n*   **Most Likely: No.** In standard vector store implementations, a failure in one batch (due to a `ValueError",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "bug_analysis",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15231.150167004671,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 190,
+          "generation_tokens": 87,
+          "finish_reason": "stop",
+          "model_ms": 2948.1592910015024,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 134,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12279.82391603291,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b10",
+      "question": "工作流里的外部网页搜索节点真的会上网查资料吗？它把什么结果交给下一步？",
+      "category": "natural",
+      "answer": "由于您提供的可用信息为“无特定结果”，我无法基于具体的代码库或文档来验证某个特定工作流引擎（如 LangChain, n8n, Dify, 或自研系统）的实现细节。\n\n不过，基于通用的**大模型应用开发（LLM App Development）**和**工作流编排（Workflow Orchestration）**领域的标准实践，我可以为您总结这类“外部网页搜索节点”的通用工作原理和输出机制：\n\n### 1. 它真的会上网查资料吗？\n**是的，通常会上网。**\n\n*   **机制**：这类节点通常封装了一个浏览器自动化脚本（如 Puppeteer, Playwright）或调用了一个专门的搜索引擎 API（如 Google Custom Search, Bing Search, Tavily, Perplexity API 等）。\n*   **触发条件**：\n    *   **实时性**：如果工作流中的用户提示（Prompt）包含具体的时间、地点或非常新的事件，节点会触发实时联网搜索。\n    *   **权限控制**：部分系统默认开启联网，部分系统需要用户手动点击“联网”按钮或管理员在后台配置开启该节点的权限。\n    *   **模拟 vs 真实**：\n        *   **真实联网**：直接调用外部接口或控制浏览器去访问 URL，获取当前互联网上的真实内容。\n        *   **模拟/知识库**：有些低成本或离线模式的工作流，该节点可能只是去一个预构建的“知识库”或“向量数据库”里检索相似内容，而不是真的去互联网查。这取决于您的具体配置。\n\n### 2. 它把什么结果交给下一步？\n搜索节点通常不会直接把“网页链接”或“原始 HTML 代码”原封不动地传给下一步（因为大模型无法直接理解复杂的 HTML 结构），而是经过**解析",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 14827.668334008195,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 178,
+          "generation_tokens": 75,
+          "finish_reason": "stop",
+          "model_ms": 2550.7381659699604,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 123,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12273.835790983867,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b11",
+      "question": "For ordinary text documents, what are the default chunk size and overlap? Which separators does the recursive splitter try, in order?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, here are the answers regarding the default configuration for ordinary text documents:\n\n### 1. Default Chunk Size and Overlap\nFor ordinary text documents, the default settings are defined in the `get_doc_splitter` function:\n*   **Chunk Size:** `800` characters\n*   **Chunk Overlap:** `150` characters\n\nThese values are passed directly to the `RecursiveCharacterTextSplitter` constructor.\n\n```python\n# From retrieval/splitters.py\ndef get_doc_splitter(chund_size: int = 800, chunk_overlap: int = 150):\n    return RecursiveCharacterTextSplitter(\n        chunk_size=chund_size,\n        chunk_overlap=chunk_overlap,\n        length_function=len,\n        separators=[\"\\n\\n\", \"\\n\", \" \", \"\"],\n    )\n```\n\n### 2. Separator Order\nThe `RecursiveCharacterTextSplitter` attempts to split the text using the following separators in this specific order:\n1.  **Double Newline:** `\"\\n\\n\"` (Paragraph breaks)\n2.  **Single Newline:** `\"\\n\"` (Line breaks)\n3.  **Space:** `\" \"` (Spaces between words)\n4.  **Empty String:** `\"\"` (Character by character, used as a last resort)\n\nThis hierarchy ensures that the splitter preserves semantic meaning (like paragraphs and lines) before breaking text down into individual characters.\n\n```python\n# From retrieval/splitters.py\nseparators=[\"\\n\\n\", \"\\n\", \" \", \"\"],\n```",
+      "sources": [
+        "retrieval/splitters.py",
+        "retrieval/splitters.py",
+        "retrieval/splitters.py",
+        "retrieval/ingestion.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 14138.162999995984,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 182,
+          "generation_tokens": 80,
+          "finish_reason": "stop",
+          "model_ms": 2724.840499984566,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 652,
+          "generation_tokens": 341,
+          "finish_reason": "stop",
+          "model_ms": 11403.297249984462,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "question": "给问答链拼接检索上下文时，文档没有文件路径字段会用什么标注来源？如果一个文档都没搜到，会填什么？",
+      "category": "natural",
+      "answer": "基于您提供的代码片段，**无法直接回答**关于“文档没有文件路径字段时用什么标注来源”以及“没搜到文档时填什么”的具体逻辑。\n\n**原因分析：**\n您提供的代码片段主要涉及 **意图识别（Intent Classification）** 和 **简单的 RAG 链构建逻辑**，并未包含 **检索（Retrieval）** 和 **上下文拼接（Context Assembly）** 的具体实现代码。\n\n1.  **意图识别部分** (`chains/structured_chain.py`)：\n    *   代码仅定义了 `IntentResult` 模型（包含 `intent`, `confidence`, `reason`）和提示词模板。\n    *   它负责判断用户是想查代码、求解释还是分析 Bug，**不涉及**后续去搜索文档或处理文档内容的逻辑。\n\n2.  **简单 RAG 链部分** (`chains/simple_rag_style.py`)：\n    *   代码展示了 `RunnableParallel` 并行处理 `context`、`question` 和 `extra` 三个字段。\n    *   对于 `context` 字段，代码逻辑是：`lambda 把整个 dict 降维成单个字符串`。\n    *   **缺失情况处理**：代码中明确提到 `extra` 支路在缺失时返回 `\"无\"`，但 `context` 支路仅提到“补默认值”和“降维”，**没有明确写出当检索结果为空时具体填入什么字符串**（虽然通常逻辑是填入空字符串或占位符，但这段代码未显式定义该占位符的内容）。\n    *   **来源标注**：这段代码完全没有涉及“文件路径”或“来源标注”的逻辑。它只是将检索到的文档内容合并成一个字符串放入 `context` 字段。\n\n---\n\n### ",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15586.942000023555,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 185,
+          "generation_tokens": 79,
+          "finish_reason": "stop",
+          "model_ms": 2674.233458004892,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 831,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12902.505541045684,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b13",
+      "question": "When I look up the recent history of a single file, how many commits does the Git tool show by default, and does it include the full patch?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, here is the answer regarding Git's default behavior for viewing recent file history:\n\n**1. How many commits are shown by default?**\nThe provided code **does not specify a default number of commits**.\n*   The code defines a tool named `git_blame` (lines 10–18 in the snippet), which is used to show **who last modified each line** of a file. It does not list the history of commits for the entire file.\n*   The code defines a tool named `git_show_commit` (lines 1–10), which shows details for a **specific commit hash** provided as an argument. It does not automatically list recent history.\n\n**Conclusion:** The retrieved code does not contain a function that lists the \"recent history of a single file\" (e.g., `git log --oneline <file>`). Therefore, based strictly on this code, there is no default limit or behavior defined for listing a file's history.\n\n**2. Does it include the full patch?**\nThe provided code **does not include the full patch** by default.\n*   The `git_show_commit` function explicitly uses the `--stat` flag:\n    ```python\n    cmd = [\"git\", \"show\", \"--stat\", commit_hash]\n    ```\n    The `--stat` flag displays a summary of changes (files changed, lines added/removed) but **excludes the actual diff content** (the full patch).\n*   To get the full patch, the command would need to include the `-p` or `-U` flag (e.g., `git show -p <commit>`), which is not present in the current implementation.\n\n### Summary\n| Question | Answer based on provided code |\n| :--- | :--- |\n| **Default number",
+      "sources": [
+        "tools/git_tools.py",
+        "tools/git_tools.py",
+        "tools/git_tools.py",
+        "tools/git_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15576.705958053935,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 188,
+          "generation_tokens": 80,
+          "finish_reason": "stop",
+          "model_ms": 2725.3173750359565,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 574,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12841.203332995065,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "question": "我用简易加载方式导入仓库，为什么能找到多层目录里的 Python 源码，却可能漏掉仓库根目录的 Markdown？两种文件各用了什么匹配规则？",
+      "category": "natural",
+      "answer": "基于您提供的代码片段，**无法直接回答**关于“为什么能找到 Python 源码却漏掉根目录 Markdown 文件”的问题。\n\n**原因分析：**\n您提供的检索代码片段（`chains/structured_chain.py` 和 `scripts/test_ingest_multithread.py`）主要涉及：\n1.  **意图识别链 (`structured_chain.py`)**：用于将用户问题分类为 `code_lookup`、`explanation` 或 `bug_analysis`。\n2.  **性能测试脚本 (`test_ingest_multithread.py`)**：用于测试多线程加载性能。\n\n这些片段中**完全没有包含**文件加载逻辑（如 `ingest` 模块）、目录遍历逻辑（如 `os.walk` 或 `glob`）或文件过滤规则（如 `.py` vs `.md` 的匹配逻辑）。因此，无法从现有信息中推断出文件匹配的具体规则或遗漏 Markdown 的原因。\n\n---\n\n### 推测与解决建议\n\n虽然现有代码无法提供确切答案，但根据常见的 RAG（检索增强生成）项目架构和“简易加载方式”的常见实现，我们可以推测可能的原因及解决方案：\n\n#### 1. 推测的匹配规则差异\n在简易加载器中，通常会有显式的文件类型过滤逻辑：\n\n*   **Python 源码 (`.py`)**：\n    *   **规则**：通常使用**递归遍历**（Recursive Walk）。\n    *   **逻辑**：加载器会遍历根目录下的所有子目录，并匹配所有 `.py` 文件。\n    *   **代码逻辑推测**：\n        ```python\n        # 伪代码示例\n        for root, dirs, files in os.walk(root_dir):\n            for file in files:\n                if file.endswith('.py'):\n                    load",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "scripts/test_ingest_multithread.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 14947.879999992438,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 191,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2148.899999971036,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 689,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12788.782040996011,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b15",
+      "question": "If I leave the model configuration untouched, which chat model and temperature does the API use at startup? Where does each value come from?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, **it is impossible to determine the specific chat model and temperature used at startup** if the configuration is left untouched.\n\nHere is the detailed explanation of why this information cannot be derived from the available text:\n\n### 1. Missing Model Configuration Logic\nThe provided snippets show that the application initializes a `Settings` object (`_settings = Settings()`) during startup (`api/main.py`), but **the definition of the `Settings` class is not included** in the retrieved files.\n*   **`api/main.py`**: Only shows the instantiation: `_settings = Settings()`.\n*   **`api/routes.py`**: Shows that `settings` is passed to `create_routes`, but does not show how the `llm` (Language Model) is instantiated or configured within that function.\n*   **`api/schemas.py`**: Defines request/response schemas but contains no model configuration logic.\n\nWithout the source code for the `Settings` class (likely in a file like `api/config.py` or `api/settings.py` which is not provided), we cannot see:\n*   Which default model name is hardcoded or loaded from environment variables.\n*   What the default `temperature` value is.\n\n### 2. Missing LLM Instantiation Logic\nThe `api/routes.py` snippet shows a function `create_routes` that accepts an `llm` argument, but it does not show **where** that `llm` object is created.\n*   The snippet ends abruptly: `graph = build_graph(retriever, llm, setting`.\n*   There is no code visible that instantiates the `BaseLanguageModel` (e.g., `llm = ChatModel(model=\"...\")`).\n\n### Conclusion\nTo answer your question, you would need access to:\n1.  The **`",
+      "sources": [
+        "api/main.py",
+        "api/routes.py",
+        "api/schemas.py",
+        "api/__init__.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15176.349957997445,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 184,
+          "generation_tokens": 72,
+          "finish_reason": "stop",
+          "model_ms": 2466.2819579825737,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 583,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12699.979208991863,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b16",
+      "question": "主工作流把一个新问题判成错误分析时，会先查代码吗？假定本轮没有已有片段和分析结果，结合分类路由和图上的连线说明接下来会发生什么。",
+      "category": "multi",
+      "answer": "基于您提供的信息（“无特定结果”），由于缺乏具体的代码库、分类路由逻辑定义以及流程图数据，**无法直接给出具体的执行步骤或连线走向**。\n\n不过，我可以为您梳理在**通用软件架构**中，当“主工作流”判定一个新问题为“错误分析”且**无历史上下文**时，通常的标准处理逻辑和架构模式。您可以将以下逻辑与您手中的实际流程图进行比对：\n\n### 1. 会先查代码吗？\n**通常情况下，不会立即执行全量代码查询或深度代码分析。**\n\n*   **原因**：\n    *   **成本与效率**：代码分析（如静态分析、AST 解析、依赖检查）通常计算量大、耗时较长。\n    *   **路由机制**：在“分类路由”阶段，系统通常先通过轻量级的特征（如错误日志关键词、用户描述、堆栈信息）进行初步分类。\n    *   **条件触发**：只有当轻量级分类器确信该问题属于“错误分析”类别，且该类别明确关联了“代码分析”任务时，才会触发代码查询。\n\n*   **例外情况**：\n    *   如果该“错误分析”类别在您的业务定义中**强制依赖**代码上下文（例如：必须对比当前代码与预期行为，或必须检查特定文件），那么流程会直接跳转到代码查询。\n\n### 2. 结合分类路由和图上的连线，接下来的流程推演\n\n假设这是一个标准的**编排式工作流（Orchestration Workflow）**，在“本轮无已有片段和分析结果”的前提下，流程通常如下：\n\n#### 第一步：分类路由 (Classification Routing)\n*   **动作**：输入的新问题（包含错误描述、日志等）进入路由节点。\n*   **逻辑",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15197.147166007198,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 195,
+          "generation_tokens": 85,
+          "finish_reason": "stop",
+          "model_ms": 2896.031000011135,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 140,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12298.02099999506,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b17",
+      "question": "Is cross-encoder reranking enabled out of the box? In the standard non-parallel retrieval pipeline, how many results does it keep when enabled, and what happens if a reranking dependency cannot be imported?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, here are the answers to your questions regarding the retrieval pipeline:\n\n### 1. Is cross-encoder reranking enabled out of the box?\n**No.** Cross-encoder reranking is **optional** and must be explicitly enabled by the user.\n*   **Evidence:** In both `pipeline.py` and `pipeline_parallel.py`, the code checks a specific configuration flag before attempting to load the reranker:\n    ```python\n    if settings.enable_rerank:\n        # Reranking logic follows here\n    ```\n    If `settings.enable_rerank` is `False` (the default assumption for an \"out of the box\" setting unless configured otherwise), the reranking step is skipped entirely.\n\n### 2. How many results does it keep when enabled?\nThe provided code snippets **do not specify a fixed number** of results kept after reranking.\n*   **Evidence:** The code attempts to wrap the existing retriever with a `ContextualCompressionRetriever` (which uses the `CrossEncoderReranker`):\n    ```python\n    from langchain_classic.retrievers.contextual_compression import (\n        ContextualCompressionRetriever,\n    )\n    # The snippet cuts off here, but typically the next line would be:\n    # retriever = ContextualCompressionRetriever(...)\n    ```\n    The `ContextualCompressionRetriever` (and the underlying `CrossEncoderReranker`) dynamically scores the retrieved documents. The number of results returned depends on:\n    1.  The number of documents retrieved by the previous step (Ensemble or MultiQuery).\n    2.  The `top_k` parameter passed to the `ContextualCompressionRetriever` (which is not visible in the provided snippets).\n    \n",
+      "sources": [
+        "retrieval/pipeline.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "general_qa",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 16279.568666999694,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 199,
+          "generation_tokens": 102,
+          "finish_reason": "stop",
+          "model_ms": 3449.2717079701833,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 674,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12820.256666978821,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b18",
+      "question": "通过接口导入仓库时，目标集合名称默认是什么？如果请求里改成另一个名字，响应里回显这个名字是否就说明后台任务收到了它？请核对请求模型和任务参数。",
+      "category": "multi",
+      "answer": "基于您提供的代码片段（`chains/structured_chain.py` 和 `chains/simple_rag_style.py`），**无法直接回答**关于“通过接口导入仓库时目标集合名称的默认值”以及“响应回显是否代表后台任务收到”的具体业务逻辑问题。\n\n**原因分析：**\n您提供的检索代码主要涉及 **LangChain 的提示词工程（Prompt Engineering）和链式调用（Chaining）设计**，具体包括：\n1.  **意图识别模型 (`IntentResult`)**：用于定义 LLM 的输出结构（如 `code_lookup`, `explanation` 等），与仓库导入接口无关。\n2.  **并行处理链 (`RunnableParallel`)**：用于并行处理 `context`, `question`, `extra` 三个字段，属于通用 RAG（检索增强生成）流程，不涉及具体的“导入仓库”业务参数。\n3.  **结构化链 (`structured_chain`)**：返回 `IntentResult` 对象，用于分类意图，不包含接口请求模型或任务参数的定义。\n\n**缺失的关键信息：**\n要回答您的问题，需要检索以下文件中的内容：\n*   **接口定义文件**：例如 `api/routes.py`, `api/imports.py` 或 `schemas/warehouse_import.py`，查看 `POST /import` 接口的请求体定义（Request Model）。\n*   **任务创建逻辑**：查看后端处理导入请求的 Service 层代码，确认默认值的赋值逻辑。\n*   **响应处理逻辑**：查看 Controller 层返回给前端的数据结构，确认回显字段与任务参数的映射关系。\n\n---\n\n### 建议的排查步骤\n\n由于当前代码无法提供答案，建议您按以下步骤在代码库中查找：\n\n#### 1. 查找接口请求模型 (Request Model)\n请在代码",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15345.404750027228,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 196,
+          "generation_tokens": 67,
+          "finish_reason": "stop",
+          "model_ms": 2334.3579169595614,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 840,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12998.822499997914,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b19",
+      "question": "Where is the WorkspaceIndexCoordinator class defined?",
+      "category": "negative",
+      "answer": "Based on the provided code snippets, the **`WorkspaceIndexCoordinator`** class is **not defined** in any of the retrieved files (`graph/builder.py`, `tools/code_tools.py`, or `graph/builder_parallel.py`).\n\n### Analysis of Retrieved Snippets:\n1.  **`graph/builder.py`**: Defines the `build_graph` function and helper closures like `orchestrator_wrapper`, `retrieval_wrapper`, `analysis_wrapper`, `code_wrapper`, and `synthesizer_wrapper`. It does not contain the `WorkspaceIndexCoordinator` class definition.\n2.  **`tools/code_tools.py`**: Defines the `get_code_tools` function and a `search` tool. It does not contain the `WorkspaceIndexCoordinator` class definition.\n3.  **`graph/builder_parallel.py`**: Defines wrapper functions (`retrieval_wrapper`, `analysis_wrapper`, `code_wrapper`) and registers nodes (`orchestrator`, `retrieval`, `analysis`, `code`, `search`). It does not contain the `WorkspaceIndexCoordinator` class definition.\n\n### Conclusion:\nThe `WorkspaceIndexCoordinator` class is likely defined in a **different file** that was not included in the retrieval results. You may need to search your project for files related to:\n*   `workspace`\n*   `index`\n*   `coordinator`\n*   Or specific modules handling workspace indexing logic (e.g., `workspace/indexer.py`, `workspace/coordinator.py`, etc.).\n\n**Next Step:** Search your codebase for `class WorkspaceIndexCoordinator` or import statements referencing this class to locate its definition.",
+      "sources": [
+        "graph/builder.py",
+        "tools/code_tools.py",
+        "graph/builder_parallel.py",
+        "graph/builder.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 13425.00479199225,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 166,
+          "generation_tokens": 57,
+          "finish_reason": "stop",
+          "model_ms": 1985.1535829948261,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 625,
+          "generation_tokens": 340,
+          "finish_reason": "stop",
+          "model_ms": 11429.350250051357,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "b20",
+      "question": "export_dependency_graph 这个顶层函数是在哪个文件定义的？",
+      "category": "negative",
+      "answer": "根据提供的代码片段，**`export_dependency_graph`** 这个顶层函数**并未在当前的检索信息中定义**。\n\n以下是详细的分析过程：\n\n1.  **检查 `agents/__init__.py`**：\n    该文件导出了 `build_graph` 和 `build_graph_from_settings`，没有 `export_dependency_graph`。\n    ```python\n    __all__ = [\n        \"build_graph\",\n        \"build_graph_from_settings\",\n    ]\n    ```\n\n2.  **检查 `graph/builder.py`**：\n    该文件定义了 `build_graph` 和 `build_graph_from_settings` 函数，但代码片段中未包含 `export_dependency_graph` 的定义。\n    ```python\n    def build_graph_from_settings(...):\n        ...\n    ```\n\n3.  **检查 `graph/builder_parallel.py`**：\n    该文件同样只定义了 `build_graph_from_settings` 函数。\n    ```python\n    def build_graph_from_settings(...):\n        ...\n    ```\n\n**结论与建议：**\n\n*   **当前状态**：在您提供的三个文件片段中，找不到 `export_dependency_graph` 的定义。\n*   **可能原因**：\n    *   该函数可能定义在**未提供的其他文件**中（例如 `graph/` 目录下的其他文件，如 `graph/utils.py` 或 `graph/export.py` 等）。\n    *   该函数可能是通过 `__all__` 列表之外的方式导出的，或者是在运行时动态生成的。\n    *   该函数可能位于 `agents` 包之外的其他模块中。\n\n**下一步操作建议：**\n请检查项目中 `graph` 目录下的其他 Python 文件，或者搜索整个项目代码库，查找包含 `def export",
+      "sources": [
+        "agents/__init__.py",
+        "graph/builder.py",
+        "graph/builder_parallel.py",
+        "graph/builder.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 14809.947917005047,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 169,
+          "generation_tokens": 59,
+          "finish_reason": "stop",
+          "model_ms": 2039.7723329951987,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 574,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12759.324542013928,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}

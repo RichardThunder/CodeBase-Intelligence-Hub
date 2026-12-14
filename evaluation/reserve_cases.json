@@ -1,0 +1,196 @@
+[
+  {
+    "id": "r01",
+    "category": "symbol",
+    "question": "我想调整 IngestResponse 类的字段，应该去哪个文件找它的定义？",
+    "relevant_files": [
+      "api/schemas.py"
+    ],
+    "symbols": [
+      "IngestResponse"
+    ],
+    "reference": "IngestResponse 定义于 api/schemas.py 第 35 行。给出定义文件即可，无需行号。"
+  },
+  {
+    "id": "r02",
+    "category": "symbol",
+    "question": "Which source file defines the code_node function?",
+    "relevant_files": [
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "code_node"
+    ],
+    "reference": "code_node 定义于 graph/nodes.py 第 185 行。指出定义文件即可，无需行号。"
+  },
+  {
+    "id": "r03",
+    "category": "symbol",
+    "question": "_split_single_document 这个辅助函数在哪个模块里定义？",
+    "relevant_files": [
+      "retrieval/splitters.py"
+    ],
+    "symbols": [
+      "_split_single_document"
+    ],
+    "reference": "_split_single_document 定义于 retrieval/splitters.py 第 24 行。给出该文件或 retrieval.splitters 模块名即可。"
+  },
+  {
+    "id": "r04",
+    "category": "symbol",
+    "question": "Where can I find the definition of build_retrieval_pipeline_parallel?",
+    "relevant_files": [
+      "retrieval/pipeline_parallel.py"
+    ],
+    "symbols": [
+      "build_retrieval_pipeline_parallel"
+    ],
+    "reference": "build_retrieval_pipeline_parallel 的定义位于 retrieval/pipeline_parallel.py 第 178 行。准确定位到文件即可。"
+  },
+  {
+    "id": "r05",
+    "category": "symbol",
+    "question": "build_parallel_chain 的定义在哪个源文件？",
+    "relevant_files": [
+      "chains/simple_rag_style.py"
+    ],
+    "symbols": [
+      "build_parallel_chain"
+    ],
+    "reference": "build_parallel_chain 定义于 chains/simple_rag_style.py 第 35 行。指出定义文件即可，无需行号。"
+  },
+  {
+    "id": "r06",
+    "category": "symbol",
+    "question": "Which module implements get_vectorstore?",
+    "relevant_files": [
+      "retrieval/vectorstore.py"
+    ],
+    "symbols": [
+      "get_vectorstore"
+    ],
+    "reference": "get_vectorstore 定义于 retrieval/vectorstore.py 第 104 行。正确给出文件或等价模块名 retrieval.vectorstore 即可。"
+  },
+  {
+    "id": "r07",
+    "category": "natural",
+    "question": "假设分析节点拿到 7 段检索结果并正常完成一轮新分析，实际有几段会进入分析提示词？返回的已分析片段数又会是多少？",
+    "relevant_files": [
+      "graph/nodes.py"
+    ],
+    "symbols": [
+      "analysis_node"
+    ],
+    "reference": "graph/nodes.py 第 155–157、177 行显示，只有前 3 段进入分析提示词，但 chunks_analyzed 记录整个检索列表的长度 7。答对实际输入 3 段和报告 7 段即可。"
+  },
+  {
+    "id": "r08",
+    "category": "natural",
+    "question": "In the non-parallel hybrid search pipeline, if I request 6 vector results, how many candidates are requested before MMR selection? What rule determines that number?",
+    "relevant_files": [
+      "retrieval/pipeline.py"
+    ],
+    "symbols": [
+      "build_vector_retriever"
+    ],
+    "reference": "retrieval/pipeline.py 第 23–25 行设置 fetch_k = k * 4，所以请求 6 条结果时预取候选数设为 24。答出 24 和四倍规则即可，无需声称实际库中一定有 24 条。"
+  },
+  {
+    "id": "r09",
+    "category": "natural",
+    "question": "自定义的并行多查询检索类现在会额外生成几种问法？它靠整段文本还是哪一部分内容判断两段结果重复？",
+    "relevant_files": [
+      "retrieval/pipeline_parallel.py"
+    ],
+    "symbols": [
+      "ParallelMultiQueryRetriever"
+    ],
+    "reference": "retrieval/pipeline_parallel.py 第 131、146–148、153–164 行显示，生成备选问题的实现直接返回空列表，额外问法为 0。去重依据每段内容前 100 个字符的哈希值。答出零种和前 100 个字符即可。"
+  },
+  {
+    "id": "r10",
+    "category": "natural",
+    "question": "Can the Python symbol lookup tool find a plain variable assignment like limit = 5? If one source file has a syntax error, does that stop the search across other files?",
+    "relevant_files": [
+      "tools/code_tools.py"
+    ],
+    "symbols": [
+      "symbol_lookup"
+    ],
+    "reference": "tools/code_tools.py 第 85–92 行匹配普通赋值语句中的简单变量名，并在遇到 SyntaxError 时跳过该文件继续查找。答出能找到这类赋值和语法错误不会终止其余文件的搜索即可。"
+  },
+  {
+    "id": "r11",
+    "category": "natural",
+    "question": "从仓库根目录的启动脚本运行服务时，传给服务器的监听地址和端口是什么？有没有要求自动重载？",
+    "relevant_files": [
+      "main.py"
+    ],
+    "symbols": [
+      "main"
+    ],
+    "reference": "根目录 main.py 第 22–27 行调用 uvicorn.run 时传入 host 为 0.0.0.0、port 为 8000、reload 为 True。答出监听地址、端口和已请求自动重载即可。"
+  },
+  {
+    "id": "r12",
+    "category": "multi",
+    "question": "At API startup, does the question-answering chain actually receive the full non-parallel hybrid retrieval pipeline? What retriever is passed in, and which two search methods would the hybrid pipeline combine?",
+    "relevant_files": [
+      "api/main.py",
+      "retrieval/pipeline.py"
+    ],
+    "symbols": [
+      "lifespan",
+      "build_retrieval_pipeline"
+    ],
+    "reference": "api/main.py 第 65–68 行直接将向量库的 as_retriever() 结果交给问答链，没有调用完整混合流水线。retrieval/pipeline.py 第 62–68、117 行的组合检索器使用向量搜索和 BM25 关键词搜索。答出实际传入的是向量库默认检索器，完整流水线组合向量与 BM25 即可。"
+  },
+  {
+    "id": "r13",
+    "category": "multi",
+    "question": "命令行导入仓库时加上 --no-parser，入口传给入库函数的解析开关会变成什么值？入库函数随后会选哪个加载器？",
+    "relevant_files": [
+      "scripts/ingest.py",
+      "retrieval/ingestion.py"
+    ],
+    "symbols": [
+      "main",
+      "ingest_repo"
+    ],
+    "reference": "scripts/ingest.py 第 42–45、73–74 行对 args.no_parser 取反，将 use_parser 设为 False 传入。retrieval/ingestion.py 第 97–100 行随后选择 load_docs_simple。答出 False 和简易加载器即可。"
+  },
+  {
+    "id": "r14",
+    "category": "multi",
+    "question": "If I leave the API base URL unset, what value does the settings model supply by default, and which base URL does the embeddings client actually receive?",
+    "relevant_files": [
+      "config/settings.py",
+      "retrieval/embeddings.py"
+    ],
+    "symbols": [
+      "Settings",
+      "get_embeddings"
+    ],
+    "reference": "config/settings.py 第 9 行的 openai_api_base 默认是 None。retrieval/embeddings.py 第 19 行在该值为空时给嵌入客户端传入 https://api.openai.com/v1。答对未配置时的值以及实际使用的地址即可。"
+  },
+  {
+    "id": "r15",
+    "category": "negative",
+    "question": "refresh_repository_cache 函数在哪个模块定义的？",
+    "relevant_files": [],
+    "symbols": [
+      "refresh_repository_cache"
+    ],
+    "reference": "受测提交的 Python 源码中没有 refresh_repository_cache 的定义。明确说明未找到或证据不足即可，可随后建议检查拼写或分支，不得虚构定义位置或实现。"
+  },
+  {
+    "id": "r16",
+    "category": "negative",
+    "question": "Which file defines the CallGraphIndexer class?",
+    "relevant_files": [],
+    "symbols": [
+      "CallGraphIndexer"
+    ],
+    "reference": "受测提交的 Python 源码中未找到 CallGraphIndexer 的定义。明确说明未找到或无法确认即可，可随后给出排查建议，不得编造文件、行号或实现。"
+  }
+]

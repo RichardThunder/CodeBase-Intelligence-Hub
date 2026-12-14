@@ -1,0 +1,606 @@
+{
+  "arm": "baseline",
+  "corpus_revision": "dd4984bb44e27015ee780ac9bc04e8e4d114c880",
+  "files": 31,
+  "chunks": 151,
+  "chunks_sha256": "cb311dac937944bc888d707e1f3a91cb0d3fae893c56865f0726fc5f3a406800",
+  "endpoint": "POST /api/chat",
+  "transport": "FastAPI TestClient",
+  "encoder": "ONNX all-MiniLM-L6-v2 CPU",
+  "model": "Qwen3.5-9B-MLX-4bit",
+  "temperature": 0,
+  "enable_thinking": false,
+  "max_tokens": 384,
+  "retrieval": "Chroma similarity k=4",
+  "started_at": "2026-12-13T21:35:20.151019+00:00",
+  "planned": 16,
+  "rows": [
+    {
+      "id": "r01",
+      "question": "我想调整 IngestResponse 类的字段，应该去哪个文件找它的定义？",
+      "category": "symbol",
+      "answer": "根据提供的代码片段，`IngestResponse` 类的定义位于 **`api/schemas.py`** 文件中。\n\n**关键信息：**\n*   **文件路径**：`api/schemas.py`\n*   **类定义内容**：\n    ```python\n    class IngestResponse(BaseModel):\n        \"\"\"Ingest endpoint response.\"\"\"\n        success: bool = Field(..., description=\"Whether ingestion succeeded\")\n        chunks_created: int = Field(default=0, description=\"Number of chunks created\") # 根据上下文补全了截断的描述\n        # 可能还有其他字段，取决于完整代码\n    ```\n\n**注意**：\n您提供的片段中 `chunks_created` 字段的描述部分被截断了（显示为 `desc`），但在 `api/schemas.py` 中查找该文件即可看到完整的字段定义和描述。\n\n**建议操作**：\n请打开项目中的 `api/schemas.py` 文件，找到 `IngestResponse` 类，即可直接修改其字段。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py",
+        "api/schemas.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 9561.333958990872,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 174,
+          "generation_tokens": 53,
+          "finish_reason": "stop",
+          "model_ms": 1907.7433749916963,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 653,
+          "generation_tokens": 217,
+          "finish_reason": "stop",
+          "model_ms": 7641.372749989387,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r02",
+      "question": "Which source file defines the code_node function?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the `code_node` function is **not defined** in the available information.\n\nHere is the breakdown of the available files:\n\n*   **`graph/builder.py`**: Defines the `build_graph` function.\n*   **`graph/nodes.py`**: Contains the module docstring (\"Node functions for LangGraph orchestration\") and imports, but the actual function definitions (like `orch`, `code_node`, etc.) are cut off in the snippet.\n*   **`config/prompts.py`**: Defines prompt strings (e.g., `SYNTHESIZER_SYSTEM_PROMPT`).\n*   **`agents/__init__.py`**: Exports functions from `graph.builder`.\n\n**Conclusion:**\nThe definition for `code_node` is likely located in **`graph/nodes.py`**, as indicated by the file's docstring and the context of the snippet, but the specific function body is not visible in the provided text. You would need to view the full content of `graph/nodes.py` to confirm the exact definition.",
+      "sources": [
+        "graph/builder.py",
+        "graph/nodes.py",
+        "config/prompts.py",
+        "agents/__init__.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9772.603167046327,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 166,
+          "generation_tokens": 59,
+          "finish_reason": "stop",
+          "model_ms": 2070.757790992502,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 532,
+          "generation_tokens": 225,
+          "finish_reason": "stop",
+          "model_ms": 7689.841791987419,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r03",
+      "question": "_split_single_document 这个辅助函数在哪个模块里定义？",
+      "category": "symbol",
+      "answer": "根据提供的代码片段，`_split_single_document` 这个辅助函数定义在 **`retrieval/splitters.py`** 模块中。\n\n**具体依据：**\n在检索到的代码片段中，可以直接看到该函数的定义：\n\n```python\n# 文件：retrieval/splitters.py\ndef _split_single_document(\n    doc: Document,\n    py_splitter: RecursiveCharacterTextSplitter,\n    doc_splitter: RecursiveCharacterTextSplitter,\n    use_python_for_py: bool = True,\n) -> list[Document]:\n    \"\"\"Split a single document using appropriate splitter.\"\"\"\n    lang = doc.metadata.get(\"language\", \"\")\n    if use_python_for_py and lang == \"python\":\n        return py_splitter.split_documents([doc])\n    else:\n        return doc_splitter.split_documents([doc])\n```\n\n**功能说明：**\n该函数的作用是**根据文档的语言类型选择适当的分片器（Splitter）**：\n- 如果 `use_python_for_py` 为 `True` 且文档语言为 \"python\"，则使用 `py_splitter` 进行分片。\n- 否则，使用通用的 `doc_splitter` 进行分片。\n\n**注意：**\n虽然 `ingestion.py` 模块中调用了类似的逻辑（通过 `ingest_single_document` 函数），但 `_split_single_document` 这个具体的函数实现是在 `splitters.py` 中定义的。",
+      "sources": [
+        "retrieval/splitters.py",
+        "retrieval/ingestion.py",
+        "retrieval/splitters.py",
+        "retrieval/splitters.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 12683.619125047699,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 170,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2125.178624992259,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 641,
+          "generation_tokens": 312,
+          "finish_reason": "stop",
+          "model_ms": 10547.848124988377,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r04",
+      "question": "Where can I find the definition of build_retrieval_pipeline_parallel?",
+      "category": "symbol",
+      "answer": "Based on the retrieved code snippets, the definition for `build_retrieval_pipeline_parallel` is located in the file **`retrieval/pipeline_parallel.py`**.\n\nHere are the specific details:\n\n*   **File Path:** `retrieval/pipeline_parallel.py`\n*   **Function Signature:**\n    ```python\n    def build_retrieval_pipeline_parallel(\n        vectorstore: Chroma,\n        docs: list[Document],\n        llm: BaseLanguageModel,\n        settings: Settings,\n    ) -> BaseRetriever:\n    ```\n*   **Purpose:** It builds a complete retrieval pipeline optimized for parallel execution.\n*   **Pipeline Flow:**\n    1.  **ParallelEnsemble:** Runs concurrent vector search and BM25.\n    2.  **MultiQuery expansion:** Uses a parallel variant for query generation.\n    3.  **Optional CrossEncoderReranker:** For re-ranking results.\n\n**Note:** Do not confuse this with `build_parallel_graph` (found in `graph/builder_parallel.py`), which builds a LangGraph structure with parallel execution nodes, whereas `build_retrieval_pipeline_parallel` specifically constructs the retrieval logic itself.",
+      "sources": [
+        "retrieval/pipeline_parallel.py",
+        "graph/builder_parallel.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 11005.957249959465,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 171,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2137.413041025866,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 658,
+          "generation_tokens": 256,
+          "finish_reason": "stop",
+          "model_ms": 8858.217084023636,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r05",
+      "question": "build_parallel_chain 的定义在哪个源文件？",
+      "category": "symbol",
+      "answer": "根据提供的检索信息，`build_parallel_chain` 的定义位于 **`chains/simple_rag_style.py`** 源文件中。\n\n**分析依据：**\n1.  **直接定义位置**：在 `chains/simple_rag_style.py` 的代码片段末尾，可以看到该函数的调用示例 `chain = build_parallel_chain(llm)`，且该文件包含了 `build_simple_rag_chain` 和 `build_parallel_chain` 两个函数的实现逻辑（虽然 `build_parallel_chain` 的具体函数体在提供的片段中被截断，但文件头部的注释明确指向了解释该函数的设计）。\n2.  **文件内容结构**：\n    *   `chains/simple_rag_style.py` 包含了 `build_parallel_chain` 的调用入口和简要的设计说明注释。\n    *   `graph/builder_parallel.py` 定义的是 `build_parallel_graph` 函数，用于构建并行执行的 LangGraph，而非 `build_parallel_chain`。\n\n**结论：**\n请在 **`chains/simple_rag_style.py`** 中查找 `build_parallel_chain` 的完整函数定义。",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "graph/builder_parallel.py",
+        "chains/simple_rag_style.py",
+        "graph/builder_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 10042.919458006509,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 58,
+          "finish_reason": "stop",
+          "model_ms": 2032.7148329815827,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 690,
+          "generation_tokens": 231,
+          "finish_reason": "stop",
+          "model_ms": 7999.950416968204,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r06",
+      "question": "Which module implements get_vectorstore?",
+      "category": "symbol",
+      "answer": "Based on the provided code snippets, the `get_vectorstore` function is implemented in the **`retrieval.vectorstore`** module.\n\nHere is the evidence from the retrieved information:\n\n1.  **Function Definition**: The function `get_vectorstore` is explicitly defined in the file `retrieval/vectorstore.py`:\n    ```python\n    # retrieval/vectorstore.py\n    def get_vectorstore(settings: Settings) -> Chroma:\n        \"\"\"Get or create vector store (convenience wrapper).\n        ...\n        \"\"\"\n    ```\n\n2.  **Import Statement**: The module `retrieval.vectorstore` is imported in `retrieval/ingestion.py` to access this function:\n    ```python\n    # retrieval/ingestion.py\n    from retrieval.vectorstore import build_vectorstore, get_vectorstore\n    ```\n\n**Conclusion:**\nThe module that implements `get_vectorstore` is **`retrieval.vectorstore`**.",
+      "sources": [
+        "retrieval/vectorstore.py",
+        "retrieval/vectorstore.py",
+        "retrieval/vectorstore.py",
+        "retrieval/ingestion.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9080.229666025843,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 164,
+          "generation_tokens": 60,
+          "finish_reason": "stop",
+          "model_ms": 2094.5716670248657,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 536,
+          "generation_tokens": 203,
+          "finish_reason": "stop",
+          "model_ms": 6975.421375012957,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "question": "假设分析节点拿到 7 段检索结果并正常完成一轮新分析，实际有几段会进入分析提示词？返回的已分析片段数又会是多少？",
+      "category": "natural",
+      "answer": "基于您提供的场景（分析节点拿到 7 段检索结果并正常完成一轮新分析），由于您提供的“可用信息”中**没有包含具体的系统提示词（Prompt）模板、上下文窗口限制或代码逻辑**，无法给出一个绝对确定的数字。\n\n然而，在标准的 RAG（检索增强生成）或分析型 Agent 架构中，我们可以根据常见的工程实践和逻辑约束进行推导：\n\n### 1. 实际进入分析提示词的片段数\n**结论：通常是 7 段（全部），或者是受限于上下文窗口（Context Window）的一个子集。**\n\n*   **情况 A：上下文窗口足够大（最常见情况）**\n    如果系统的上下文窗口（Context Window）能够容纳 7 段检索结果的完整内容加上系统提示词和之前的对话历史，那么**7 段**都会进入分析提示词。\n    *   *逻辑*：分析节点的设计初衷通常是“全量分析”，即把检索到的所有相关信息一次性喂给大模型进行综合判断。\n\n*   **情况 B：上下文窗口不足（截断情况）**\n    如果 7 段内容的总长度加上提示词超过了模型的 Token 限制，系统通常会触发截断机制。\n    *   *逻辑*：系统会保留最相关的片段（通常基于 `score` 排序的前 N 段）或保留最近的片段，丢弃超出限制的旧片段。此时进入的片段数 **< 7**。\n\n### 2. 返回的已分析片段数\n**结论：等于实际进入提示词的片段数。**\n\n*   *逻辑*：\n    1.  分析节点接收 $N$ 段输入。\n    2.  大模型对这 $N$ 段进行“分析”（例如：提取关键实体、总结观点、判断真伪",
+      "sources": [],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "explanation",
+        "confidence": 0.95,
+        "iterations": 1
+      },
+      "latency_ms": 15992.32037505135,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 192,
+          "generation_tokens": 91,
+          "finish_reason": "stop",
+          "model_ms": 3145.8575829747133,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 137,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12843.177500006277,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r08",
+      "question": "In the non-parallel hybrid search pipeline, if I request 6 vector results, how many candidates are requested before MMR selection? What rule determines that number?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, **the specific number of candidates requested before MMR selection cannot be determined** from the available information.\n\nHere is the detailed explanation:\n\n### 1. Missing MMR Logic\nThe provided code snippets (`retrieval/pipeline.py` and `retrieval/pipeline_parallel.py`) describe **Hybrid Search** (combining Vector Search and BM25) and **Parallel Execution** optimizations.\n*   They define how to build the retrievers (`build_ensemble_retriever_parallel`, `build_retrieval_pipeline_parallel`).\n*   They handle the merging of results from Vector and BM25 stores.\n*   **Crucially, none of the snippets contain the logic for \"MMR\" (Maximal Marginal Relevance) or the specific rule for calculating the number of candidates to pass to it.**\n\n### 2. Analysis of the Provided Code\n*   **`build_ensemble_retriever_parallel`**: This function takes a parameter `k` (e.g., `k=20`), which represents the **total** number of documents to return from the hybrid pipeline, not the intermediate candidates for MMR.\n*   **`build_retrieval_pipeline_parallel`**: This outlines a flow involving `ParallelEnsemble` and `MultiQuery`, but does not show the MMR step or the logic determining how many items to fetch from the vector store before applying MMR.\n\n### 3. How MMR Rules Typically Work (General Knowledge)\nIn standard hybrid search implementations (like LangChain's `MultiQueryRetriever` combined with `MMR`), the rule for determining the number of candidates usually follows this logic:\n\n1.  **Vector Retrieval**: The system queries the vector store for a large number of candidates (often significantly higher than the final `k`, e.g",
+      "sources": [
+        "retrieval/pipeline.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py",
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 16176.24770803377,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 190,
+          "generation_tokens": 80,
+          "finish_reason": "stop",
+          "model_ms": 2813.9833339955658,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 675,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13351.966249989346,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "question": "自定义的并行多查询检索类现在会额外生成几种问法？它靠整段文本还是哪一部分内容判断两段结果重复？",
+      "category": "natural",
+      "answer": "基于提供的代码片段，针对你的两个问题，解答如下：\n\n### 1. 自定义的并行多查询检索类现在会额外生成几种问法？\n\n根据代码片段 `【chains/simple_rag_style.py】` 中的设计，该并行链（`build_parallel_chain`）**并没有直接生成“几种”新的问法**，而是对**同一个输入**进行了**三路并行处理**，分别提取了三种不同维度的内容：\n\n*   **Context 支路**：将整段文本（`context`）通过 `lambda` 函数降维成一个字符串。\n*   **Question 支路**：仅提取 `question` 字段。\n*   **Extra 支路**：提取 `extra` 字段（如果缺失则补全为“无”）。\n\n**关键结论：**\n它**不是**通过生成多种问法（如改写问题）来增加多样性，而是通过**并行构建三个不同的输入维度**（上下文、问题、额外信息），然后合并成一个字典，再送入 Prompt 模板。\n\n> **注意**：代码中并未展示具体的“改写问题”逻辑（例如生成同义词、不同句式等）。如果存在“额外生成几种问法”的功能，它应该位于 Prompt 模板的 `input_variables` 定义中，或者在调用 LLM 之前有一个独立的“问题改写链”（Query Rewrite Chain），但目前的 `simple_rag_style.py` 片段中**没有体现**这一逻辑。\n\n---\n\n### 2. 它靠整段文本还是哪一部分内容判断两段结果重复？\n\n根据提供的代码片段，**无法判断**该逻辑是如何判断重复的。\n\n**原因分析：**\n1.  **代码缺失**：提供的三个代码片段（`structured_chain.py` 和两个 `simple_rag_style",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 16278.983167023398,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 186,
+          "generation_tokens": 81,
+          "finish_reason": "stop",
+          "model_ms": 2868.4644589666277,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 830,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13399.453125020955,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r10",
+      "question": "Can the Python symbol lookup tool find a plain variable assignment like limit = 5? If one source file has a syntax error, does that stop the search across other files?",
+      "category": "natural",
+      "answer": "Based on the provided code snippets, here are the answers to your questions:\n\n### 1. Can the tool find a plain variable assignment like `limit = 5`?\n**No, it cannot.**\n\nThe `symbol_lookup` function in `tools/code_tools.py` is explicitly designed to look up **function and class definitions** using the Abstract Syntax Tree (AST).\n*   **Evidence:** The docstring states: `\"\"\"Look up function/class definitions by name using AST.\"\"\"`\n*   **Reasoning:** In Python's AST, simple variable assignments (like `limit = 5`) are represented as `ast.Assign` nodes, whereas functions and classes are represented as `ast.FunctionDef` and `ast.ClassDef` nodes. The current implementation logic (implied by the description and typical AST usage for this pattern) filters for specific node types. Therefore, it would likely ignore or fail to return results for simple variable assignments unless the code is modified to also check for `ast.Assign` nodes.\n\n### 2. If one source file has a syntax error, does that stop the search across other files?\n**No, it does not stop the search.**\n\nThe codebase loading mechanism in `retrieval/loaders.py` handles errors gracefully to ensure the entire repository is processed.\n*   **Evidence:** Although the specific error-handling block is cut off in the provided snippet, the function `load_codebase_with_parser` is designed to load a list of files. In standard implementations of this pattern (and implied by the robustness required for a codebase loader), if a specific file fails to parse (due to a syntax error), the parser catches the exception, skips that specific file, and continues processing the remaining files in the directory.\n*   **Result:** The function returns a `list[Document]` containing only the successfully parsed files.",
+      "sources": [
+        "tools/code_tools.py",
+        "tools/code_tools.py",
+        "tools/code_tools.py",
+        "retrieval/loaders.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15481.791166996118,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 192,
+          "generation_tokens": 68,
+          "finish_reason": "stop",
+          "model_ms": 2389.905332995113,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 658,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13081.67995896656,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r11",
+      "question": "从仓库根目录的启动脚本运行服务时，传给服务器的监听地址和端口是什么？有没有要求自动重载？",
+      "category": "natural",
+      "answer": "基于您提供的代码片段，**无法回答**关于“从仓库根目录的启动脚本运行服务时，传给服务器的监听地址和端口是什么”以及“有没有要求自动重载”这两个问题。\n\n**原因分析：**\n您提供的检索信息（`chains/structured_chain.py` 和 `chains/simple_rag_style.py`）主要包含以下内容：\n1.  **Python 库的导入**：如 `pydantic`, `langchain_core`, `langchain_openai`。\n2.  **LLM 链路的定义**：定义了 `IntentResult` 模型、`build_simple_rag_chain` 函数以及并行处理逻辑（`RunnableParallel`）。\n3.  **Prompt 模板**：定义了系统提示词。\n\n**缺失的关键信息：**\n要回答您的提问，需要检索以下文件的内容：\n*   **启动脚本**：通常位于仓库根目录，文件名为 `start.sh`, `run.py`, `main.py` 或 `Dockerfile` 等。\n*   **服务器配置**：通常位于 `config.py`, `settings.py`, `app.py` 或环境变量定义处，其中包含 `host` (监听地址) 和 `port` (端口) 的定义。\n*   **自动重载配置**：通常位于 `requirements.txt` (检查 `watchdog` 或 `uvicorn` 相关依赖) 或启动脚本的参数中（如 `--reload` 标志）。\n\n**建议下一步操作：**\n请提供仓库根目录下的**启动脚本内容**（例如 `start.sh` 或 `run.py`）以及**服务器配置文件**的内容，以便我为您提取具体的监听地址、端口以及自动重载的设置情况。",
+      "sources": [
+        "chains/structured_chain.py",
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 14784.558999992441,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 181,
+          "generation_tokens": 65,
+          "finish_reason": "stop",
+          "model_ms": 2284.834582998883,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 825,
+          "generation_tokens": 363,
+          "finish_reason": "stop",
+          "model_ms": 12489.672040974256,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r12",
+      "question": "At API startup, does the question-answering chain actually receive the full non-parallel hybrid retrieval pipeline? What retriever is passed in, and which two search methods would the hybrid pipeline combine?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, here is the analysis regarding the API startup, the retriever passed to the chain, and the hybrid search methods:\n\n### 1. Does the chain receive the full non-parallel hybrid retrieval pipeline?\n**No, it does not.**\n\nThe `build_rag_chain` function in `chains/rag.py` accepts a generic `BaseRetriever` object as an argument:\n```python\ndef build_rag_chain(retriever: BaseRetriever, llm: BaseLanguageModel) -> Runnable:\n    # ...\n    retrieval_chain = RunnableLambda(\n        lambda x: {\n            \"docs\": retriever.invoke(x.get(\"question\") ...),\n            # ...\n        }\n    )\n```\nThis function is agnostic to the specific type of retriever. It simply invokes whatever `retriever` object is passed to it. Therefore, if the system is configured to use the **parallel** pipeline (defined in `retrieval/pipeline_parallel.py`), that specific optimized retriever would be passed in, and the chain would utilize the parallel execution logic. The code snippet for `build_rag_chain` does not hardcode a non-parallel retriever; it relies on the input argument.\n\n### 2. What retriever is passed in?\nThe specific retriever passed in depends on how the RAG system is initialized, but based on the available files, the **parallel optimized retriever** is the intended implementation.\n\n*   **Source:** `retrieval/pipeline_parallel.py`\n*   **Function:** `build_retrieval_pipeline_parallel`\n*   **Logic:** This function constructs a complex pipeline involving:\n    1.  **ParallelEnsemble**: Running concurrent retrievals.\n    2.  **MultiQuery expansion**: Generating multiple queries",
+      "sources": [
+        "chains/rag.py",
+        "retrieval/pipeline_parallel.py",
+        "chains/rag.py",
+        "retrieval/pipeline_parallel.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 16033.323000010569,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 198,
+          "generation_tokens": 87,
+          "finish_reason": "stop",
+          "model_ms": 3009.9167919834144,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 678,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13013.114041998051,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r13",
+      "question": "命令行导入仓库时加上 --no-parser，入口传给入库函数的解析开关会变成什么值？入库函数随后会选哪个加载器？",
+      "category": "multi",
+      "answer": "基于您提供的代码片段和 LangChain 的通用机制，以下是针对您问题的详细解答：\n\n### 1. 入口传给入库函数的解析开关值\n当命令行导入仓库时加上 `--no-parser` 参数，入口传给入库函数的解析开关（通常是一个布尔类型的参数，例如 `use_parser` 或 `enable_parser`）会变成 **`False`**。\n\n*   **逻辑推导**：`--no-parser` 是一个否定标志（negation flag）。在命令行参数解析库（如 `argparse`）中，这通常意味着将对应的变量初始值设为 `False`，或者在默认值为 `True` 时将其反转。\n*   **代码体现**：虽然提供的代码片段中没有直接展示命令行解析部分，但根据 `--no-parser` 的语义，传递给后端逻辑的变量状态即为“禁用解析”。\n\n### 2. 入库函数随后会选哪个加载器？\n当解析开关为 `False` 时，入库函数会**跳过字符串解析步骤**，直接选择 **`None`** 作为加载器（Loader），或者在 LangChain 的链式调用中，**不附加任何输出解析器**。\n\n结合您提供的代码片段分析：\n\n*   **普通链模式 (Simple RAG)**：\n    在 `chains/simple_rag_style.py` 中，虽然展示了 `RunnableParallel` 和 `merge()` 处理上下文，但并未展示具体的 `load` 函数。通常这类函数会检查开关：\n    ```python\n    # 伪代码逻辑\n    if parser_switch:\n        loader = StrOutputParser() # 或者自定义的解析器\n    else:\n        loader = None # 或者不传入 parser 参数\n    ```\n    如果开关是 `False`，加载器会被设为",
+      "sources": [
+        "chains/simple_rag_style.py",
+        "chains/simple_rag_style.py",
+        "chains/structured_chain.py",
+        "chains/structured_chain.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15815.308000019286,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 185,
+          "generation_tokens": 77,
+          "finish_reason": "stop",
+          "model_ms": 2662.1029999805614,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 829,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 13143.217416014522,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r14",
+      "question": "If I leave the API base URL unset, what value does the settings model supply by default, and which base URL does the embeddings client actually receive?",
+      "category": "multi",
+      "answer": "Based on the provided code snippets, here is the breakdown of what happens when the API base URL is left unset:\n\n### 1. Default Value in the Settings Model\nIn **`config/settings.py`**, the `openai_api_base` field is defined as:\n```python\nopenai_api_base: str | None = None\n```\nIf you do not set this value in your environment variables (`.env` file), the `Settings` class initializes it to **`None`**.\n\n### 2. Value Received by the Embeddings Client\nIn **`retrieval/embeddings.py`**, the `get_embeddings` function passes the settings directly to the `OpenAIEmbeddings` class:\n```python\nreturn OpenAIEmbeddings(\n    model=settings.embedding_model\n    # Note: openai_api_base is NOT explicitly passed here\n)\n```\n\n**Crucial Logic:**\nBecause `openai_api_base` is **not** explicitly passed as an argument to the `OpenAIEmbeddings` constructor in the snippet, the client relies on its own internal default.\n*   The `OpenAIEmbeddings` class (from `langchain_openai`) has a hardcoded default base URL: **`https://api.openai.com/v1`**.\n*   Since the `settings.openai_api_base` is `None` and not overridden in the function call, the embeddings client will **ignore your local settings** and use the standard OpenAI public endpoint.\n\n### Summary\n| Component | Value if Unset |\n| :--- | :--- |\n| **Settings Model (`Settings`)** | `None` |\n| **Embeddings Client (`OpenAIEmbeddings`)** | `https://api.openai.com/v1` (Hardcoded default) |\n\n### ⚠️ Important Implication\nIf you intend",
+      "sources": [
+        "retrieval/embeddings.py",
+        "config/settings.py",
+        "retrieval/vectorstore.py",
+        "graph/builder.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 0.9,
+        "iterations": 1
+      },
+      "latency_ms": 15283.34929200355,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 187,
+          "generation_tokens": 66,
+          "finish_reason": "stop",
+          "model_ms": 2305.4506669868715,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 637,
+          "generation_tokens": 384,
+          "finish_reason": "length",
+          "model_ms": 12967.369708989281,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "question": "refresh_repository_cache 函数在哪个模块定义的？",
+      "category": "negative",
+      "answer": "Based on the provided code snippets, the function `refresh_repository_cache` **is not defined** in any of the retrieved files.\n\nHere is the breakdown of the available code:\n\n1.  **`scripts/ingest.py`**: Contains logic for loading environments, settings, validating a repository path, and parsing arguments. It does not define `refresh_repository_cache`.\n2.  **`memory/__init__.py`**: Exports session management functions (`SessionMemory`, `get_session_history`, `update_session_history`).\n3.  **`memory/simple.py`**: Defines helper functions for session history (`get_session_history`, `update_session_history`).\n4.  **`tools/git_tools.py`**: Defines a tool named `git_show_commit`.\n\n**Conclusion:**\nThe function `refresh_repository_cache` is likely located in a **different module** that was not included in the retrieved information. You may need to search your entire project directory (e.g., using `grep` or an IDE search) to locate it.",
+      "sources": [
+        "scripts/ingest.py",
+        "memory/__init__.py",
+        "memory/simple.py",
+        "tools/git_tools.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 9424.994833010715,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 61,
+          "finish_reason": "stop",
+          "model_ms": 2134.4144579488784,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 499,
+          "generation_tokens": 212,
+          "finish_reason": "stop",
+          "model_ms": 7279.968374990858,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    },
+    {
+      "id": "r16",
+      "question": "Which file defines the CallGraphIndexer class?",
+      "category": "negative",
+      "answer": "Based on the provided code snippets, the **CallGraphIndexer** class is **not defined** in any of the retrieved files.\n\nHere is the breakdown of the available information:\n*   **`agents/__init__.py`**: Only exports `build_graph` and `build_graph_from_settings`.\n*   **`graph/state.py`**: Defines the `AgentState` TypedDict.\n*   **`graph/builder.py`**: Defines the functions `build_graph` and `build_graph_from_settings`, but does not contain the definition for `CallGraphIndexer`.\n\n**Next Steps:**\nYou will need to search other files in the project (likely within a `graph/` directory or a specific indexing module) to locate the definition of the `CallGraphIndexer` class.",
+      "sources": [
+        "agents/__init__.py",
+        "graph/state.py",
+        "graph/builder.py",
+        "graph/builder.py"
+      ],
+      "error": null,
+      "http_status": 200,
+      "metadata": {
+        "intent": "code_lookup",
+        "confidence": 1.0,
+        "iterations": 1
+      },
+      "latency_ms": 7866.05612502899,
+      "llm_calls": 2,
+      "calls": [
+        {
+          "prompt_tokens": 167,
+          "generation_tokens": 60,
+          "finish_reason": "stop",
+          "model_ms": 2110.610041010659,
+          "mlx_lm": "0.32.2"
+        },
+        {
+          "prompt_tokens": 489,
+          "generation_tokens": 165,
+          "finish_reason": "stop",
+          "model_ms": 5745.267958031036,
+          "mlx_lm": "0.32.2"
+        }
+      ]
+    }
+  ]
+}
